@@ -23,7 +23,7 @@ function missionText(mission: Mission, set: Settings): string {
 }
 function rescueText(rescue: Rescue): string {
   const sc = rescue.sc, lv = RS.LEVELS[sc.level];
-  return `<b>🆘 ${sc.title}</b><span class="story">${sc.story}</span><span>${sc.L.icon} ${sc.L.name} · ${sc.L.note} · ${lv.name}</span>${sc.orbitSet.miss ? `<span>↔ Bahn ${missKm(sc.orbitSet.miss)} km neben der Basis – erst Seite (S)</span>` : ''}${GO}`;
+  return `<b>🆘 ${sc.title}</b><span class="story">${sc.story}</span><span>${sc.L.icon} ${sc.L.name} · ${sc.L.note} · ${lv.name}</span>${(sc.orbitSet as S.OrbitOverride).miss ? `<span>↔ Bahn ${missKm((sc.orbitSet as S.OrbitOverride).miss!)} km neben der Basis – erst Seite (S)</span>` : ''}${GO}`;
 }
 
 /** start of a flight: open the briefing for a base or rescue mission (none on free flights); set = the flight's settings */

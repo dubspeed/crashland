@@ -38,7 +38,7 @@ export function updateControls(s: SimState, input: Input): void {
       const order = s.planet.orbit ? ['hold', 'retro', ...(s.target?.dock && !s.target.docked ? ['target'] : []), 'side', 'retro2', 'off'] : ['hold', 'retro', 'retro2', 'off'];
       const html = order.map((k) => `<span class="${k === mode ? 'on' : ''}">${SAS_MODES[k].name}</span>`).join('');
       if (toast.dataset.m !== mode) { toast.dataset.m = mode; byId('st-modes').innerHTML = html; byId('st-desc').textContent = SAS_MODES[mode].what; }
-      byId('st-fill').style.width = `${Math.min(100, (1 - (s.sasAt - s.t) / S.SAS_DELAY) * 100)}%`;
+      byId('st-fill').style.width = `${Math.min(100, (1 - (s.sasAt! - s.t) / S.SAS_DELAY) * 100)}%`;
       const tg = document.querySelector('#controls .toggles')!.getBoundingClientRect();
       toast.style.bottom = `${Math.round(innerHeight - tg.top + 10)}px`;
     }

@@ -23,7 +23,7 @@ interface Briefing { p: Planet; type: string; contract: Contract | null; base: B
 /** buttons for the near / far ring (a full one is disabled) */
 function ringRow({ type, contract, base, pick }: Briefing): string {
   return type === 'beacon' || contract ? ''
-    : `<span class="ring-seg">${['near', 'far'].map((r) => { const R = ringOf(r)!, free = B.freeSlot(base, r) !== null; return `<button class="ringsel${pick.ring === r ? ' on' : ''}" data-ring="${r}"${free ? '' : ' disabled'} title="${R.note}">${R.name}${free ? (r === 'near' ? ' <small>+20 %</small>' : '') : ' <small>voll</small>'}</button>`; }).join('')}</span>`;
+    : `<span class="ring-seg">${(['near', 'far'] as const).map((r) => { const R = ringOf(r)!, free = B.freeSlot(base, r) !== null; return `<button class="ringsel${pick.ring === r ? ' on' : ''}" data-ring="${r}"${free ? '' : ' disabled'} title="${R.note}">${R.name}${free ? (r === 'near' ? ' <small>+20 %</small>' : '') : ' <small>voll</small>'}</button>`; }).join('')}</span>`;
 }
 
 /** career: the lines under the title for lander b: costs, account, what the mission pays, and whether Start is possible */

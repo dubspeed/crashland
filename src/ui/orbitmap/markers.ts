@@ -22,8 +22,8 @@ export function drawMarkers(ctx: CanvasRenderingContext2D, s: SimState, o: Orbit
     if (isFinite(t)) { ctx.fillStyle = 'rgba(215,244,255,0.65)'; ctx.fillText(`in ${fmtTime(t)}`, lx2, oy + 11); }
   };
   if (o.e > 0.002) {
-    if (o.e < 1) mark(Math.PI, 'Ap', o.ap, o.tAp);
-    mark(0, 'Pe', o.pe, o.tPe);
+    if (o.e < 1) mark(Math.PI, 'Ap', o.ap, o.tAp!);
+    mark(0, 'Pe', o.pe, o.tPe!);
   }
 
   // a module in orbit: its orbit, where it is, and the meeting markers (closest approach: both positions then)

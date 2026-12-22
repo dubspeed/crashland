@@ -10,6 +10,7 @@ import { parkShip } from './planet-view.ts';
 import { camera, renderer, ship } from './scene.ts';
 import { app, cam } from './state.ts';
 import { KEYS, saveJson, saveMissionBuild } from './storage.ts';
+import type { BuilderContext } from '../ui/builder/types.ts';
 import type { Build } from './sim-types.ts';
 import type { SlotId } from './types.ts';
 
@@ -44,7 +45,7 @@ function resetBuild(): void {
 /** fullscreen 3D editor (src/ui/builder.ts); the start menu steps aside while it is open */
 export const builder = createBuilder({
   S, ship, camera, canvas: renderer.domElement,
-  getBuild: () => (app.editMission ? app.missionBuild : app.build),
+  getBuild: () => (app.editMission ? app.missionBuild! : app.build),
   setBuild,
   openSlot: (slot: string) => { const o = openSlots(); if (o) { o.add(slot); parkShip(); return true; } return false; },
   clearBuild: () => { const o = openSlots(); if (o) { for (const sl of S.BUILD_SLOTS) if (sl.id !== 'capsule') o.add(sl.id); parkShip(); } },
@@ -54,8 +55,7 @@ export const builder = createBuilder({
 });
 
 /** open the editor; ctx = what a briefing adds (title, planets, empty slots, prices, Start), see src/ui/builder.ts */
-// TODO(types): the context's type comes from src/ui/builder.ts once that is typed (until then open() takes only null)
-export const openBuilder = (ctx: object) => builder.open(ctx as never);
+export const openBuilder = (ctx: BuilderContext) => builder.open(ctx);
 
 /** free building: only the planets of the chosen start mode in the figures */
 export function setupBuildButton(): void {

@@ -1,7 +1,14 @@
 // Types of the app layer: what the menus, missions, records and the camera keep. Types only, no code.
 // The shared state object that uses them is in state.ts, the saved ones are read and written in storage.ts.
 import type { Vector3 } from 'three';
+import type { Contract, RingId } from '../game/base.ts';
+import type { BaseEconomy, FlightCost } from '../game/economy.ts';
+import type { RescueScenario } from '../game/rescue.ts';
 import type { Build, Planet, Settings } from './sim-types.ts';
+
+// the game rules' own types, under the app's names (a planet's base as saved is BaseState there)
+export type { BaseModule, BaseState as Base, Contract } from '../game/base.ts';
+export type { BaseEconomy, Career, FlightCost } from '../game/economy.ts';
 
 /** what is on screen: the start menu (and builder), a flight, or the time after touchdown */
 export type Mode = 'menu' | 'flight' | 'end';
@@ -10,30 +17,17 @@ export type StartMode = '0' | '1' | 'base' | 'rescue';
 /** builder slot id (key of Build) */
 export type SlotId = Exclude<keyof Build, 'payload'>;
 
-/** a module standing in a base; x, z in m from the base centre, rot in rad, slot = place number (game/base.ts) */
-export interface BaseModule { type: string; slot: number; x: number; z: number; rot?: number; damaged?: boolean }
-/** a planet's base as saved; supplies = deliveries so far, cseed picks the next supply offers */
-export interface Base { modules: BaseModule[]; supplies?: number; cseed?: number }
-/** a supply contract: cargo type, drop point (m from the base centre) and the module it lies next to */
-export interface Contract { type: string; x: number; z: number; near: string }
-/** the career account: money and debt in Cr, sp = science points, done = researched node ids */
-export interface Career { money: number; debt: number; sp: number; done: string[] }
 /** best result of a level: stars 1..3 and points */
 export interface BestScore { stars: number; score: number }
 
-/** what a flight costs, Cr */
-export interface FlightCost { parts: number; fuel: number; total: number }
-/** a base's effect on the money: fuel price in Cr/kg, income in Cr per mission */
-export interface BaseEconomy { fuelPrice: number; income: number }
-
 /** what the menu asks start() for; missing on "again" */
-export interface MissionRequest { type: string; ring?: string | null; contract?: Contract | null }
+export interface MissionRequest { type: string; ring?: RingId | 'center' | null; contract?: Contract | null }
 /** the base mission being flown (or just finished) */
 export interface Mission {
   planetId: string;
   /** cargo type, key of S.CARGO */
   type: string;
-  ring?: string | null;
+  ring?: RingId | 'center' | null;
   contract?: Contract | null;
   /** place for the module; null for a supply drop */
   slot: number | null;
@@ -50,8 +44,7 @@ export interface Mission {
 
 /** the rescue mission being flown: sc = scenario (game/rescue.ts), target as in Mission */
 export interface Rescue {
-  // TODO(types): the scenario type comes from game/rescue.ts once that is typed
-  sc: any;
+  sc: RescueScenario;
   planetId: string;
   target: [number, number];
   result?: 'saved' | 'far' | 'nomodule' | 'lost';
@@ -63,7 +56,7 @@ export interface EditMission {
   planet: Planet;
   type: string;
   /** the ring chosen in the briefing (survives the briefing closing) */
-  pick: { ring: string | null };
+  pick: { ring: RingId | 'center' | null };
   /** fuel factor the base gives */
   fuel: number;
   /** slots still empty */

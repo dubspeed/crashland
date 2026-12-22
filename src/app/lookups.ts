@@ -27,9 +27,9 @@ export const planetNeeded = (id: string) => S.ORBIT_PLANETS.find((x) => x.id ===
 /** factors the base's intact modules give a flight (fuel, solar power, score) */
 export const bonusOf = (base: Base) => S.baseBonus(base.modules as never[]) as { fuel: number; solar: number; score: number };
 /** what the base's intact modules do for the money */
-export const economyOf = (base: Base): BaseEconomy => E.baseEconomy(base.modules as never[]);
+export const economyOf = (base: Base): BaseEconomy => E.baseEconomy(base.modules);
 /** science points a delivery to this base brings */
-export const scienceOf = (type: string, planetId: string, base: Base, damaged = false): number => B.sciencePoints(type, planetId, base.modules as never[], damaged);
+export const scienceOf = (type: string, planetId: string, base: Base, damaged = false): number => B.sciencePoints(type, planetId, base.modules, damaged);
 
 /** the planet's name without the kind of level */
 export const shortName = (p: Planet): string => p.name.replace(' Orbit', '');

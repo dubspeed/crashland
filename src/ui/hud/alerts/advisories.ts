@@ -20,7 +20,7 @@ export function advisory({ s, alt, d, burnAlt, hints }: AlertContext): Alert | n
   }
   if (nightHint(s, hints)) { const h = nightHint(s, hints)!; return alert(h.msg, h.color, false); }
   if (s.battery < 20) return alert('BATTERIE SCHWACH', 'var(--warn)', false);
-  if (hints && s.panels === 'in' && (S.hasPart(s, 'solarL') || S.hasPart(s, 'solarR')) && s.heatFlux < 4 && s.battery < 45 && s.t > 6) return alert('PANEELE AUSKLAPPEN – BATTERIE LÄDT NICHT', 'var(--cyan)', false);
+  if (hints && s.panels === 'in' && (S.hasPart(s, 'solarL') || S.hasPart(s, 'solarR')) && s.heatFlux! < 4 && s.battery < 45 && s.t > 6) return alert('PANEELE AUSKLAPPEN – BATTERIE LÄDT NICHT', 'var(--cyan)', false);
   if (hints && s.chute === 'stowed' && p.rho > 0 && alt > 120 && alt < S.CHUTE_MAX_ALT(p) && s.vy < -15 && s.t > 0.2 && !(s.powered && isFinite(d) && alt <= burnAlt)) {
     if (S.chuteSafe(s)) return alert('FALLSCHIRM MÖGLICH', 'var(--cyan)', false);
   }

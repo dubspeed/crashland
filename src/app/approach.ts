@@ -11,6 +11,7 @@ import { settingsBonus } from './rating.ts';
 import { world } from './scene.ts';
 import { app, cam } from './state.ts';
 import { KEYS, loadCareer, saveCareer, saveJson, saveText } from './storage.ts';
+import type { RingId } from '../game/base.ts';
 import type { Planet } from './sim-types.ts';
 import type { SlotId } from './types.ts';
 
@@ -79,7 +80,7 @@ export function setupBriefingClicks(): void {
     const as = closest(e, '.aset');
     if (as && app.approachP) { setApproach(as.dataset.k!, as.dataset.v!); return; }
     const rs = closest(e, '.ringsel');
-    if (rs && app.editMission) { app.editMission.pick.ring = rs.dataset.ring!; builder.refresh(); return; }
+    if (rs && app.editMission) { app.editMission.pick.ring = rs.dataset.ring! as RingId; builder.refresh(); return; }
     if (!closest(e, '.loan')) return;
     const c = loadCareer(); c.money += E.LOAN; c.debt += E.LOAN; saveCareer(c);
     builder.refresh();

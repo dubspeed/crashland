@@ -52,7 +52,7 @@ export function updateOrbitLine(s: SimState, alt: number): void {
   const oi = p.orbit && s.status === 'flying' && (alt > 600 || Math.hypot(s.vx, s.vz) > 40) ? S.orbitInfo(s) as OrbitInfo | null : null;
   vo.hidden = !oi;
   if (oi) {
-    const txt = oi.escape ? 'Fluchtbahn' : `Ap <b>${fmtAlt(oi.ap)}</b> · Pe <b>${oi.pe < 0 ? 'Boden' : fmtAlt(oi.pe)}</b>${oi.pe > 0 && isFinite(oi.tAp) ? ` · Ap in ${fmtTime(oi.tAp)}` : ''}`;
+    const txt = oi.escape ? 'Fluchtbahn' : `Ap <b>${fmtAlt(oi.ap)}</b> · Pe <b>${oi.pe < 0 ? 'Boden' : fmtAlt(oi.pe)}</b>${oi.pe > 0 && isFinite(oi.tAp!) ? ` · Ap in ${fmtTime(oi.tAp!)}` : ''}`;
     if (vo.dataset.t !== txt) { vo.dataset.t = txt; vo.innerHTML = txt; }
   }
 }
