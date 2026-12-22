@@ -1,7 +1,8 @@
-// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Re-entry effects: a glowing plasma sheath on the lander's leading side, a long plasma trail behind it,
 // an orange glow light on the hull. Driven by the heat flux and the airflow from the flight model.
+// Visual only: applies no heat itself. Entry point: createReentry(scene) -> { update, intensity }.
 import * as THREE from 'three';
+import type { SimState } from './sim-types.ts';
 
 const NOISE = /* glsl */ `
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -15,7 +16,8 @@ vec3 plasmaCol(float k) {
   return k < 0.6 ? mix(a, b, k / 0.6) : mix(b, c, (k - 0.6) / 0.4);
 }`;
 
-export function createReentry(scene) {
+/** adds the (hidden) effect group to the scene */
+export function createReentry(scene: THREE.Scene) {
   const uni = { uTime: { value: 0 }, uI: { value: 0 } };
 
   // sheath: a squashed sphere around the lander, brightest at its leading cap and at the rim (fresnel)
@@ -82,7 +84,7 @@ export function createReentry(scene) {
   const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), q = new THREE.Quaternion();
   let I = 0;
   /** s: flight state; pos: lander position (render coords, centre of the hull); dt, t: seconds */
-  function update(s, pos, dt, t) {
+  function update(s: SimState, pos: THREE.Vector3, dt: number, t: number) {
     // intensity from the heat flux (heat-relevant entries reach ~100-250), eased so it swells and fades
     const target = s.status === 'flying' ? Math.min(1.15, Math.pow(Math.max(0, (s.heatFlux - 10) / 140), 0.7)) : 0;
     I += (target - I) * Math.min(1, dt * 3);

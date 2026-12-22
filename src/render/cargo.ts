@@ -1,28 +1,29 @@
-// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Cargo and base modules (prototype): simple procedural models in the lander's low-poly look.
 // cargoModel(type) is centred on its own height (it rides on the frame where the capsule sits);
 // deployed = true gives the version that stands in the base (panels unfolded, beacon blinking).
+// Meshes only: no game rules, no placement. Entry point: cargoModel.
 import * as THREE from 'three';
 import { CARGO } from '../sim/index.ts';
 
-const M = {};
-const mat = (key, color, o = {}) => (M[key] ??= new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.15, flatShading: true, ...o }));
+const M: Record<string, THREE.MeshStandardMaterial> = {};
+const mat = (key: string, color: number, o: THREE.MeshStandardMaterialParameters = {}) => (M[key] ??= new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.15, flatShading: true, ...o }));
 const hull = () => mat('hull', 0xdcdee6), dark = () => mat('dark', 0x202227), orange = () => mat('orange', 0xf27320),
   metal = () => mat('metal', 0x6b7079, { metalness: 0.6, roughness: 0.4 }), foil = () => mat('foil', 0xd9a633, { metalness: 0.8, roughness: 0.35 }),
   cells = () => mat('cells', 0x14245f, { metalness: 0.5, roughness: 0.25 }),
   lamp = () => mat('lamp', 0xff3b2f, { emissive: 0xff2a1a, emissiveIntensity: 2 });
 
-function add(g, geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
+function add(g: THREE.Group, geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
   const o = new THREE.Mesh(geo, m);
   o.position.set(x, y, z); o.rotation.set(rx, ry, rz);
   o.castShadow = true; o.receiveShadow = true;
   g.add(o);
   return o;
 }
-const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-const cyl = (r1, r2, h, n = 10) => new THREE.CylinderGeometry(r1, r2, h, n);
+const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
+const cyl = (r1: number, r2: number, h: number, n = 10) => new THREE.CylinderGeometry(r1, r2, h, n);
 
-const BUILD = {
+/** one builder per cargo type; h = height (m) of the model */
+const BUILD: Record<string, (g: THREE.Group, h: number, deployed?: boolean) => void> = {
   beacon(g, h) {
     add(g, box(0.9, 0.5, 0.9), dark(), 0, -h / 2 + 0.25);
     add(g, box(0.7, 0.12, 0.7), orange(), 0, -h / 2 + 0.56);
@@ -128,9 +129,9 @@ const BUILD = {
 };
 
 /** a cargo / module model; its origin is the centre of its height (h) */
-export function cargoModel(type, deployed = false) {
+export function cargoModel(type: string, deployed = false) {
   const g = new THREE.Group();
-  const h = CARGO[type]?.h ?? { module: 3, station: 4 }[type] ?? 2.2;
+  const h = (CARGO as Record<string, { h?: number }>)[type]?.h ?? ({ module: 3, station: 4 } as Record<string, number>)[type] ?? 2.2;
   (BUILD[type] ?? BUILD.beacon)(g, h, deployed);
   g.userData.h = h;
   return g;
