@@ -29,14 +29,7 @@ Rule: imports point down only.
 | `src/ui` | sim, game (today only the types in `src/game/sim-types.ts`) | render, app |
 | `src/app` | everything | - |
 
-Check it (no tool enforces this; each command must print nothing):
-
-```sh
-grep -rnE "['\"](\.\./)+(game|render|ui|app)/" src/sim
-grep -rnE "['\"](\.\./)+(render|ui|app)/" src/game
-grep -rnE "['\"](\.\./)+(game|ui|app)/" src/render
-grep -rnE "['\"](\.\./)+(render|app)/" src/ui
-```
+`npm run check:layers` enforces this; it is part of `npm run check` and CI.
 
 Outside the sim, import it only through `src/sim/index.ts`. Two files break this today and are the only
 allowed exceptions: `src/render/moon/terrain.ts` and `src/render/moon/uniforms.ts` import

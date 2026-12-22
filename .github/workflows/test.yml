@@ -14,6 +14,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run check:files
+      - run: npm run check:layers
       - run: node tools/module-map.ts --check
       - run: npm run task -- validate
       - run: npm run test:tools

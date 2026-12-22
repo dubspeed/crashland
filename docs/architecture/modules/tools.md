@@ -2,7 +2,7 @@
 
 # Module map: tools
 
-19 files, 1313 lines.
+21 files, 1421 lines.
 
 ## tools
 
@@ -10,6 +10,8 @@
 | --- | ---: | --- |
 | `check-files.test.ts` | 26 | Tests for the file size and header comment check. |
 | `check-files.ts` | 68 | Repo hygiene for small-context work: file length limits and header comments in src/, tools/, tests/. |
+| `check-layers.test.ts` | 62 | Tests for the layer rule check: which layer may import which, and the sim entry. |
+| `check-layers.ts` | 46 | Checks the layer rule of src/: app uses ui and render, ui uses game and sim, render and game use sim, sim uses nothing outside itself; code outside sim imports… |
 | `fixture.ts` | 59 | Test helper: a throwaway repo with planning folders in the OS temp directory. |
 | `module-map.test.ts` | 51 | Tests for the header comment extraction and purpose cells used by the module map generator. |
 | `module-map.ts` | 129 | Module map generator: writes docs/architecture/modules/<area>.md, one table per folder, from the header comments. |

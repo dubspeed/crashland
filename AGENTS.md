@@ -57,9 +57,10 @@ The project owner decides direction and approves PRDs.
 |---|---|---|
 | `npm run typecheck` | `tsc --noEmit` over `src`, `tests`, `tools` | 1 s |
 | `npm run check:files` | file length and header comments | 1 s |
+| `npm run check:layers` | forbidden imports between the layers of `src` | 1 s |
 | `npm run test:tools` | tests of the planning tools | 1 s |
 | `npm test` | sim and rule tests, representative selection | 1 min |
-| `npm run check` | everything fast: typecheck, file check, module map, task validation, tool tests, `npm test` | 1 min |
+| `npm run check` | everything fast: typecheck, file check, layer check, module map, task validation, tool tests, `npm test` | 1 min |
 | `npm run test:full` | every combination (`FULL=1`), as CI does | 2.5 min |
 | `npm run e2e` | build, then fly the real game in Chromium | 2 min |
 | `npm run dev` / `build` | dev server / static build in `dist/` | seconds |

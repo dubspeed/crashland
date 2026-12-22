@@ -18,6 +18,7 @@ Small Node programs in TypeScript, run directly (`node tools/task.ts`). They rea
 - `lib/validate.ts`: all validation rules. `lib/board.ts`: `BOARD.md`. `lib/render.ts`: list and show output.
 - `lib/create.ts`, `lib/update.ts`: new files, field changes. `lib/frontmatter.ts`, `lib/markdown.ts`: parsing.
 - `check-files.ts`: length and header check. Limits `MAX_CODE_LINES`, `MAX_CSS_LINES`, exceptions `ALLOWLIST`.
+- `check-layers.ts`: which layer may import which (`ALLOWED`), known exceptions `EXCEPTIONS`.
 - `module-map.ts`: writes `docs/architecture/modules/*.md` from the header comments; `--check` only compares.
 - `lib/header.ts`: reads a header comment.
 

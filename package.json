@@ -14,7 +14,8 @@
     "replay": "node tests/replay.ts",
     "task": "node tools/task.ts",
     "check:files": "node tools/check-files.ts",
-    "check": "npm run typecheck && npm run check:files && node tools/module-map.ts --check && node tools/task.ts validate && npm run test:tools && npm test",
+    "check:layers": "node tools/check-layers.ts",
+    "check": "npm run typecheck && npm run check:files && npm run check:layers && node tools/module-map.ts --check && node tools/task.ts validate && npm run test:tools && npm test",
     "assets": "blender --background --python blender/build_assets.py",
     "docs:map": "node tools/module-map.ts"
   },
