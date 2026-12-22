@@ -2,7 +2,7 @@
 id: T-0002
 title: Remove the unused pilot options aimX and aimZ
 prd: PRD-0002
-status: review
+status: done
 priority: 1
 size: S
 role: coder-small

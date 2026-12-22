@@ -2,7 +2,7 @@
 id: T-0006
 title: Check the layer rule automatically
 prd: PRD-0002
-status: review
+status: done
 priority: 2
 size: M
 role: coder-small

@@ -5,7 +5,7 @@
 ## PRD progress
 
 - [PRD-0001](prd/PRD-0001-planning-tooling-bootstrap.md) Planning tooling bootstrap (done): 1/1 tasks done
-- [PRD-0002](prd/PRD-0002-guard-rails-for-small-context-coders.md) Guard rails for small-context coders (approved): 0/13 tasks done
+- [PRD-0002](prd/PRD-0002-guard-rails-for-small-context-coders.md) Guard rails for small-context coders (approved): 2/13 tasks done
 - [PRD-0003](prd/PRD-0003-fix-confirmed-defects.md) Fix confirmed defects (draft): 0/6 tasks done
 - [PRD-0004](prd/PRD-0004-remove-dead-code-and-duplicates.md) Remove dead code and duplicates (draft): 0/6 tasks done
 - [PRD-0005](prd/PRD-0005-ui-polish-from-the-design-findings.md) UI polish from the design findings (draft): 0/7 tasks done
@@ -46,17 +46,15 @@
 | [T-0032](tasks/T-0032-fix-the-layout-of-the-difficulty-button-in-the-m.md) | 4 | S | coder-small | Fix the layout of the difficulty button in the menu |
 | [T-0033](tasks/T-0033-respect-reduced-motion-for-the-remaining-animati.md) | 4 | S | coder-small | Respect reduced motion for the remaining animations |
 
-## ready (13)
+## ready (11)
 
 ### PRD-0002
 
 | ID | P | Size | Role | Title |
 | --- | --- | --- | --- | --- |
-| [T-0002](tasks/T-0002-remove-the-unused-pilot-options-aimx-and-aimz.md) | 1 | S | coder-small | Remove the unused pilot options aimX and aimZ |
 | [T-0003](tasks/T-0003-make-three-weak-test-assertions-prove-what-they.md) | 2 | S | coder-small | Make three weak test assertions prove what they claim |
 | [T-0004](tasks/T-0004-golden-test-never-writes-its-file-unasked.md) | 2 | S | coder-small | Golden test never writes its file unasked |
 | [T-0005](tasks/T-0005-replay-command-reads-its-arguments-correctly.md) | 3 | S | coder-small | Replay command reads its arguments correctly |
-| [T-0006](tasks/T-0006-check-the-layer-rule-automatically.md) | 2 | M | coder-small | Check the layer rule automatically |
 | [T-0007](tasks/T-0007-check-that-dom-ids-used-in-code-exist.md) | 2 | S | coder-small | Check that DOM ids used in code exist |
 | [T-0008](tasks/T-0008-test-the-predicted-touchdown-against-the-real-fl.md) | 2 | S | coder-small | Test the predicted touchdown against the real flight |
 | [T-0009](tasks/T-0009-add-a-ui-check-for-buttons-and-keys.md) | 2 | M | coder-small | Add a UI check for buttons and keys |
@@ -66,10 +64,17 @@
 | [T-0013](tasks/T-0013-fail-in-ci-when-a-terrain-twin-changed-without-a.md) | 3 | S | coder-small | Fail in CI when a terrain twin changed without a GPU run |
 | [T-0014](tasks/T-0014-find-out-whether-the-brontes-approach-can-be-lan.md) | 3 | M | planner | Find out whether the Brontes approach can be landed |
 
-## done (1)
+## done (3)
 
 ### PRD-0001
 
 | ID | P | Size | Role | Title |
 | --- | --- | --- | --- | --- |
 | [T-0001](tasks/T-0001-build-planning-cli.md) | 1 | M | coder | Build the planning CLI and file check |
+
+### PRD-0002
+
+| ID | P | Size | Role | Title |
+| --- | --- | --- | --- | --- |
+| [T-0002](tasks/T-0002-remove-the-unused-pilot-options-aimx-and-aimz.md) | 1 | S | coder-small | Remove the unused pilot options aimX and aimZ |
+| [T-0006](tasks/T-0006-check-the-layer-rule-automatically.md) | 2 | M | coder-small | Check the layer rule automatically |
