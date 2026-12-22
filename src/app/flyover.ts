@@ -29,7 +29,7 @@ function rescueText(rescue: Rescue): string {
 /** start of a flight: open the briefing for a base or rescue mission (none on free flights); set = the flight's settings */
 export function openBriefing(set: Settings): void {
   const { mission, rescue } = app;
-  // base mission: a short fly-over of the base and the new target before the flight (tap or key skips it)
+  // base mission: a short fly-over of the base and the new target before the flight (its start button or Enter / Space ends it)
   cam.fly = mission || rescue ? 0 : null; cam.flyGo = false; // the briefing waits for its start button
   $('flyover').classList.remove('rescue');
   if (mission) $('flyover').innerHTML = missionText(mission, set);
@@ -39,8 +39,7 @@ export function openBriefing(set: Settings): void {
   }
 }
 
-// any tap or key skips the base fly-over
-// the briefing ends with its start button (or Enter / Space)
+// the briefing ends only with its start button (or Enter / Space); other taps and keys do not skip it
 /** the briefing's start button and keys */
 export function setupFlyover(): void {
   for (const ev of ['pointerdown', 'click']) $('flyover').addEventListener(ev, (e) => { if (closest(e, '#fly-go')) { e.preventDefault(); e.stopPropagation(); cam.flyGo = true; } });

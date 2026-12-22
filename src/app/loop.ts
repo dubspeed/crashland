@@ -39,7 +39,7 @@ function handleEvents(): void {
 
 /** one frame of flight; raw = real frame time, dt = the same capped (s). Returns the number of sim steps. */
 function stepFlight(raw: number, dt: number): number {
-  const { s, autopilot } = app;
+  const { s } = app;
   readInput(dt);
   // the flight waits while the base fly-over / rescue briefing runs
   // time warp: more fixed steps per frame (the physics stays the same); it drops back to 1× by itself
@@ -49,6 +49,7 @@ function stepFlight(raw: number, dt: number): number {
   let steps = 0;
   while (acc >= STEP && s.status === 'flying') {
     steps++;
+    const { autopilot } = app; // read per step: it may replace or remove itself
     if (autopilot) { const r = autopilot(s, doAct); if (r) Object.assign(input, r); }
     recordStep();
     S.advance(s, input);

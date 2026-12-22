@@ -8,7 +8,7 @@ export interface BuildOption { id: string; name: string; desc: string }
 /** a slot of the builder; short = label for narrow screens */
 export interface BuildSlot { id: SlotId; name: string; short: string; options: BuildOption[] }
 
-// ---------- lander builder: six slots, each option changes parts, masses and performance ----------
+// ---------- lander builder: eight slots, each option changes parts, masses and performance ----------
 export const BUILD_SLOTS: BuildSlot[] = [
   { id: 'capsule', name: 'Kapsel', short: 'Kapsel', options: [
     { id: 'duo', name: 'Zweisitzer', desc: '2 Crew · −500 kg' },

@@ -1,6 +1,6 @@
-// The ground height, terrainHeight(x, z), and the only place with module-level state of the sim: which
-// terrain is set up right now (planet relief, site, pads) and a small cache of asked points. newRound sets it
-// up through setupTerrain / setSite / setPads; every setter clears the cache.
+// The ground height, terrainHeight(x, z), and the only settable module-level state of the sim (relief.ts keeps
+// a cache): which terrain is set up right now (planet relief, site, pads), plus a small cache of asked points.
+// newRound sets it up through setupTerrain / setSite / setPads; every setter clears the cache.
 // The renderer draws the same shapes in GLSL (src/render): change both together.
 import { moonRelief } from './relief.ts';
 import { surfaceEdge, surfaceId, surfaceR } from '../planets.ts';

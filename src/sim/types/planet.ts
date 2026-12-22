@@ -1,5 +1,6 @@
 // Types of the planet records (data in planets.ts). One interface covers both level kinds: approach levels
-// (flat, start a few hundred metres up) and orbit levels (`orbit: true`, sphere of radius R).
+// (start 900-1800 m up, times 0.5 or 2 by ALT_LEVELS; no curvature, the ground itself has relief) and orbit
+// levels (`orbit: true`, sphere of radius R).
 // Types only, no code. Units: m, m/s, kg, degrees where noted.
 
 /** Aerobraking heights of an orbit planet with air (m above the surface), see orbit/info.ts aeroState. */
@@ -85,4 +86,4 @@ export interface Planet {
 }
 
 /** settings.orbit: another start orbit than the planet's own (base and rescue missions) */
-export type OrbitOverride = Partial<Pick<Planet, 'alt' | 'pe' | 'miss' | 'downrange' | 'vK'>>;
+export type OrbitOverride = Partial<Pick<Planet, 'alt' | 'pe' | 'miss' | 'downrange' | 'deorbitAt' | 'vK'>>;

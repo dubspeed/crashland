@@ -1,5 +1,5 @@
 // RCS mode (docking): the pad slides the lander, the lever moves it forward / back, no main engine.
-// What the controls then do is in input/read-input.ts and input/touch.ts.
+// What the controls then do is in input/read-input.ts and input/controls.ts.
 import { $ } from './dom.ts';
 import { app, touch } from './state.ts';
 

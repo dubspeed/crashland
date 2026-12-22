@@ -10,7 +10,7 @@ export const STEP = 1 / 120;
 export const G0 = 9.81;
 export const F_MAX = 185000;      // N, main engine
 export const ISP = 290;           // s
-export const FUEL_MAX = 600;     // kg capacity per tank (each mission loads planet.fuel in total)
+export const FUEL_MAX = 600;     // kg per tank; unused, not enforced
 export const FOOT_X = 2.0;        // m, half span of landing legs
 export const BAT_CAP = 100;       // %
 // cargo: the computer plans below the limit (the air and the canopy's jerk overshoot by ~15 %)

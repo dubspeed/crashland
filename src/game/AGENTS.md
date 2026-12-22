@@ -20,13 +20,18 @@ Money, base building, research, supply contracts and rescue scenarios. Tables an
 
 ## Add a base module
 
+A new id in `MISSIONS` makes finished bases incomplete (`isComplete` in `base.ts`): later planets lock and supply
+offers disappear. Block the task unless it says how old saves are handled.
+
 1. `src/sim/cargo-missions.ts`: entry in `CARGO`, id in `MISSIONS`.
 2. `base.ts`: what it needs in `REQS`, its science points in `SCIENCE`.
 3. `economy.ts`: its fee in `FEES`.
 4. `src/render/cargo.ts`: its model.
 5. Tests in `tests/base.test` and `tests/economy.test`; `npm run test:full`; numbers in `docs/gdd/balancing.md`.
 
-A supply cargo is not built: `supply: true` in `CARGO`, not in `MISSIONS` or `REQS`, id in `SUPPLY` (`base.ts`), fee.
+A supply cargo is not built: `supply: true` in `CARGO`, not in `MISSIONS` or `REQS`. It needs its id in `SUPPLY`
+and points in `SCIENCE` (both `base.ts`, else 0 points), a fee in `FEES` (`economy.ts`) and a model in
+`src/render/cargo.ts` (else it is drawn as the beacon).
 
 ## Add a research node
 

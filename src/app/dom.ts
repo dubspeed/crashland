@@ -1,7 +1,9 @@
 // Small DOM helpers of the app layer: element lookup and the two ways controls listen to pointers.
 // No game state here.
 
-/** the element with this id; every id used is in index.html (or was just rendered), so it is not checked */
+/** the element with this id; every id used is in index.html (or was just rendered), so it is not checked.
+ *  Ids rendered only sometimes (r-money, r-money-slot, r-score-more, sp-btn) can be null: keep the guard at
+ *  the caller */
 export const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 
 /** the closest ancestor of an event's target that matches the selector */

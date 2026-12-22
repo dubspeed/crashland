@@ -1,5 +1,6 @@
 // The air: density by height and the wind (levels, gusts, shear near the ground).
-// Drag and torque from it are computed in step/aero.ts, heating in heat.ts. Entry points: density, windAt.
+// Drag and torque from it are computed in step/aero.ts. Temperatures advance in step/heating.ts; heat.ts only
+// has exposure and the shield hint. Entry points: density, windAt.
 import { altitude } from './geometry.ts';
 import type { SimState } from './types/index.ts';
 

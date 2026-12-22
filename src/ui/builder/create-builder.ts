@@ -2,7 +2,8 @@
 // at the bottom), the camera flies to the chosen part and its variants appear as cards. Key figures are
 // bars against the standard build instead of a table.
 // This file only wires the modules of this folder together and holds open / close / select / choose.
-// It must not compute figures or build HTML itself. Main entry point: createBuilder(deps).
+// It must not compute figures or build HTML itself. createBuilder(deps) builds the builder; the folder's public
+// entry is ../builder.ts.
 import type { SlotId } from '../../game/sim-types.ts';
 import { createBuilderCamera } from './camera.ts';
 import { bindCanvasInput } from './canvas-input.ts';

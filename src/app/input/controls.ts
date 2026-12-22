@@ -1,5 +1,6 @@
 // The controls on screen (touch and mouse): thrust lever, tilt pad and the row of switches. The two pads fill
-// `touch` in state.ts, read every frame by read-input.ts; the switches act at once.
+// `touch` in state.ts, read every frame by read-input.ts, and the lever also sets s.limit; the switches act at
+// once.
 import { setLabel } from '../../ui/hud.ts';
 import { toggleView } from '../camera-control.ts';
 import { toggleCom } from '../debug.ts';

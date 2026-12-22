@@ -3,7 +3,7 @@
 // No flight code. Planet-specific tuning elsewhere: round.ts APPROACH_SIDE, parts/warnings.ts DV_NEED.
 import type { Planet } from './types/index.ts';
 
-/** approach levels: start a few hundred metres above the pad, flat ground */
+/** approach levels: start 900-1800 m up (times 0.5 or 2 by ALT_LEVELS); no curvature (the ground itself has relief) */
 export const PLANETS: Planet[] = [
   { id: 'luna', surface: 'luna-orbit', name: 'Luna', g: 1.62, alt: 900, vy: -60, vx: 3, tilt: 2, solar: 1.0, fuel: 175, rho: 0, H: 1, atmo: 'keine', drift: 0,
     text: 'Wenig Schwerkraft. Zum Üben.',

@@ -1,5 +1,6 @@
 // Career or sandbox: what is unlocked and what a rescue pays. Money rules are in game/economy.ts, the saved
-// account in storage.ts. Reads state only.
+// account in storage.ts. Changes no app state; loadCareer saves an account that has no research list yet (a new
+// one, or an old one it migrates).
 import * as B from '../game/base.ts';
 import { planetPay } from './lookups.ts';
 import { app } from './state.ts';

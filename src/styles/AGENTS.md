@@ -23,7 +23,8 @@ Plain CSS in twelve parts. `index.css` imports them; that order is the cascade.
 
 1. `grep -n "<class or id>" src/styles/*.css`: read all matches, in file order. The last match often wins.
 2. Change the rule that wins, not an earlier one.
-3. Check the media queries for the same selector (`max-width: 520px`, `max-width: 560px`, `max-height: 520px`).
+3. Check every `@media` block that has the selector (`grep -n "@media" src/styles/*.css`). Besides 520 and 560 px
+   there are widths of 400, 420, 559 and 720 px (and `min-width` 521 and 721 px) and `max-height: 500px`.
 
 ## Add a style
 

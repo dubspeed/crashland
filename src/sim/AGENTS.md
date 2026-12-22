@@ -8,14 +8,15 @@ planets, lander parts, cargo list, terrain height, touchdown grading and orbit f
 - Import from `src/game`, `src/render`, `src/ui`, `src/app` or `three`. Use the DOM or storage.
 - Use `Math.random`, `Date` or `performance.now` in a round. Random numbers come from the round's seeded function.
 - Reorder float arithmetic, step phases or random calls. Even `a * b * c` to `a * (b * c)` changes flights.
-- Regenerate `tests/golden.json`, unless the task says so. A failing golden test means your change is wrong.
+- Regenerate `tests/golden.json` unless your task says so (`docs/guides/testing.md`).
 - Change terrain only here. It exists a second time in GLSL (`src/render/moon/glsl-*.ts`); change both together.
 
 ## Files to know
 
 - `index.ts`: the public list. Other layers import only this file.
 - `types/state.ts`: every state field with its unit. `types/build.ts`: `Build`, `Spec`.
-- `constants.ts`: global numbers. `planets.ts`: `PLANETS` (approach) and `ORBIT_PLANETS`.
+- `constants.ts`: global numbers, for example `F_MAX` (N, standard main engine; the GDD lists thrust in kN).
+- `planets.ts`: `PLANETS` (approach) and `ORBIT_PLANETS`.
 - `round.ts` (`newRound`), `state.ts` (`createState`), `actions.ts` (`advance`, player actions).
 - `step/index.ts`: the order of one step; one file per phase next to it.
 - `parts/slots.ts` (options and German names), `parts/variants.ts` (figures), `parts/spec.ts` (the built lander).
@@ -40,7 +41,9 @@ planets, lander parts, cargo list, terrain height, touchdown grading and orbit f
 2. `parts/variants.ts` `PART_VARIANTS`: same id, model name, figures.
 3. `src/game/economy.ts` `PRICES`; if it must be researched, also `src/game/base.ts` `RESEARCH`.
 4. The model `src/assets/<model name>.glb` (see `blender/AGENTS.md`).
-5. A test in `tests/builder.test`; the figures in `docs/gdd/balancing-bauteile.md`.
+5. A new figure also needs `Spec` (`types/build.ts`) and `makeSpec` (`parts/spec.ts`).
+6. A chute option: the canopy size is `rigScale` in `src/render/ship.ts` (only `'large'` gives 1.24, else 1).
+7. A test in `tests/builder.test`; the figures in `docs/gdd/balancing-bauteile.md`.
 
 ## Verify
 

@@ -17,7 +17,8 @@ export interface Vec3 { x: number; y: number; z: number }
 export type SasMode = false | 'up' | 'hold' | 'retro' | 'retro2' | 'side' | 'target'
   | 'pro' | 'nrm' | 'anrm' | 'radout' | 'radin' | 'tgt' | 'atgt';
 
-/** stowed -> open -> cut (by the pilot) or torn (too fast); burned = lost to heat while stowed */
+/** stowed -> open -> cut (by the pilot); torn = too fast, or overheated while open; burned = the pack
+ *  overheated in any other state (also after cut / torn), so cut and torn are not final */
 export type ChuteState = 'stowed' | 'open' | 'cut' | 'torn' | 'burned';
 
 export interface CrewMember {

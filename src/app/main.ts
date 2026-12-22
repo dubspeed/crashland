@@ -1,7 +1,10 @@
 // Entry point of the game (loaded by index.html): sets the parts up in order, starts the loop, shows the menu.
-// No logic here. scene.ts must stay the first import: it loads the 3D models (top-level await), everything else
-// runs after that. Importing a file only creates its objects; listeners and scene objects are added by its setup
-// function, called below. The order of these calls is the order listeners run in, so keep it.
+// No logic here. scene.ts must stay the first import: it loads the 3D models with a top-level await, so
+// everything importing it (directly or indirectly) runs after that. Importing a file only creates its objects;
+// listeners and scene objects are added by its setup function, called below. Exception: importing
+// lander-builder.ts runs createBuilder(...), which registers the builder's listeners (window keydown Escape,
+// canvas pointer / wheel) before all others; keep it so. The order of the calls below is the order their
+// listeners run in, so keep it.
 import './scene.ts';
 import { setupBriefingClicks } from './approach.ts';
 import { setupBaseView } from './base-view.ts';

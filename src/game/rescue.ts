@@ -23,7 +23,7 @@ export interface RescueScenario {
 }
 
 /** landers that need help. agency: someone else's (flown by remote control), else your own crew vehicle.
- *  d: how much harder it makes the flight; fuelK: fuel left; planets: where it can be (null = everywhere) */
+ *  d: how much harder it makes the flight; fuelK: fuel left; combinations that cannot be flown: SKIP */
 export const LANDERS: Record<string, RescueLander> = {
   shuttle: { name: 'Fähre Pelikan', icon: '🚀', d: 0, fuelK: 1,
     build: { capsule: 'hab', engine: 'std', tanks: 'large', solar: 'std', battery: 'std', chute: 'std', shield: 'light', legs: 'wide' }, note: '4 Plätze, breite Beine' },
