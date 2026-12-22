@@ -1,13 +1,16 @@
-// Every level is landable by following the HUD: the autopilots in pilots.mjs only use player controls.
+// Every level is landable by following the HUD: the autopilots in pilots.ts only use player controls.
+// Takes for granted: the flight model basics (sim.test.ts). Runtime ~20 s.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/sim/index.ts';
-import { makePilot } from './pilots.mjs';
-import { recordPilot } from './replay-lib.mjs';
+import type { Planet, Settings, SimState } from '../src/sim/index.ts';
+import { makePilot } from './pilots.ts';
+import type { PilotOptions } from './pilots.ts';
+import { mustPlanet, recordPilot } from './replay-lib.ts';
 
-const fly = (P, opts = {}, seed = 5) => recordPilot(P, opts.wind ?? 0, seed, makePilot(S, P, opts), 600, opts.settings ?? {}).s;
-const dist = (s) => Math.hypot(s.x, s.z);
-function landedClean(s, maxD, label) {
+const fly = (P: Planet, opts: PilotOptions & { wind?: number; settings?: Partial<Settings> } = {}, seed = 5) => recordPilot(P, opts.wind ?? 0, seed, makePilot(S, P, opts), 600, opts.settings ?? {}).s;
+const dist = (s: SimState) => Math.hypot(s.x, s.z);
+function landedClean(s: SimState, maxD: number, label: string) {
   assert.equal(s.status, 'landed', `${label}: ${s.status} ${s.reason}`);
   assert.ok(dist(s) < maxD, `${label}: ${dist(s).toFixed(1)} m from the pad (max ${maxD})`);
   assert.equal(Object.keys(s.lost).length, 0, `${label}: lost ${Object.keys(s.lost)}`);
@@ -17,7 +20,7 @@ function landedClean(s, maxD, label) {
 
 for (const id of ['luna', 'mars', 'terra']) {
   test(`normal level ${id}: Retro 2 pilot lands on the pad`, () => {
-    const P = S.PLANETS.find((p) => p.id === id);
+    const P = mustPlanet(id);
     for (const seed of [3, 11, 29]) landedClean(fly(P, { mode: 'retro2' }, seed), 8, `${id} seed ${seed}`);
   });
 }
@@ -27,7 +30,7 @@ test('normal level terra with medium wind lands', () => {
 
 const ORB = Object.fromEntries(S.ORBIT_PLANETS.map((p) => [p.id, p]));
 // default settings: hints on, fine control by hand (the pilot follows the fine-control hint)
-for (const [id, maxD] of [['luna-orbit', 25], ['mars-orbit', 25], ['terra-orbit', 20], ['brontes-orbit', 40]]) {
+for (const [id, maxD] of [['luna-orbit', 25], ['mars-orbit', 25], ['terra-orbit', 20], ['brontes-orbit', 40]] as const) {
   test(`orbit level ${id}: following the cue lands on the pad`, () => landedClean(fly(ORB[id]), maxD, id));
 }
 test('orbit levels: braking a bit early or late still lands', () => {
@@ -67,7 +70,7 @@ for (const P of S.ORBIT_PLANETS) {
     for (const sign of [1, -1]) {
       const set = { orbit: S.missOrbit(P, sign) }, PP = { ...P, ...set.orbit };
       const s0 = S.newRound(P, 0, 5, set, {});
-      const tm = S.trackMiss(s0);
+      const tm = S.trackMiss(s0)!;
       assert.ok(Math.abs(Math.abs(tm.miss) - Math.abs(set.orbit.miss)) < 5, `miss ${tm.miss}`);
       assert.ok(tm.best > 5, 'the cheapest point is still ahead');
       const s = recordPilot(PP, 0, 5, makePilot(S, PP, { dropShield: 'hint' }), 1500, set, {}).s;

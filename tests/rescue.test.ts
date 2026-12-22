@@ -1,14 +1,16 @@
 // Rescue missions: every lander / orbit combination a planet offers is landable by following the HUD.
+// Here: scenarios are deterministic and varied, and the meeting plans lead to a docking.
+// Takes for granted: pilots.ts flies like a player. Runtime ~12 s (FULL=1: ~50 s).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/sim/index.ts';
 import * as B from '../src/game/base.ts';
 import * as R from '../src/game/rescue.ts';
-import { makePilot } from './pilots.mjs';
-import { recordPilot, replay, summary } from './replay-lib.mjs';
-import { FULL } from './rescue-lib.mjs';
+import { makePilot } from './pilots.ts';
+import { recordPilot, replay, summary } from './replay-lib.ts';
+import { FULL } from './env.ts';
 
-// (the flights per planet: rescue-<planet>.test.mjs, via rescue-lib.mjs)
+// (the flights per planet: rescue-<planet>.test.ts, via rescue-lib.ts)
 
 test('rescue scenarios: deterministic, varied, and the orbit override replays', () => {
   const P = S.ORBIT_PLANETS[0];
@@ -28,12 +30,12 @@ test('meeting plans: from 4-8 km ahead / behind, higher / lower, a plan, the app
   const P = S.ORBIT_PLANETS[0], L = R.LANDERS.shuttle;
   // (fast run: one of the four; FULL=1: all)
   for (const [phase, up] of [[0.55, 150], [0.6, -170], [-0.45, 120], [-0.4, -100]].slice(0, FULL ? 4 : 1)) {
-    const set = { orbit: R.orbitFor(P, 'module'), fuelMult: L.fuelK, site: B.BASE_SITES[P.id], target: { type: 'module', phase, up } }, PP = { ...P, ...set.orbit };
+    const set = { orbit: R.orbitFor(P, 'module'), fuelMult: L.fuelK, site: B.BASE_SITES[P.id], target: { type: 'module' as const, phase, up } }, PP = { ...P, ...set.orbit };
     const s0 = S.newRound(P, 0, 5, set, L.build);
     const plans = [1, 2, 3].map((k) => S.meetPlan(s0, k));
-    assert.ok(plans.some((m) => m.ok), `${phase} ${up}: no valid plan`);
+    assert.ok(plans.some((m) => m!.ok), `${phase} ${up}: no valid plan`);
     const { s } = recordPilot(PP, 0, 5, makePilot(S, PP, {}), 5000, set, L.build);
-    assert.ok(s.target.docked, `${phase} ${up}: not docked`);
+    assert.ok(s.target!.docked, `${phase} ${up}: not docked`);
     assert.equal(s.status, 'landed', `${phase} ${up}: ${s.reason}`);
   }
 });

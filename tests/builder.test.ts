@@ -1,12 +1,15 @@
 // Lander builder: every option does what it says, every build is flyable, replays include the build.
+// Takes for granted: pilots.ts flies like a player. Runtime ~20 s (FULL=1: ~60 s).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/sim/index.ts';
-import { makePilot } from './pilots.mjs';
-import { recordPilot, replay, summary } from './replay-lib.mjs';
-import { FULL } from './env.mjs';
+import type { BuildInput, Planet } from '../src/sim/index.ts';
+import { makePilot } from './pilots.ts';
+import type { PilotOptions } from './pilots.ts';
+import { recordPilot, replay, summary } from './replay-lib.ts';
+import { FULL } from './env.ts';
 
-const mass = (build, P = S.PLANETS[0]) => { const s = S.createState(P, { build, rnd: () => 0.5, windHeading: 0 }); return { s, m: S.massProps(s).m, dry: S.massProps(s).m - s.fuel0 }; };
+const mass = (build: BuildInput, P: Planet = S.PLANETS[0]) => { const s = S.createState(P, { build, rnd: () => 0.5, windHeading: 0 }); return { s, m: S.massProps(s).m, dry: S.massProps(s).m - s.fuel0 }; };
 const ALL = S.BUILD_SLOTS.flatMap((sl) => sl.options.filter((o) => o.id !== S.DEFAULT_BUILD[sl.id]).map((o) => ({ [sl.id]: o.id })));
 
 test('the standard build reproduces the original lander exactly', () => {
@@ -55,8 +58,8 @@ test('every build lands where the builder shows no warning (and the warnings fla
 });
 
 test('the heat shield keeps the rest of the lander far cooler on a normal Terra entry', () => {
-  const P = S.PLANETS[2], peak = (b) => {
-    const base = makePilot(S, P, { mode: 'retro2' }), mx = {};
+  const P = S.PLANETS[2], peak = (b: BuildInput) => {
+    const base = makePilot(S, P, { mode: 'retro2' }), mx: Record<string, number> = {};
     recordPilot(P, 0, 5, (s, act) => { for (const [k, v] of Object.entries(s.temp)) mx[k] = Math.max(mx[k] ?? 0, v); return base(s, act); }, 600, {}, b);
     return mx;
   };
@@ -98,7 +101,7 @@ test('dropping the shield when the HUD says so is safe and saves fuel', () => {
 });
 
 test('the hint waits for the re-entry: dropped at the start, the lander gets much hotter', () => {
-  const P = S.ORBIT_PLANETS[3], peak = (opt) => {
+  const P = S.ORBIT_PLANETS[3], peak = (opt: PilotOptions) => {
     const base = makePilot(S, P, opt); let mx = 0;
     recordPilot(P, 0, 5, (s, act) => { mx = Math.max(mx, s.temp.engine, s.temp.tankL, s.temp.tankR); return base(s, act); }, 600, {}, { shield: 'shield' });
     return mx;
@@ -109,19 +112,19 @@ test('the hint waits for the re-entry: dropped at the start, the lander gets muc
 
 test('attachment points: the standard build sits exactly where the original parts were, variants move what hangs on them', () => {
   const std = S.makeSpec();
-  for (const c of S.COMPONENTS) assert.deepEqual(std.comps.find((k) => k.id === c.id).pos, c.pos, c.id);
-  assert.deepEqual(S.makeSpec({ shield: 'shield' }).comps.find((c) => c.id === 'shield').pos, S.SHIELD.pos);
+  for (const c of S.COMPONENTS) assert.deepEqual(std.comps.find((k) => k.id === c.id)!.pos, c.pos, c.id);
+  assert.deepEqual(S.makeSpec({ shield: 'shield' }).comps.find((c) => c.id === 'shield')!.pos, S.SHIELD.pos);
   assert.equal(std.footX, S.FOOT_X);
-  const pos = (b, id) => S.makeSpec(b).comps.find((c) => c.id === id).pos;
+  const pos = (b: BuildInput, id: string) => S.makeSpec(b).comps.find((c) => c.id === id)!.pos;
   assert.ok(pos({ tanks: 'large' }, 'tankR')[0] > pos({}, 'tankR')[0] && pos({ tanks: 'small' }, 'tankR')[0] < pos({}, 'tankR')[0]);
   assert.ok(pos({ engine: 'eco', shield: 'shield' }, 'shield')[1] < S.SHIELD.pos[1]); // long bell: the shield sits lower
   assert.ok(pos({ chute: 'large' }, 'chute')[1] > pos({}, 'chute')[1]);
   assert.ok(S.makeSpec({ legs: 'wide' }).footX > S.FOOT_X && S.makeSpec({ legs: 'light' }).footX < S.FOOT_X);
   // bigger tanks further out: more inertia, the lander turns slower
-  const I = (b) => S.massProps(S.createState(S.PLANETS[0], { build: b, rnd: () => 0.5, windHeading: 0 })).I;
+  const I = (b: BuildInput) => S.massProps(S.createState(S.PLANETS[0], { build: b, rnd: () => 0.5, windHeading: 0 })).I;
   assert.ok(I({ tanks: 'large' }) > I({}));
   // wider feet: tilted, the low foot reaches further down
-  const tiltAlt = (b) => { const s = S.createState(S.PLANETS[0], { build: b, rnd: () => 0.5, windHeading: 0 }); s.x = 0; s.z = 0; s.y = 10; s.a = 0.2; s.b = 0; return S.altitude(s); };
+  const tiltAlt = (b: BuildInput) => { const s = S.createState(S.PLANETS[0], { build: b, rnd: () => 0.5, windHeading: 0 }); s.x = 0; s.z = 0; s.y = 10; s.a = 0.2; s.b = 0; return S.altitude(s); };
   assert.ok(tiltAlt({ legs: 'wide' }) < tiltAlt({}));
 });
 
@@ -130,7 +133,7 @@ test('base building: cargo replaces the capsule, is damaged by g-load or a hard 
   const s = S.newRound(P, 0, 2, {}, { payload: 'lab' });
   assert.equal(s.crew.length, 0);
   assert.ok(!s.spec.ids.has('capsule') && s.spec.ids.has('payload'));
-  assert.equal(S.gLimitOf(s), S.CARGO.lab.g * S.CARGO_MARGIN);
+  assert.equal(S.gLimitOf(s), S.CARGO.lab.g! * S.CARGO_MARGIN);
   // a cargo flight lands with the HUD pilot and the cargo intact
   const { s: f } = recordPilot(P, 0, 5, makePilot(S, P, {}), 600, {}, { payload: 'depot' });
   assert.equal(f.status, 'landed'); assert.equal(f.cargo, 'intact');

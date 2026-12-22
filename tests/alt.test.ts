@@ -1,10 +1,13 @@
+// The start-height setting of the approach levels: it scales the start, and the test pilot still lands.
+// Takes for granted: pilots.ts flies like a player. Runtime under 1 s.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/sim/index.ts';
-import { makePilot } from './pilots.mjs';
+import { makePilot } from './pilots.ts';
+import { mustPlanet } from './replay-lib.ts';
 
-const fly = (id, alt, seed) => {
-  const P = S.PLANETS.find((p) => p.id === id);
+const fly = (id: string, alt: number, seed: number) => {
+  const P = mustPlanet(id);
   const s = S.newRound(P, 0, seed, { alt }, {}), pilot = makePilot(S, s.planet, { mode: 'retro2' });
   const input = { thrust: false };
   while (s.status === 'flying' && s.t < 400) { Object.assign(input, pilot(s, (n) => S.act(s, n)) ?? {}); S.advance(s, input); }

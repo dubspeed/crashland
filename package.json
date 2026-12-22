@@ -7,15 +7,16 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --test-concurrency=4 \"tests/*.test.mjs\"",
-    "test:full": "FULL=1 node --test --test-concurrency=4 \"tests/*.test.mjs\"",
+    "test": "node --test --test-concurrency=4 \"tests/*.test.ts\"",
+    "test:full": "FULL=1 node --test --test-concurrency=4 \"tests/*.test.ts\"",
     "test:tools": "node --test \"tools/*.test.ts\"",
-    "e2e": "npm run build && node tests/e2e.mjs",
-    "replay": "node tests/replay.mjs",
+    "e2e": "npm run build && node tests/e2e.ts",
+    "replay": "node tests/replay.ts",
     "task": "node tools/task.ts",
     "check:files": "node tools/check-files.ts",
-    "check": "npm run typecheck && npm test",
-    "assets": "blender --background --python blender/build_assets.py"
+    "check": "npm run typecheck && npm run check:files && node tools/module-map.ts --check && node tools/task.ts validate && npm run test:tools && npm test",
+    "assets": "blender --background --python blender/build_assets.py",
+    "docs:map": "node tools/module-map.ts"
   },
   "repository": {
     "type": "git",
