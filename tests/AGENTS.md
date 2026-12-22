@@ -40,7 +40,7 @@ without extension.
 
 - One file: `node --test "tests/<topic>.test.*"` (seconds for rules, longer for flights)
 - `npm test` (about 1 min), `npm run test:full` (2.5 min; CI runs it), `npm run check:files` (1 s)
-- `npm run e2e` (2 to 4 min) needs Playwright with Chromium, which is not in `package.json`.
-  Port 4179 must be free. One level: `npm run e2e -- terra`
+- `npm run e2e` (about 2 min) needs Playwright with Chromium, which is not in `package.json`.
+  It picks a free port itself. One level: `npm run e2e -- terra`
 
 More: `docs/guides/testing.md`, `docs/architecture/sim.md`.

@@ -51,10 +51,10 @@ Note: the cargo numbers look like the Blender ones but are read as sRGB, so carg
 lander's. New **GLB** parts: use the Blender table. New **code** models: use this list.
 
 ## 3. Asset pipeline
-- Two Python scripts: base parts and variants — `TODO(path): blender/build_assets.py`,
-  `TODO(path): blender/build_variants.py` (imports the helpers of the first).
+- Two Python scripts: base parts and variants — `blender/build_assets.py`,
+  `blender/build_variants.py` (imports the helpers of the first).
 - Run: `blender --background --python <script>`. `npm run assets` runs **only** the base script.
-- Output: one GLB per part in `TODO(path): src/assets/`; the **file name is the asset name**. All GLBs there are
+- Output: one GLB per part in `src/assets/`; the **file name is the asset name**. All GLBs there are
   loaded automatically and inlined into the bundle (keep them small; today 3–32 KB each). Commit the GLBs.
 - Helpers: `reset()` · `mat()` · `cyl(r, depth, loc, verts, m, r2)` (r2 = cone) · `box(size, loc, m)` ·
   `strut(a, b, r, m, verts)` · `finish(name)` (joins all meshes, forces flat shading, exports).

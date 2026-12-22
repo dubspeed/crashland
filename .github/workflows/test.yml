@@ -13,5 +13,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run check:files
+      - run: node tools/module-map.ts --check
+      - run: npm run task -- validate
+      - run: npm run test:tools
       - run: npm run test:full # every rescue combination (npm test flies a selection)
       - run: npm run build

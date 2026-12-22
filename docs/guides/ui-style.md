@@ -224,4 +224,4 @@ Only write the DOM when a value changes (compare a `dataset` key); rewriting `in
 - `rgba(98,224,140,.35)` (research done) differs from `--ok`; `#c58bff` vs crew stripe `#c58cff`.
 - `.orbitline b` reads an undefined `--text`; `--sci` sits in a second `:root` block.
 - Later rules override earlier ones for `#td`, `.rcs`, `.toggles`, `#burn`, `.bd-slots`, `#alert` (many
-  `!important`): merge per component when splitting the stylesheet.
+  `!important`): merge per component (the stylesheet parts are in `src/styles/`).
