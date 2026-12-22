@@ -87,7 +87,7 @@ export function payout(s: PayoutState, type: string, result: MissionResult, cost
   if (delivered) add(result === 'intact' ? 'Prämie' : 'Prämie (beschädigt)', FEES[type] * feeMult * (result === 'intact' ? 1 : 0.4));
   if (delivered) { const d = Math.hypot(s.x, s.z); add('Präzision', d <= 3 ? 5000 : d <= 12 ? 2000 : 0); }
   if (s.status === 'landed') {
-    add('Treibstoff zurück', S.fuel(s) * econ.fuelPrice);
+    add('Treibstoff zurück', S.fuel(s as S.SimState) * econ.fuelPrice);
     add('Bergung Lander', cost.parts * (s.touch!.grade >= 2 ? RECOVER.hard : RECOVER.landed));
   }
   if (delivered) add('Basis-Einnahmen', econ.income);

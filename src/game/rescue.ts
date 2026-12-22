@@ -69,17 +69,17 @@ export const LEVELS = [{ name: 'Leicht', cls: 'ok' }, { name: 'Mittel', cls: 'wa
 /** the orbit override (settings.orbit) for a planet */
 export function orbitFor(planet: OrbitPlanet, id: string, sign = 1): OrbitOverride {
   const o = ORBITS[id];
-  if (o.aero) return { alt: AERO[planet.id][0], pe: AERO[planet.id][1], downrange: planet.downrange, ...(planet.deorbitAt ? { deorbitAt: planet.deorbitAt } : {}) };
-  const out: OrbitOverride = { alt: Math.round(planet.alt * o.alt!), downrange: Math.round(planet.downrange * o.dr!) };
+  if (o.aero) return { alt: AERO[planet.id][0], pe: AERO[planet.id][1], downrange: planet.downrange!, ...(planet.deorbitAt ? { deorbitAt: planet.deorbitAt } : {}) };
+  const out: OrbitOverride = { alt: Math.round(planet.alt * o.alt!), downrange: Math.round(planet.downrange! * o.dr!) };
   if (planet.deorbitAt) out.deorbitAt = Math.round(planet.deorbitAt * Math.min(o.dr!, 1 + (o.alt! - 1) * 0.5));
   if (o.vK) out.vK = o.vK;
   // the module waits above the air (laps of waiting must not decay the orbits)
   if (o.module && planet.aero) out.alt = Math.max(out.alt, planet.aero.top + 800);
   // the module: docking takes a couple of minutes, all of it before the braking point
   // the meeting happens where the plan burn is (the start, k laps later): mid-day, ~30° before the pad
-  if (o.module) out.downrange = Math.round(0.55 * planet.R);
+  if (o.module) out.downrange = Math.round(0.55 * planet.R!);
   // (not where the deorbit point is so far out that there is no room for the side burn before it: Brontes, high)
-  if (o.miss && (out.deorbitAt ?? 0) + 6000 < 0.9 * Math.PI * planet.R) Object.assign(out, S.missOrbit({ ...planet, alt: out.alt, deorbitAt: out.deorbitAt }, sign, 12));
+  if (o.miss && (out.deorbitAt ?? 0) + 6000 < 0.9 * Math.PI * planet.R!) Object.assign(out, S.missOrbit({ ...planet, alt: out.alt, deorbitAt: out.deorbitAt }, sign, 12));
   return out;
 }
 
