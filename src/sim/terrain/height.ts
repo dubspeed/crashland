@@ -2,7 +2,7 @@
 // terrain is set up right now (planet relief, site, pads) and a small cache of asked points. newRound sets it
 // up through setupTerrain / setSite / setPads; every setter clears the cache.
 // The renderer draws the same shapes in GLSL (src/render): change both together.
-import { moonRelief } from '../../render/moon.ts';
+import { moonRelief } from './relief.ts';
 import { surfaceEdge, surfaceId, surfaceR } from '../planets.ts';
 import type { Pad, Planet } from '../types/index.ts';
 import { noise, PAD_R, rough, sstep } from './noise.ts';

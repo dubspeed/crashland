@@ -86,7 +86,7 @@ export function createReentry(scene: THREE.Scene) {
   /** s: flight state; pos: lander position (render coords, centre of the hull); dt, t: seconds */
   function update(s: SimState, pos: THREE.Vector3, dt: number, t: number) {
     // intensity from the heat flux (heat-relevant entries reach ~100-250), eased so it swells and fades
-    const target = s.status === 'flying' ? Math.min(1.15, Math.pow(Math.max(0, (s.heatFlux - 10) / 140), 0.7)) : 0;
+    const target = s.status === 'flying' ? Math.min(1.15, Math.pow(Math.max(0, (s.heatFlux! - 10) / 140), 0.7)) : 0;
     I += (target - I) * Math.min(1, dt * 3);
     uni.uI.value = I; uni.uTime.value = t;
     group.visible = I > 0.01;
