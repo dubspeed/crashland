@@ -7,10 +7,11 @@ export interface Doc { fields: Fields; body: string }
 
 function unquote(raw: string): string {
   const s = raw.trim();
-  if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) {
+  // Strip quotes only if the whole value is one quoted string: `'a' = 'a'` stays as it is.
+  if (/^"(?:[^"\\]|\\.)*"$/.test(s)) {
     try { return String(JSON.parse(s)); } catch { throw new Error(`bad double-quoted value ${s}`); }
   }
-  if (s.length >= 2 && s.startsWith("'") && s.endsWith("'")) return s.slice(1, -1).replaceAll("''", "'");
+  if (/^'(?:[^']|'')*'$/.test(s)) return s.slice(1, -1).replaceAll("''", "'");
   return s;
 }
 
@@ -25,7 +26,8 @@ function splitInline(inner: string): string[] {
       current += c;
       if (c === '\\' && quote === '"') current += inner[++i] ?? '';
       else if (c === quote) quote = '';
-    } else if ((c === '"' || c === "'") && current.trim() === '') {
+    } else if (c === '"' || (c === "'" && !/[\p{L}\p{N}]$/u.test(current))) {
+      // A quote protects commas anywhere in an item; an apostrophe inside a word is not a quote.
       quote = c;
       current += c;
     } else if (c === ',') {

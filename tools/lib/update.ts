@@ -55,10 +55,10 @@ function toValue(item: Item, field: string, values: string[]): Value {
   const listFields = item.kind === 'task' ? C.TASK_LIST_FIELDS : C.PRD_LIST_FIELDS;
   const [first = ''] = values;
   if (!listFields.includes(field)) return values.join(' ');
+  // Every argument is one shell command: never split it, and `[ -f a ]` is a command, not an inline list.
+  if (field === 'verify') return values.map((v) => v.trim()).filter(Boolean);
   if (values.length === 1 && first.trim().startsWith('[')) return parseValue(first);
-  // Shell commands may contain commas; paths and ids do not.
-  const parts = field === 'verify' ? values : values.flatMap((v) => v.split(','));
-  return parts.map((v) => v.trim()).filter(Boolean);
+  return values.flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean);
 }
 
 export function setField(store: Store, id: string, field: string, values: string[]): string {

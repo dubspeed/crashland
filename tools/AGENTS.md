@@ -20,7 +20,7 @@ Small Node programs in TypeScript, run directly (`node tools/task.ts`). They rea
 - `check-files.ts`: length and header check. Limits `MAX_CODE_LINES`, `MAX_CSS_LINES`, exceptions `ALLOWLIST`.
 - `check-layers.ts`: which layer may import which (`ALLOWED`), known exceptions `EXCEPTIONS`.
 - `module-map.ts`: writes `docs/architecture/modules/*.md` from the header comments; `--check` only compares.
-- `lib/header.ts`: reads a header comment.
+- `lib/header.ts`: reads a header comment. `lib/imports.ts`: the import specifiers of a source file.
 
 ## Add a validation rule
 

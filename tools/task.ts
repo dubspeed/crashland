@@ -3,8 +3,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseArgs } from './lib/args.ts';
+import { checkValues, parseArgs } from './lib/args.ts';
 import { board } from './lib/board.ts';
+import { PRD_STATUS, PRIORITIES, ROLES, SIZES, TASK_STATUS } from './lib/config.ts';
 import { create } from './lib/create.ts';
 import { listTable, show } from './lib/render.ts';
 import { find, load, makeStore, str, UserError, type Store } from './lib/store.ts';
@@ -25,6 +26,11 @@ const HELP = `Usage: node tools/task.ts <command>
   validate                                        exit 1 on errors
   board                                           regenerate docs/planning/BOARD.md
   help`;
+
+/** Allowed flag values; `list --status` covers tasks and PRDs. */
+const FLAG_VALUES: Record<string, readonly string[]> = {
+  status: [...new Set<string>([...TASK_STATUS, ...PRD_STATUS])], role: ROLES, size: SIZES, priority: PRIORITIES,
+};
 
 export interface Result { code: number; out: string }
 
@@ -52,6 +58,7 @@ function dispatch(store: Store, command: string, rest: string[]): Result {
     list: ['status', 'prd', 'role'], next: ['role'], new: ['prd', 'size', 'role', 'priority'],
   };
   const { positional, flags } = parseArgs(rest, flagsFor[command] ?? []);
+  checkValues(flags, FLAG_VALUES);
   const [first = '', second = ''] = positional;
   switch (command) {
     case 'list': {

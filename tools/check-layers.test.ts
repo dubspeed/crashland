@@ -60,3 +60,50 @@ test('the first known exception is not reported', () => {
     fx.cleanup();
   }
 });
+
+/** the problems of a repo that holds only these files */
+function problemsOf(files: Record<string, string>): string[] {
+  const fx = fixture();
+  try {
+    for (const [path, content] of Object.entries(files)) fx.file(path, content);
+    return checkLayers(fx.store.repoDir);
+  } finally {
+    fx.cleanup();
+  }
+}
+
+test('sim and game import no packages, other layers may', () => {
+  const source = "import * as C from 'cannon-es';\nimport 'node:fs';\n";
+  assert.equal(problemsOf({ 'src/sim/a.ts': source, 'src/game/a.ts': source }).length, 4);
+  assert.deepEqual(problemsOf({ 'src/render/a.ts': source }), []);
+});
+
+test('reports absolute specifiers', () => {
+  assert.match(problemsOf({ 'src/sim/a.ts': "import { x } from '/src/app/x.ts';\n" }).join(), /relative import/);
+});
+
+test('reports JavaScript files under src', () => {
+  const problems = problemsOf({ 'src/sim/a.js': "import '../app/x.ts';\n", 'src/b.mjs': '' });
+  assert.equal(problems.filter((p) => p.includes('is JavaScript')).length, 2);
+  assert.ok(problems.some((p) => p.includes('sim must not use app')));
+});
+
+test('reports dynamic imports, also with a plain backtick string', () => {
+  const source = "await import('../app/a.ts');\nawait import(`../app/b.ts`);\nconst s = `${await import('../app/c.ts')}`;\n";
+  assert.equal(problemsOf({ 'src/sim/a.ts': source }).length, 3);
+});
+
+test('reports imports of files outside the layer folders', () => {
+  const source = "import '../main.ts';\nimport '../styles/index.css';\nimport '../../tools/task.ts';\nimport '../../../x.ts';\n";
+  const problems = problemsOf({ 'src/app/a.ts': source });
+  assert.equal(problems.length, 4);
+  for (const p of problems) assert.match(p, /outside the layer folders/);
+});
+
+test('ignores imports in comments, strings, templates and after regular expressions', () => {
+  const source = [
+    "// taken from 'moon'", "/* import x from 'y' */", `const a = "from 'z'";`, "const b = `import 'w' ${a} from 'v'`;",
+    `const c = /['"\\/]/g; const d = 4 / 2; // it's`, "import { e } from './e.ts';",
+  ].join('\n');
+  assert.deepEqual(problemsOf({ 'src/sim/a.ts': source }), []);
+});

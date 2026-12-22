@@ -1,9 +1,13 @@
 // Tests for the CLI commands against a temporary planning directory.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { fixture, type Fixture } from './fixture.ts';
+import { load } from './lib/store.ts';
 import { run } from './task.ts';
 
 let fx: Fixture;
@@ -15,7 +19,7 @@ const cmd = (...args: string[]) => run(args, fx.store);
 test('new creates files with increasing ids and slugs', () => {
   assert.equal(cmd('new', 'prd', 'Über Lander!').out, 'docs/planning/prd/PRD-0001-ueber-lander.md');
   assert.match(cmd('new', 'task', 'First', '--prd', 'PRD-0001', '--priority', '2').out, /T-0001-first\.md$/);
-  assert.match(cmd('new', 'task', 'Second', '--size', 'L').out, /T-0002-second\.md\nfix: .*size "L"/);
+  assert.match(cmd('new', 'task', 'Second', '--size', 'M').out, /T-0002-second\.md$/);
   assert.match(fx.read('docs/planning/tasks/T-0001-first.md'), /prd: PRD-0001\nstatus: draft\npriority: 2/);
   assert.equal(cmd('new', 'task', 'x', '--bogus', 'y').code, 1);
 });
@@ -70,6 +74,50 @@ test('set handles lists and refuses changes that add errors', () => {
   assert.equal(cmd('set', 'T-0001', 'verify', 'echo a, b', 'true').code, 0);
   assert.equal(cmd('set', 'T-0001', 'touches', 'a.ts,src/**/*.ts').code, 0);
   assert.match(fx.read('docs/planning/tasks/T-0001-x.md'), /touches:\n {2}- a\.ts\n {2}- src\/\*\*\/\*\.ts\nverify:\n {2}- echo a, b\n {2}- true/);
+});
+
+test('set verify takes each argument as one command, also one that starts with "["', () => {
+  fx.task('T-0001', { status: 'draft' });
+  for (const commands of [['[ -f package.json ]'], ['[ -f a ] && [ -f b ]'], ["'a' = 'a'", '[1, 2]', 'echo a, b']]) {
+    assert.equal(cmd('set', 'T-0001', 'verify', ...commands).code, 0);
+    assert.deepEqual(load(fx.store).items[0]!.fields.verify, commands);
+  }
+});
+
+test('invalid flag values fail, name the allowed values and write nothing', () => {
+  for (const [flag, value, allowed] of [['priority', '9', '1, 2, 3, 4, 5'], ['size', 'L', 'S, M'], ['role', 'x', 'coder']]) {
+    const { code, out } = cmd('new', 'task', 'x', `--${flag}`, value!);
+    assert.equal(code, 1);
+    assert.ok(out.includes(`invalid --${flag} "${value}"; use one of: ${allowed}`), out);
+  }
+  assert.equal(load(fx.store).items.length, 0);
+  assert.match(cmd('list', '--status', 'redy').out, /use one of: draft, ready,.*approved/);
+  assert.equal(cmd('list', '--status', 'approved').code, 0);
+  assert.match(cmd('next', '--role', 'coder-smal').out, /use one of: coder-small, coder, planner/);
+});
+
+test('new refuses an id beyond T-9999', () => {
+  fx.task('T-9999');
+  const { code, out } = cmd('new', 'task', 'x');
+  assert.equal(code, 1);
+  assert.match(out, /ids end at T-9999/);
+  assert.deepEqual(readdirSync(join(fx.store.planningDir, 'tasks')), ['T-9999-x.md']);
+});
+
+test('new skips a locked id and leaves no lock of its own', () => {
+  fx.file('docs/planning/tasks/.T-0001.lock', '');
+  assert.match(cmd('new', 'task', 'x').out, /T-0002-x\.md$/);
+  assert.deepEqual(readdirSync(join(fx.store.planningDir, 'tasks')), ['.T-0001.lock', 'T-0002-x.md']);
+});
+
+test('six parallel new runs get six different ids', async () => {
+  const script = fileURLToPath(new URL('./task.ts', import.meta.url));
+  const env = { PATH: process.env.PATH, REPO_DIR: fx.store.repoDir, PLANNING_DIR: fx.store.planningDir };
+  const runs = Array.from({ length: 6 }, (_, i) => promisify(execFile)(process.execPath, [script, 'new', 'task', `p${i}`], { env }));
+  await Promise.all(runs);
+  const names = readdirSync(join(fx.store.planningDir, 'tasks'));
+  assert.equal(names.length, 6, names.join());
+  assert.equal(new Set(names.map((n) => n.slice(0, 6))).size, 6, names.join());
 });
 
 test('board is deterministic and shows PRD progress', () => {

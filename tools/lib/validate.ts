@@ -58,6 +58,16 @@ function checkPrdApproved(item: Item, prds: Map<string, string>, error: Say): vo
   error(`${prd} is ${state}: ${fix}`);
 }
 
+function checkDeps(item: Item, ids: Set<string>, dropped: Set<string>, error: Say): void {
+  const open = C.OPEN_TASK_STATUS.includes(str(item, 'status'));
+  for (const dep of list(item, 'depends_on')) {
+    if (!(dep.startsWith('T-') && ids.has(dep))) error(`depends_on "${dep}" is not an existing task id`);
+    else if (open && dropped.has(dep)) {
+      error(`depends_on "${dep}" is dropped, so this task can never start; remove the entry or drop this task`);
+    }
+  }
+}
+
 function checkTask(store: Store, item: Item, ids: Set<string>, report: { error: Say; warn: Say }): void {
   const { error, warn } = report;
   const status = str(item, 'status');
@@ -65,12 +75,9 @@ function checkTask(store: Store, item: Item, ids: Set<string>, report: { error: 
   oneOf(item, 'status', C.TASK_STATUS, error);
   oneOf(item, 'size', C.SIZES, error);
   oneOf(item, 'role', C.ROLES, error);
-  if (!/^[1-5]$/.test(str(item, 'priority'))) error('priority must be 1 (highest) to 5');
+  if (!(C.PRIORITIES as readonly string[]).includes(str(item, 'priority'))) error('priority must be 1 (highest) to 5');
   const prd = str(item, 'prd');
   if (prd !== 'none' && !(prd.startsWith('PRD-') && ids.has(prd))) error(`prd "${prd}" does not exist; use a PRD id or none`);
-  for (const dep of list(item, 'depends_on')) {
-    if (!(dep.startsWith('T-') && ids.has(dep))) error(`depends_on "${dep}" is not an existing task id`);
-  }
   if (!C.CLOSED_STATUS.includes(status)) checkContext(store, item, error);
   if (!C.COMPLETE_TASK_STATUS.includes(status)) return;
   checkSections(item, C.TASK_FILLED, C.TASK_PRESENT, error);
@@ -128,6 +135,10 @@ export function validate(store: Store, loaded: Loaded): Report {
       checkTask(store, item, ids, report);
       checkPrdApproved(item, prds, report.error);
     } else checkPrd(store, item, report);
+  }
+  const dropped = new Set(loaded.items.filter((i) => str(i, 'status') === 'dropped').map((i) => str(i, 'id')));
+  for (const item of loaded.items.filter((i) => i.kind === 'task')) {
+    checkDeps(item, ids, dropped, (m) => void errors.push(`${label(item)}: ${m}`));
   }
   errors.push(...findCycles(loaded.items.filter((i) => i.kind === 'task')));
   return { errors, warnings };

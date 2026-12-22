@@ -21,6 +21,24 @@ test('frontmatter parses lists and quotes and round-trips', () => {
   assert.throws(() => parse('---\na: [1\n---\n'), /not closed/);
 });
 
+test('inline lists keep quoted commas; only a fully quoted block item loses its quotes', () => {
+  const doc = parse(`---\na: [node -e "f(1,2)", npm test]\nb: [don't, stop]\nc:\n  - 'a' = 'a'\n  - "x" != "y"\n  - 'it''s'\n---\n`);
+  assert.deepEqual(doc.fields, { a: ['node -e "f(1,2)"', 'npm test'], b: ["don't", 'stop'], c: ["'a' = 'a'", '"x" != "y"', "it's"] });
+  assert.deepEqual(parse(serialize(doc)), doc);
+});
+
+test('an open task must not depend on a dropped one', () => {
+  fx.task('T-0001', { status: 'dropped' });
+  for (const status of ['draft', 'ready', 'in-progress', 'review']) {
+    fx.task('T-0002', { status, depends_on: ['T-0001'] });
+    assert.match(errors(), /T-0002.*"T-0001" is dropped, so this task can never start/, status);
+  }
+  for (const status of ['done', 'dropped']) {
+    fx.task('T-0002', { status, depends_on: ['T-0001'] });
+    assert.equal(errors(), '', status);
+  }
+});
+
 test('a complete task has no errors', () => {
   fx.task('T-0001');
   assert.deepEqual(report(), { errors: [], warnings: [] });

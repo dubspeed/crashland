@@ -23,3 +23,13 @@ export function parseArgs(argv: string[], allowed: string[]): Args {
   }
   return { positional, flags };
 }
+
+/** Rejects a flag value that is not in the list for its flag; flags without a list take any value. */
+export function checkValues(flags: Record<string, string>, allowed: Record<string, readonly string[]>): void {
+  for (const [name, value] of Object.entries(flags)) {
+    const values = allowed[name];
+    if (values && !values.includes(value)) {
+      throw new UserError(`invalid --${name} "${value}"; use one of: ${values.join(', ')}`);
+    }
+  }
+}
