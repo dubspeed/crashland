@@ -13,7 +13,7 @@ context:
   - src/styles/01-base.css
 touches:
   - src/styles/01-base.css
-  - tests/ui-check.ts
+  - tests/ui-cases/result-keys.ts
   - docs/guides/ui-art-findings.md
   - docs/architecture/modules/styles.md
   - docs/architecture/modules/tests.md
@@ -31,20 +31,33 @@ updated: 2026-12-22
 The buttons of the result window show "R" and "M" as key hints, on phones too. Other hints are already hidden with
 `@media (pointer: coarse)`. Do the same here.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/ui-check.ts`. T-0009 creates it, so it could not be listed in `context`.
-2. In `tests/ui-check.ts` add this case at the end of `CASES`. Run it before the fix: it must fail.
+1. Also read `tests/ui-lib.ts` and, as an example, `tests/ui-cases/leave-flight.ts`. T-0009 creates them, so they could not be listed in `context`.
+2. Create `tests/ui-cases/result-keys.ts` with this content; `tests/ui-check.ts` finds it by itself. Run `npm run test:ui -- result` before the fix: it must fail.
 
    ```ts
-   { name: 'touch: the result buttons show no keys', touch: true, run: async (page) => {
-     const n = await page.evaluate(() => [...document.querySelectorAll('.sheet .row button kbd')].filter((k) => getComputedStyle(k).display !== 'none').length);
-     if (n) throw new Error(`${n} keys shown`);
-   } },
+   // UI case: Touch: the result buttons show no keys.
+   import type { UiCase } from '../ui-lib.ts';
+
+   export const uiCase: UiCase = {
+     name: 'touch: the result buttons show no keys',
+     touch: true,
+     async run(page) {
+       const n = await page.evaluate(() => [...document.querySelectorAll('.sheet .row button kbd')].filter((k) => getComputedStyle(k).display !== 'none').length);
+       if (n) throw new Error(`${n} keys shown`);
+     },
+   };
    ```
 3. `src/styles/01-base.css`: directly after the rule `.sheet .row button kbd` add `@media (pointer: coarse) { .sheet .row button kbd { display: none; } }`.
-4. Delete the finding "Phone result: keyboard chips R / M show on touch ..." from `docs/guides/ui-art-findings.md`.
-5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
+4. The case relies on `(pointer: coarse)` matching in the test page (`hasTouch` and `isMobile`). Tried: it matches in headless Chromium, and the case passes with this rule. If the case still fails after step 3, evaluate `matchMedia('(pointer: coarse)').matches` in the page; if that is `false`, block the task with this result. Do not change the case or the CSS condition.
+5. Delete the finding "Phone result: keyboard chips R / M show on touch ..." from `docs/guides/ui-art-findings.md`.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

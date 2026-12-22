@@ -5,7 +5,7 @@
 ## PRD progress
 
 - [PRD-0001](prd/PRD-0001-planning-tooling-bootstrap.md) Planning tooling bootstrap (done): 1/1 tasks done
-- [PRD-0002](prd/PRD-0002-guard-rails-for-small-context-coders.md) Guard rails for small-context coders (approved): 2/13 tasks done
+- [PRD-0002](prd/PRD-0002-guard-rails-for-small-context-coders.md) Guard rails for small-context coders (approved): 2/14 tasks done
 - [PRD-0003](prd/PRD-0003-fix-confirmed-defects.md) Fix confirmed defects (draft): 0/6 tasks done
 - [PRD-0004](prd/PRD-0004-remove-dead-code-and-duplicates.md) Remove dead code and duplicates (draft): 0/6 tasks done
 - [PRD-0005](prd/PRD-0005-ui-polish-from-the-design-findings.md) UI polish from the design findings (draft): 0/7 tasks done
@@ -46,7 +46,7 @@
 | [T-0032](tasks/T-0032-fix-the-layout-of-the-difficulty-button-in-the-m.md) | 4 | S | coder-small | Fix the layout of the difficulty button in the menu |
 | [T-0033](tasks/T-0033-respect-reduced-motion-for-the-remaining-animati.md) | 4 | S | coder-small | Respect reduced motion for the remaining animations |
 
-## ready (11)
+## ready (12)
 
 ### PRD-0002
 
@@ -63,6 +63,7 @@
 | [T-0012](tasks/T-0012-compare-the-sim-terrain-with-the-shader-terrain.md) | 2 | M | coder | Compare the sim terrain with the shader terrain on the GPU |
 | [T-0013](tasks/T-0013-fail-in-ci-when-a-terrain-twin-changed-without-a.md) | 3 | S | coder-small | Fail in CI when a terrain twin changed without a GPU run |
 | [T-0014](tasks/T-0014-find-out-whether-the-brontes-approach-can-be-lan.md) | 3 | M | planner | Find out whether the Brontes approach can be landed |
+| [T-0034](tasks/T-0034-sample-the-sim-terrain-for-the-gpu-comparison.md) | 2 | S | coder | Sample the sim terrain for the GPU comparison |
 
 ## done (3)
 

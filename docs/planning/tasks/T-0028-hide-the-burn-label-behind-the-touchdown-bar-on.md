@@ -13,7 +13,7 @@ context:
   - src/styles/12-polish-research.css
 touches:
   - src/styles/12-polish-research.css
-  - tests/ui-check.ts
+  - tests/ui-cases/burn-label.ts
   - docs/guides/ui-art-findings.md
   - docs/architecture/modules/styles.md
   - docs/architecture/modules/tests.md
@@ -31,20 +31,32 @@ updated: 2026-12-22
 On phones the burn label (`#burn-label`, "in 12 s", "BURN!") sits at the left edge, where the touchdown bar (`#td`) appears
 close to the ground. Both are drawn over each other. Hide the label while the bar is visible; the message line shows "BURN!" too.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/ui-check.ts`. T-0009 creates it, so it could not be listed in `context`.
-2. In `tests/ui-check.ts` add this case at the end of `CASES`. Run it before the fix: it must fail.
+1. Also read `tests/ui-lib.ts` and, as an example, `tests/ui-cases/leave-flight.ts`. T-0009 creates them, so they could not be listed in `context`.
+2. Create `tests/ui-cases/burn-label.ts` with this content; `tests/ui-check.ts` finds it by itself. Run `npm run test:ui -- burn` before the fix: it must fail.
 
    ```ts
-   { name: 'phone: no burn label next to the touchdown bar', touch: true, run: async (page) => {
-     await startLuna(page);
-     const shown = () => page.evaluate(() => getComputedStyle(document.getElementById('burn-label')!).display !== 'none');
-     if (!await shown()) throw new Error('label missing high up');
-     await page.evaluate(() => { const s = window.__crashland.state; Object.assign(s, { x: 0, z: 0, vx: 0, vz: 0, vy: -3, y: window.__crashland.S.terrainHeight(0, 0) + 60 }); });
-     await page.waitForTimeout(300); await expectHidden(page, 'td', false);
-     if (await shown()) throw new Error('label still visible');
-   } },
+   // UI case: Phone: no burn label next to the touchdown bar.
+   import { expectHidden, startLuna, type UiCase } from '../ui-lib.ts';
+
+   export const uiCase: UiCase = {
+     name: 'phone: no burn label next to the touchdown bar',
+     touch: true,
+     async run(page) {
+       await startLuna(page);
+       const shown = () => page.evaluate(() => getComputedStyle(document.getElementById('burn-label')!).display !== 'none');
+       if (!await shown()) throw new Error('label missing high up');
+       await page.evaluate(() => { const s = window.__crashland.state; Object.assign(s, { x: 0, z: 0, vx: 0, vz: 0, vy: -3, y: window.__crashland.S.terrainHeight(0, 0) + 60 }); });
+       await page.waitForTimeout(300); await expectHidden(page, 'td', false);
+       if (await shown()) throw new Error('label still visible');
+     },
+   };
    ```
 3. `src/styles/12-polish-research.css`: in the block `@media (max-width: 520px), (max-height: 520px)`, directly after the `#burn-label` rule, add `#hud:has(#td:not([hidden])) #burn-label { display: none !important; } /* the touchdown bar covers it */`. The `!important` is needed because the rule above has one.
 4. Delete the finding "Phone flight: the burn label under the left strip collides ..." from `docs/guides/ui-art-findings.md`.

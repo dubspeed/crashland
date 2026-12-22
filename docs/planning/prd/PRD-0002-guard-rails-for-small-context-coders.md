@@ -61,9 +61,9 @@ the pad, where a real defect exists (T-0018).
 5. T-0006 Layer check in `npm run check` and CI.
 6. T-0007 DOM id check in `npm run check` and CI (after T-0006, same files).
 7. T-0008 Prediction against the real flight.
-8. T-0009 UI check in a browser. The UI tasks of PRD-0003 and PRD-0005 add their cases to it.
+8. T-0009 UI check in a browser. The UI tasks of PRD-0003 and PRD-0005 add one case file each (`tests/ui-cases/`).
 9. T-0010 e2e: unknown level names fail, Luna and Mars are flown.
 10. T-0011 Stale statements in docs and comments.
-11. T-0012 GPU comparison of the terrain.
+11. T-0034 Terrain samples and uniforms as plain data, then T-0012 GPU comparison of the terrain.
 12. T-0013 Terrain fingerprint for CI (after T-0012).
 13. T-0014 Is the Brontes approach landable? (planner)

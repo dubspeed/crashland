@@ -48,7 +48,7 @@ Eine komplette Luna-Basis bringt etwa die Hälfte des Baums.
 
 Designabsicht: Luna wird mit Standardteilen gebaut; für Terra/Brontes braucht man Hitzeschild und starke Triebwerke, die bis dahin erforscht sein sollten.
 
-**Auffällig:** Der Standard-Hitzeschild (Terra/Brontes-relevant) ist anfangs gesperrt, und Terra/Brontes öffnen erst nach Luna und Mars. Ob die Punkte bis dahin zuverlässig für Hitzeschutz reichen, ist `[unklar]` – nicht nachgerechnet.
+**Auffällig:** Der Standard-Hitzeschild (Terra/Brontes-relevant) ist anfangs gesperrt, und Terra/Brontes öffnen erst nach Luna und Mars. Die Punkte reichen bis dahin (nachgerechnet): Luna allein bringt mit intakten Lieferungen je nach Reihenfolge 18–25 🔬, der Standard-Hitzeschild kostet mit Vorstufe 9 (3 + 6). Luna und Mars zusammen bringen mindestens 48 🔬, also den ganzen Baum (47). Knapp wird es nur mit vielen beschädigten Lieferungen.
 
 ## Karriere über Planeten `[prototyp]`
 

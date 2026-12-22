@@ -41,7 +41,7 @@
 | Bremsen / Retrograd | `retro` | früher „Retro“ |
 | Landen | `retro2` | früher „Retro 2“ |
 | Senkrecht | `up` | nicht mehr wählbar |
-| Aus | `off` | |
+| Aus | `s.sas === false` | Aktion `sas:off`; einen Zustand `off` gibt es nicht |
 | Seite | `side` | Seitenburn (`trackMiss`) |
 | Ziel | `target` (einfach), `tgt` (realistisch) | Annäherung an Modul (`targetRel`) |
 | Prograd, Normal, Antinormal, Radial außen/innen, Anti-Ziel | `pro`, `nrm`, `anrm`, `radout`, `radin`, `atgt` | nur „Realistisch“ (`REAL_MODES`) |

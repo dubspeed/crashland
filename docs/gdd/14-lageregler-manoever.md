@@ -24,7 +24,7 @@ Reihenfolge beim Durchschalten: Halten -> Bremsen -> (Ziel) -> (Seite) -> Landen
 | Ziel | Z | `target` | nur mit Modul im Orbit: Nase entlang der nötigen Geschwindigkeitsänderung zum Modul |
 | Seite | S | `side` | nur Orbit-Level: Nase entlang des Seitenburns, der die Bahn über die Basis schwenkt |
 | Landen | L | `retro2` | stoppt Drift (Neigung bis 20° + Seitendüsen), hält gegen Wind; Pad = Geschwindigkeitsbefehl (bis 8 m/s über Grund) |
-| Aus | – | `off` | Pad feuert die Düsen direkt; Drehung läuft weiter |
+| Aus | – | `false` (Aktion `sas:off`) | Pad feuert die Düsen direkt; Drehung läuft weiter |
 
 - „Senkrecht“ (`up`) existiert intern noch, ist aber nicht mehr wählbar. `[Altlast]`
 - **Umschalt-Pause:** Ein gewählter Modus übernimmt erst nach `SAS_DELAY` 1,5 s Ruhe (Anzeige mit Balken), damit man beim Durchschalten keinen Überschlag auslöst.

@@ -49,9 +49,9 @@ None.
 
 All tasks stay `draft` until the owner approves this PRD, although they are written completely.
 
-1. T-0021 Camera views that cannot be chosen (question 1).
+1. T-0021 Camera views that cannot be chosen (question 1; after T-0022, same files).
 2. T-0022 Values that are stored or computed and never read.
 3. T-0023 `baseSlot`, a copy of `slotPos`.
-4. T-0024 One set of DOM helpers.
-5. T-0025 Flat terrain mesh (question 4).
+4. T-0024 One set of DOM helpers (low value; the owner may drop it).
+5. T-0025 Flat terrain mesh (question 4; after T-0019, same lines).
 6. T-0026 CSS classes without a user, undefined `--text`.

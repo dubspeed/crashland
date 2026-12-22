@@ -34,12 +34,12 @@ ground by hand, separately from the real step (`S.advance`). Add a test that coa
 
 ## Steps
 
-1. Create `tests/predict.test.ts` with this content (tried: passes in about 1 s; a drag law 10 % off in one place misses by up to 15 m and fails it):
+1. Create `tests/predict.test.ts` with this content (tried: passes in about 3 s; a drag law 10 % off in one place misses by up to 15 m and fails it):
 
    ```ts
    // predictImpact against the real step: the HUD's touchdown cross and time must agree with a flight that
    // really coasts to the ground. A change to drag, wind, chute or curvature in only one of them shows up here.
-   // Runtime < 1 s.
+   // Runtime about 3 s.
    import { test } from 'node:test';
    import assert from 'node:assert/strict';
    import * as S from '../src/sim/index.ts';

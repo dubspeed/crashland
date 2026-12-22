@@ -17,6 +17,7 @@ touches:
   - docs/architecture/modules/tests.md
 verify:
   - ! npm run e2e -- nonsense
+  - npm run e2e -- nonsense 2>&1 | grep -q "unknown level nonsense"
   - npm run e2e -- luna mars
   - npm run typecheck
   - node tools/module-map.ts --check
@@ -28,6 +29,11 @@ updated: 2026-12-22
 
 `npm run e2e -- nonsense` flies nothing and prints "all levels ok". A coder with a typo in the level name believes the
 run passed. Also, the header says every level is flown, but the Luna and Mars approaches are missing.
+
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
 
 ## Steps
 
@@ -45,7 +51,7 @@ run passed. Also, the header says every level is flown, but the Luna and Mars ap
 
 ## Acceptance criteria
 
-- [ ] `npm run e2e -- nonsense` lists the level names and exits with 1.
+- [ ] `npm run e2e -- nonsense` prints "unknown level nonsense" with the level names and exits with 1. (The exit code alone proves nothing: a broken build or missing Playwright also gives 1.)
 - [ ] `npm run e2e -- luna mars` prints two `ok` lines.
 - [ ] `npm run e2e` passes.
 

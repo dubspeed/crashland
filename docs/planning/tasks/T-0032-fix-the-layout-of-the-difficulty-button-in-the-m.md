@@ -15,7 +15,7 @@ context:
 touches:
   - src/app/menu/difficulty.ts
   - src/styles/07-power.css
-  - tests/ui-check.ts
+  - tests/ui-cases/difficulty-button.ts
   - docs/guides/ui-art-findings.md
   - docs/architecture/modules/styles.md
   - docs/architecture/modules/tests.md
@@ -33,22 +33,33 @@ updated: 2026-12-22
 In the start menu the score factor ("×1,1") drops below the title "Schwierigkeit", because the button is a grid and the factor
 is a cell of its own. In the mode Anflug the button beside it (`#build-btn`) is hidden, and `#diff-btn` fills only half the row.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/ui-check.ts`. T-0009 creates it, so it could not be listed in `context`.
-2. In `tests/ui-check.ts` add this case at the end of `CASES`. Run it before the fix: it must fail.
+1. Also read `tests/ui-lib.ts` and, as an example, `tests/ui-cases/leave-flight.ts`. T-0009 creates them, so they could not be listed in `context`.
+2. Create `tests/ui-cases/difficulty-button.ts` with this content; `tests/ui-check.ts` finds it by itself. Run `npm run test:ui -- difficulty` before the fix: it must fail.
 
    ```ts
-   { name: 'menu: the difficulty factor sits on the title line, the lone button takes the whole row', run: async (page) => {
-     const [em, title, btn, row] = await page.evaluate(() => {
-       window.__crashland.setWind(2);
-       const b = document.getElementById('diff-btn')!, range = document.createRange(), top = b.querySelector('span')?.firstChild ?? b.firstChild!;
-       range.selectNodeContents(top);
-       return [b.querySelector('em')!.getBoundingClientRect().top, range.getBoundingClientRect().top, b.offsetWidth, b.parentElement!.clientWidth];
-     });
-     if (Math.abs(em! - title!) > 6) throw new Error(`factor ${em! - title!} px below the title`);
-     if (btn! < row! - 2) throw new Error(`button ${btn} of ${row} px`);
-   } },
+   // UI case: Menu: the difficulty factor sits on the title line, the lone button takes the whole row.
+   import type { UiCase } from '../ui-lib.ts';
+
+   export const uiCase: UiCase = {
+     name: 'menu: the difficulty factor sits on the title line, the lone button takes the whole row',
+     async run(page) {
+       const [em, title, btn, row] = await page.evaluate(() => {
+         window.__crashland.setWind(2);
+         const b = document.getElementById('diff-btn')!, range = document.createRange(), top = b.querySelector('span')?.firstChild ?? b.firstChild!;
+         range.selectNodeContents(top);
+         return [b.querySelector('em')!.getBoundingClientRect().top, range.getBoundingClientRect().top, b.offsetWidth, b.parentElement!.clientWidth];
+       });
+       if (Math.abs(em! - title!) > 6) throw new Error(`factor ${em! - title!} px below the title`);
+       if (btn! < row! - 2) throw new Error(`button ${btn} of ${row} px`);
+     },
+   };
    ```
 3. `src/app/menu/difficulty.ts`, `renderDifficultyButton`: put the title and the factor into one `<span>`: `<span>Schwierigkeit${...}</span><small>...`. The part in `${...}` stays as it is.
 4. `src/styles/07-power.css`: after the rule `.menu-tools` add `.menu-tools:has(#build-btn[hidden]) { grid-template-columns: 1fr; }`.

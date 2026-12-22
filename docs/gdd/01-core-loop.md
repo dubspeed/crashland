@@ -24,7 +24,7 @@ Auftrag wählen (Planet / Modul / Notruf)
    -> Flug (Orbit: Seite -> Bremsen -> Eintritt -> Schirm -> Endanflug | Anflug: Fall -> Burn)
    -> Aufsetzen (Güte, Zielnähe, Zustand von Crew/Fracht)
    -> Ergebnis (Sterne + Punkte ODER Geld + Forschungspunkte; Ursache bei Fehlschlag)
-   -> „Nochmal“ / „Nächste Mission“ / Menü
+   -> „Nochmal“ (nach Lieferung: „Zur Basis“, nach Rettung: „Nächster Notruf“) / Menü
 ```
 
 Vier Einstiege in diese Schleife (Startmodi, siehe `21-missionen-fracht.md`):

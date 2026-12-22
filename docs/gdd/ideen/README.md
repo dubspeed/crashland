@@ -43,7 +43,7 @@ Aufwand: S = wenige kleine Aufgaben in einem System · M = mehrere Systeme, neue
 Kleine, risikoarme Änderungen an bestehenden Regeln: Reparatur beschädigter Module über Ersatzteile, Rover birgt `far`-Fracht, Funkbake verbessert die Vorhersage, tote „+Punkte“-Boni ersetzen, Rettung an Planetenfortschritt binden und 🎲 begrenzen. Ergebnis: Die Karriere ist in sich stimmig, ohne neues System.
 
 **Schritt 2 – „Ein Brett für alles“ (07, zusammen mit dem Rest von 02).**
-Module, Verträge und Notrufe erscheinen auf einem gemeinsamen Auftragsbrett je Planet, mit Bedingungen (Wind, Nacht, Budget, Fremdlander, Zeitfenster) und klarer Risiko-Ertrag-Anzeige. Das ersetzt die getrennten Modi Basis und Rettung in der Karriere und macht die Schwierigkeitseinstellungen dort zu Inhalten.
+Module, Verträge und Notrufe erscheinen auf einem gemeinsamen Auftragsbrett je Planet, mit Bedingungen (Wind, Budget, Fremdlander, Zeitfenster; Nacht erst mit einem neuen Sonnenstand-System) und klarer Risiko-Ertrag-Anzeige. Das ersetzt die getrennten Modi Basis und Rettung in der Karriere und macht die Schwierigkeitseinstellungen dort zu Inhalten.
 
 **Schritt 3 – „Ankommen und Bleiben“ (09, dann 01).**
 Pilotenschule als geführter Einstieg, der Anflug/Orbit zur Vorstufe der Karriere macht; danach der Crew-Kader, der Rettung und bemannte Flüge dauerhaft bedeutsam macht.

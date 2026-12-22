@@ -37,6 +37,11 @@ In the sim the ground jumps by up to 6.4 m on a circle 1000 m from the pad (Luna
 orbit levels). The planet's own relief is added from 1000 m on, but it already is not zero there. The shader adds it from
 950 m on, so between 950 and 1000 m the drawn ground is up to 5.7 m beside the flown one. Give the sim the shader's rule.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
 1. Also read `tests/terrain-gpu.ts`. T-0012 creates it, so it could not be listed in `context`.

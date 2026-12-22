@@ -8,7 +8,7 @@
 
 - Basis-Missionen, Versorgungsverträge und Rettungen leben in getrennten Menüs/Modi mit getrennten Regeln.
 - Verträge sind vier Frachten ohne Variation; nach 8/8 gibt es keinen neuen Anreiz.
-- Wind, Nacht, Starthöhe, Hinweise, Aerobraking, Risiko-Pads, Landeplätze: alles vorhanden, aber nur als Einstellung im freien Spiel oder als Zufall in der Rettung. In der Karriere kommen sie nicht vor.
+- Wind, Starthöhe, Hinweise, Aerobraking, Risiko-Pads, Landeplätze: alles vorhanden, aber nur als Einstellung im freien Spiel oder als Zufall in der Rettung. In der Karriere kommen sie nicht vor.
 - Jeder Planet hat genau ein Landeziel.
 
 ## Vorschlag
@@ -35,7 +35,7 @@ Je Planet eine Liste von 3–5 **Aufträgen**. Ein Auftrag = Fracht/Lander + Zie
 | Sanfte Fracht (max. 2 g) | Fracht-g-Grenze | ×1,3 |
 | Punktlandung (≤ 12 m) Pflicht | Präzision | ×1,2 |
 | Außenposten als Ziel | Landeplätze, Planetenoberfläche | ×1,3 |
-| Nachtlandung (braucht Solarfarm-Flutlicht, `04`) | Tag/Nacht | ×1,4 |
+| Nachtlandung (braucht Solarfarm-Flutlicht, `04`) | **neues System:** Sonnenstand pro Mission (Einstellung, Solarstrom, Beleuchtung) | ×1,4 |
 
 Die Faktoren entsprechen bewusst den vorhandenen Wertungs-Multiplikatoren: Die Schwierigkeitseinstellungen des freien Spiels werden in der Karriere zu **Auftragsmerkmalen** statt zu Schaltern.
 
@@ -58,7 +58,7 @@ Abwechslung ohne neue Physik. Wahl zwischen sicherem und riskantem Geld. Ein End
 
 ## Aufwand
 
-**M.** Kein neues Flugsystem; ein neues Datenformat, ein Generator, eine Menüansicht. Außenposten zusätzlich **M** (Zielversatz auf der Kugel, Gelände dort flach machen).
+**M** ohne Nachtlandung. Kein neues Flugsystem; ein neues Datenformat, ein Generator, eine Menüansicht. Außenposten zusätzlich **M** (Zielversatz auf der Kugel, Gelände dort flach machen). Nachtlandung zusätzlich **M**: Heute steht die Sonne fest und jede Landung findet im Hellen statt (`../13-planeten-orbit.md`); der Sonnenstand pro Mission muss erst gebaut werden (Einstellung, Solarstrom, Beleuchtung).
 
 ## Risiken
 
@@ -83,3 +83,4 @@ Abwechslung ohne neue Physik. Wahl zwischen sicherem und riskantem Geld. Ein End
 6. **Notrufe aufs Brett** (mit `02`, Schritt 4).
 7. **Weitere Bausteine** einzeln: Fremdlander, Einfangbahn, sanfte Fracht, Punktlandung, ohne Hinweise.
 8. **Außenposten** (eigene Idee 07b): ein Ziel auf Luna als Pilot.
+9. **Sonnenstand pro Mission** als eigenes System; erst danach der Baustein Nachtlandung.

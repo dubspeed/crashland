@@ -45,7 +45,7 @@ Designabsicht: Strom ist selten das Hauptproblem, aber ein Preis für Bequemlich
 - Orbit-Level: Die Belastung folgt der echten Anströmrichtung; seitlich fliegen setzt alles aus. Normale Level: Neigung setzt eine Seite stärker aus.
 - **Hitzeschild** (Leicht: halber Schutz, Grenze 1800 °C; Standard: 3000 °C): schützt alles darüber, solange das Triebwerksende vorausfliegt.
 - **Abwurf (Decoupler):** Der Schild kann im Flug abgeworfen werden (J / „Schild ab“), spart seine Masse. Das HUD meldet, wann es sicher ist („HITZE VORBEI – HITZESCHILD ABWERFEN“).
-- Jeder Teileverlust kostet Punkte und einen Stern.
+- Jeder Teileverlust kostet 120 Punkte. Der Sternabzug ist einmalig und gilt gemeinsam für Ohnmacht, weniger als 10 % Treibstoff und Teileverlust (siehe `30-schwierigkeit-wertung.md`).
 
 ## Fallschirm `[implementiert]`
 

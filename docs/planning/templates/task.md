@@ -18,6 +18,13 @@ updated: 2000-01-01
 
 <!-- 2-3 sentences: what changes and why. The reader knows nothing but this file and `context`. -->
 
+## Needs
+
+<!-- Keep this text if a `verify` command runs a browser (`npm run e2e`, `test:ui`, `test:gpu`). Otherwise write "Nothing special."
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+-->
+
 ## Steps
 
 <!-- Numbered, concrete steps naming files and functions. -->

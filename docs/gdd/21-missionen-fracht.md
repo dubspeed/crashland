@@ -20,7 +20,7 @@ Basis und Rettung haben den Schalter **Karriere / Sandbox** (Sandbox: alles kost
 1. Basis-Karte des Planeten zeigt Fortschritt (n/8), offene Missionen als Knöpfe, gesperrte mit Voraussetzung.
 2. Antippen öffnet das **Missions-Briefing** (Builder): Fracht steht auf dem Kern, Lander wird darum gebaut; Ringwahl Nah/Weit.
 3. Start: In der Karriere werden Teile + Treibstoff **jetzt bezahlt**.
-4. 5-s-Überflug der Basis und des Ziels; das Briefing wartet auf „Start“ (Flug pausiert).
+4. Überflug: Die Kamera kreist abwechselnd je 7 s (`FLY_T`) um die Basis und um den Lander, bis der Spieler „Start“ drückt (Flug pausiert).
 5. Flug aus dem Orbit: Bahn läuft ~neben der Basis -> Seitenburn -> Bremsen/Eintritt -> Landung am Bauplatz. Vorhandene Module sind Hindernisse.
 6. Ergebnis (`mission.result`):
 
@@ -31,7 +31,7 @@ Basis und Rettung haben den Schalter **Karriere / Sandbox** (Sandbox: alles kost
 | `far` | gelandet, aber > 60 m entfernt | nichts gebaut, keine Prämie; Treibstoff-/Lander-Bergung gibt es trotzdem |
 | `lost` | Crash | nichts; Einsatz verloren |
 
-7. „Nächste Mission“ öffnet das nächste Briefing; „Nochmal“ (R) fliegt denselben Lander erneut (kostet erneut).
+7. Nach einer Lieferung (`intact`, `damaged`) führt „Zur Basis“ (R) zurück ins Menü zur Basis-Karte; dort wählt man die nächste Mission. „Nochmal“ (R) gibt es nur nach `far` oder `lost`: Es fliegt denselben Lander erneut (kostet erneut). Nach einer geglückten Rettung heißt der Knopf „Nächster Notruf“.
 
 ## Fracht `[implementiert]`
 
@@ -53,7 +53,7 @@ Designabsicht: Jede Fracht stellt eine andere Aufgabe (leicht/schwer, robust/emp
 ## Bauplätze `[prototyp]`
 
 - Funkbake ins Zentrum. Danach **Nah-Ring** (6 Plätze, 16 m, +20 % Prämie) oder **Weit-Ring** (6 Plätze, 30 m, „sicherer“).
-- Das Modul bleibt, wo der Lander aufsetzt (nicht am Idealpunkt). Aufsetzen näher als Modulradius + Fußspannweite an einem Modul = Crash („auf Funkbake gelandet“).
+- Das Modul bleibt, wo der Lander aufsetzt (nicht am Idealpunkt). Aufsetzen näher als Modulradius + 85 % der Fußspannweite an einem Modul = Crash („auf Funkbake gelandet“).
 - Präzisionsbonus in Geld: ≤ 3 m +5k, ≤ 12 m +2k.
 
 Designabsicht: Die Basis wird mit jedem Modul enger – der eigene Erfolg erhöht die Schwierigkeit.

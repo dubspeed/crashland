@@ -15,7 +15,7 @@ context:
 touches:
   - src/ui/hud/flight-controls.ts
   - src/styles/01-base.css
-  - tests/ui-check.ts
+  - tests/ui-cases/lever-caption.ts
   - docs/guides/ui-art-findings.md
   - docs/architecture/modules/ui.md
   - docs/architecture/modules/styles.md
@@ -34,21 +34,33 @@ updated: 2026-12-22
 On the thrust lever (`#c-lever`) the limit figure ("6 %") moves with the limit, while the caption "SCHUB" sits at the bottom. At
 low limits they cover each other. Hide the caption then.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/ui-check.ts`. T-0009 creates it, so it could not be listed in `context`.
-2. In `tests/ui-check.ts` add this case at the end of `CASES`. Run it before the fix: it must fail.
+1. Also read `tests/ui-lib.ts` and, as an example, `tests/ui-cases/leave-flight.ts`. T-0009 creates them, so they could not be listed in `context`.
+2. Create `tests/ui-cases/lever-caption.ts` with this content; `tests/ui-check.ts` finds it by itself. Run `npm run test:ui -- lever` before the fix: it must fail.
 
    ```ts
-   { name: 'phone: the lever caption gives way to a low limit', touch: true, run: async (page) => {
-     await startLuna(page);
-     const opacity = (limit: number) => page.evaluate(async (k: number) => {
-       window.__crashland.state.limit = k; await new Promise((done) => setTimeout(done, 300));
-       return getComputedStyle(document.querySelector('#c-lever .lbl:not(.rcsl)')!).opacity;
-     }, limit);
-     if (await opacity(0.06) !== '0') throw new Error('caption visible at 6 %');
-     if (await opacity(1) !== '1') throw new Error('caption hidden at 100 %');
-   } },
+   // UI case: Phone: the lever caption gives way to a low limit.
+   import { startLuna, type UiCase } from '../ui-lib.ts';
+
+   export const uiCase: UiCase = {
+     name: 'phone: the lever caption gives way to a low limit',
+     touch: true,
+     async run(page) {
+       await startLuna(page);
+       const opacity = (limit: number) => page.evaluate(async (k: number) => {
+         window.__crashland.state.limit = k; await new Promise((done) => setTimeout(done, 300));
+         return getComputedStyle(document.querySelector('#c-lever .lbl:not(.rcsl)')!).opacity;
+       }, limit);
+       if (await opacity(0.06) !== '0') throw new Error('caption visible at 6 %');
+       if (await opacity(1) !== '1') throw new Error('caption hidden at 100 %');
+     },
+   };
    ```
 3. `src/ui/hud/flight-controls.ts`, `updateControls`: after `lever.classList.toggle('on', s.throttle > 0);` add `lever.classList.toggle('low', s.limit < 0.2); // the figure is where the caption is`.
 4. `src/styles/01-base.css`: after the rule `.lever.on .lbl` add `.lever.low .lbl:not(.rcsl) { opacity: 0; }`.

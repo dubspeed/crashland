@@ -34,6 +34,13 @@ The lookup by id is written three times (`byId` in `src/ui/dom.ts`, `$` in `src/
 the German number format twice (`fmt` in `src/ui/format.ts`, `f` in `src/ui/builder/dom.ts`). Keep one definition of each;
 the short names stay, so no caller changes.
 
+Low value for the number of files it concerns: the owner may drop this task. Do it last.
+
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
 1. `src/ui/builder/dom.ts`: replace the definitions of `$` and `f` with `export { byId as $ } from '../dom.ts';` and `export { fmt as f } from '../format.ts';`. Keep a one-line comment for each, and `nb` and `esc` as they are.

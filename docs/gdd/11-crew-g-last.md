@@ -21,7 +21,7 @@ Die Kapsel bestimmt die Anzahl. Die Rollen haben **keine spielmechanische Wirkun
 - Über der persönlichen Grenze baut sich Belastung auf (`stress` += (g − Grenze) × 0,35 pro Sekunde). Bei 1,0 wird das Crewmitglied ohnmächtig.
 - Erholung: unter der Grenze sinkt die Belastung (schneller unter 1,2 g); unter `WAKE` 0,55 wacht es wieder auf.
 - **Kira ohnmächtig = niemand steuert:** kein Schub, keine Lageregelung, bis sie aufwacht.
-- Jede Ohnmacht kostet einen Stern; ohnmächtige Crew zählt nicht für die Crew-Punkte (siehe `30-schwierigkeit-wertung.md`).
+- Ohnmacht kostet höchstens einen Stern: Der Abzug ist einmalig und gilt gemeinsam für Ohnmacht, weniger als 10 % Treibstoff und Teileverlust (mindestens 1 Stern bleibt); ohnmächtige Crew zählt nicht für die Crew-Punkte (siehe `30-schwierigkeit-wertung.md`).
 - Der Flugcomputer plant Burns mit der Grenze des empfindlichsten Crewmitglieds (`gLimitOf`); Orbit-Level starten mit Schubbegrenzer 50 % (Brontes 75 %).
 
 Designabsicht: Die g-Last ist der Gegenspieler des Treibstoffsparens. Mehr Crew (Ines!) = niedrigere Grenze = früherer, teurerer Burn.

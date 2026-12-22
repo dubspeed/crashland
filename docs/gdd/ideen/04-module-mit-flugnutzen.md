@@ -15,7 +15,7 @@ Jedes Modul bekommt **eine** Wirkung, die man im Flug sieht oder im Briefing ent
 | Modul | Heute | Neu (Startwerte) |
 |---|---|---|
 | Funkbake | nichts | **Leitstrahl:** Aufsetzkreuz und Brenn-Countdown gelten ohne Bake nur als grob (Kreuz mit Streukreis ±40 m `[unklar: technisch als Anzeige-Unschärfe, nicht als Physik]`); mit Bake exakt wie heute. Zusätzlich Lichtsäule und Radar-Marke erst mit Bake. |
-| Solarfarm | +50 % Solar im Flug | bleibt; zusätzlich **Flutlicht:** Bauplätze sind nachts beleuchtet -> ermöglicht später Nachtlandungen als Auftragsbedingung (`07`). |
+| Solarfarm | +50 % Solar im Flug | bleibt; zusätzlich **Flutlicht:** Bauplätze sind nachts beleuchtet -> ermöglicht später Nachtlandungen als Auftragsbedingung (`07`). Setzt ein neues System voraus: Sonnenstand pro Mission (Einstellung, Solarstrom, Beleuchtung); heute landet man immer im Hellen. |
 | Treibstoffdepot | +15 % Treibstoff, −15 % Preis | **Wahl im Briefing:** „Volltanken“ (+15 %) oder „Knapp tanken“ (−15 % Masse und Kosten). Mehr Treibstoff ist nicht immer besser. |
 | Forschungsstation | +3k, +1 🔬, (+20 % Punkte) | Punkte-Bonus streichen. **Messflug:** Jede Lieferung mit max. g unter 2,0 gibt +1 🔬 (belohnt sanftes Fliegen sichtbar). |
 | Rover | +2k, +1 🔬, (+10 % Punkte) | Punkte-Bonus streichen. **Bergung** liegender Fracht und Wracks (`03`); räumt Felsen: flache Zone der Basis wächst von 70 m auf 100 m. |
@@ -35,7 +35,7 @@ Die Basis wird im Cockpit spürbar: „Seit die Bake steht, stimmt das Kreuz.“
 
 ## Aufwand
 
-**S–M.** Meist Regeländerungen an bestehenden Boni. Aufwendiger: Vorhersage-Unschärfe (Anzeige) und dritter Bauplatztyp (Geländebezug).
+**S–M.** Meist Regeländerungen an bestehenden Boni. Aufwendiger: Vorhersage-Unschärfe (Anzeige) und dritter Bauplatztyp (Geländebezug). Nicht enthalten: der Sonnenstand pro Mission für das Flutlicht (zusätzlich **M**, siehe `07`).
 
 ## Risiken
 

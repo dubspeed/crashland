@@ -42,12 +42,12 @@ Leitsatz aus den Reviews: **Der Flugbildschirm zeigt nur, was jetzt eine Entsche
 ## Hinweise vs. Warnungen `[implementiert]`
 
 - **Hinweise** sagen, was zu tun ist („JETZT BREMSEN“, „Fallschirm möglich“, „FEIN: SCHUB AUF 40 %“). Abschaltbar (Wertung ×1,15) und im Lageregler „Realistisch“ aus.
-- **Warnungen** melden Gefahr („G-LAST“, „BODEN ZU UNEBEN“, „FRACHT BESCHÄDIGT“, Hitze ab 50 %). Immer an.
+- **Warnungen** melden Gefahr („G-LAST“, „BODEN ZU UNEBEN“, „FRACHT BESCHÄDIGT“, Hitze ab 75 %, bei ausgeklappten Paneelen für diese ab 50 %). Immer an.
 
 ## Kamera `[implementiert]`
 
 - **Hinten:** Verfolgerkamera. **Ziel:** rahmt Lander und Aufsetzpunkt gemeinsam.
-- Ziehen dreht um den Lander, Rad/Pinch zoomt, Doppeltipp setzt zurück.
+- Ziehen dreht um den Lander, das Mausrad zoomt, Doppeltipp setzt die Kamerahöhe zurück. Zwei-Finger-Zoom gibt es nur im Builder, nicht im Flug (`offene-fragen.md` B5).
 - Ansichten „Schräg“ und „Oben“ existieren intern noch, werden nicht mehr angeboten. `[Altlast]`
 - Wird der Lander nur wenige Pixel groß, markiert ihn ein Pfeil.
 

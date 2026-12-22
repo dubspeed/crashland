@@ -31,6 +31,9 @@ autopilots crashed in 40 of 40 flights (20 with and 20 without `layout: 2`, calm
 and they hit at about 40 m/s. The golden flight "brontes retro2 wind1 seed2" is a crash too. Find out whether the pilot
 or the level is to blame, and plan the fix.
 
+This is a planner task (role `planner`), never one for a coder: it creates a follow-up task or an owner question. That is
+why `touches` has the pattern `docs/planning/tasks/*.md`; use it only for this file and a new follow-up task.
+
 ## Steps
 
 1. With scripts outside the repo, fly `brontes` with `makePilot` variants: chute at different heights, `chute: false`, earlier and later braking, `mode` `hold` and `retro2`, settings `fuel: 2`, starts `alt: 0` and `alt: 1`, and a hand-written optimal burn. 20 seeds each.

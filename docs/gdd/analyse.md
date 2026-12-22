@@ -57,7 +57,7 @@ Crashland hat einen **hervorragenden Flugkern** und einen **überraschend tiefen
 | Zwischen | Bruch |
 |---|---|
 | Freie Modi ↔ Karriere | Keinerlei Austausch. Zehn Stunden Anflug geben der Karriere nichts und umgekehrt. Forschungssperren gelten im freien Builder nicht. |
-| Rettung ↔ Ökonomie | Kein Einsatz, kein Risiko, hohe Prämie (15k–72k gegen ~+8k netto einer Lieferung), 🎲 gratis. |
+| Rettung ↔ Ökonomie | Kein Einsatz, kein Risiko, hohe Prämie (15k–72k gegen ca. +1,5k bis +9k netto bei den ersten Luna-Lieferungen, siehe `22-oekonomie.md`), 🎲 gratis. |
 | Rettung ↔ Karriere-Gating | Alle Planeten sofort; man kann Brontes-Rettungen fliegen (und kassieren), bevor die Luna-Bake steht. |
 | Rettung ↔ Basis | Die Basis ist nur Zielkoordinate und Hindernis; gerettete Crew, Fremdlander und Module verschwinden. |
 | Basis-Boni ↔ Wertung | Forschungsstation/Rover zeigen „+20 % / +10 % Punkte“, die Karriere zählt aber Geld. Zwei parallele Bonus-Systeme (`baseBonus` und `baseEconomy`). |

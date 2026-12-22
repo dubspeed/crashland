@@ -14,7 +14,7 @@ Rettung ist ein eigener Modus neben der Karriere: sofort auf allen Planeten offe
 
 1. **Gating:** In der Karriere gibt es Notrufe nur auf Planeten, deren Basis eine **Funkbake** hat („ohne Bake hört dich niemand“).
 2. **Kein Gratis-Würfeln:** 🎲 in der Karriere entfernen oder einmal je Notruf erlauben.
-3. **Prämie senken:** `RESCUE_FEE` so, dass eine leichte Rettung etwa dem Nettogewinn einer Lieferung entspricht (Startwert 8k statt 15k); Schwierigkeit und Planet skalieren wie heute.
+3. **Prämie senken:** `RESCUE_FEE` so, dass eine leichte Rettung etwa dem Nettogewinn einer Lieferung entspricht (Startwert aus der Spanne der ersten Luna-Lieferungen, ca. 1,5k–9k statt 15k, siehe `../22-oekonomie.md`); Schwierigkeit und Planet skalieren wie heute.
 4. **Fehlschlag zählt:** Nach einem gescheiterten Versuch verfällt der Notruf (der nächste kommt), statt unbegrenzt wiederholbar zu sein.
 
 ### Ausbau (M)

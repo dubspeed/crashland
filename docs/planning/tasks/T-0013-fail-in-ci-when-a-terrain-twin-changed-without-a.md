@@ -8,6 +8,7 @@ size: S
 role: coder-small
 depends_on:
   - T-0012
+  - T-0034
 context:
   - tests/AGENTS.md
   - tests/replay.test.ts
@@ -36,9 +37,14 @@ updated: 2026-12-22
 `npm run test:gpu` (T-0012) compares sim terrain and shader terrain, but CI has no browser. So store a fingerprint of
 both sides after each successful GPU run, and let a normal Node test fail when a side changed since then.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/terrain-lib.ts` and `tests/terrain-gpu.ts`. T-0012 creates them, so they could not be listed in `context`.
+1. Also read `tests/terrain-lib.ts` and `tests/terrain-gpu.ts`. T-0034 and T-0012 create them, so they could not be listed in `context`.
 2. In `tests/terrain-lib.ts` add `fingerprint(): { shader: string; sim: string }`, both sha256 hex strings (`createHash` from `node:crypto`). `shader`: over `MOON_GLSL` plus the source text of `src/render/moon/uniforms.ts` (`readFileSync`). `sim`: over all `heights` of all `terrainCases()`, each with `toFixed(3)`, joined with commas.
 3. In `tests/terrain-gpu.ts`, only after all cases passed, write `tests/terrain-twin.json` (`JSON.stringify(fingerprint(), null, 1)` and a newline) and print that it was written.
 4. Create `tests/terrain-twin.test.ts` (header comment first): read the JSON, `assert.deepEqual(fingerprint(), stored, "the terrain changed: run npm run test:gpu, it compares sim and shader and updates terrain-twin.json")`. A missing file must fail, not be created.
@@ -55,7 +61,7 @@ both sides after each successful GPU run, and let a normal Node test fail when a
 ## Out of scope
 
 - Do not change anything in `src/`.
-- Do not change the cases or the tolerance of T-0012.
+- Do not change the cases of T-0034 or the tolerance of T-0012.
 
 ## Notes/handoff
 

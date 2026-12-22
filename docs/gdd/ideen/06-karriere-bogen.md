@@ -25,14 +25,14 @@ Die Karriere hat kein Ziel außer „alle Punkte füllen“ und kein Ende. Abges
 | **Finale** | vierte Basis | Abschlussmission (siehe unten) |
 
 ### Planeten unterscheiden statt wiederholen
-Jede Basis hat 5 Kernmodule (Bake, Solarfarm, Depot, Forschungsstation, Habitat) und **2–3 planetenspezifische**:
+Jede Basis hat 6 Kernmodule (Bake, Solarfarm, Depot, Forschungsstation, Rückkehrrakete, Habitat) und **2 planetenspezifische**:
 
 - Luna: Rover, Raffinerie (wie heute).
 - Mars: Staubschutzhalle (Solar ohne Abzug), Eisbohrer (Treibstoff fast gratis).
 - Terra: Wetterstation (Wind wird im Briefing vorhergesagt und wählbar), Landebahn-Leuchtfeuer.
 - Brontes: Hitzeschildwerk (Schilde halber Preis), Druckhabitat (schwerste Fracht des Spiels).
 
-Das senkt die Pflichtlieferungen von 32 auf etwa 28–30, vor allem aber wiederholt sich keine Basis.
+Es bleibt bei 32 Pflichtlieferungen, aber keine Basis wiederholt sich. Wer kürzen will, macht die planetenspezifischen Module freiwillig (`../offene-fragen.md` A3).
 
 ### Finale
 Eine mehrteilige Abschlussmission auf dem letzten Planeten: (1) Treibstoff liefern, (2) Crew per Crew-Wechsel bringen, (3) **Start der Rückkehrrakete als Zwischensequenz** (kein Flugmodus; die Kamera zeigt den Start, Kader-Namen im Abspann).

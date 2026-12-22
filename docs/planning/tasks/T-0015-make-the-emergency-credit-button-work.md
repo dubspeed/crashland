@@ -15,7 +15,7 @@ context:
   - docs/architecture/known-issues.md
 touches:
   - src/app/approach.ts
-  - tests/ui-check.ts
+  - tests/ui-cases/emergency-credit.ts
   - docs/architecture/known-issues.md
   - docs/architecture/modules/app.md
   - docs/architecture/modules/tests.md
@@ -34,19 +34,30 @@ A player who cannot pay for the cheapest lander is offered "Notkredit" in the mi
 `careerStatus` puts the button (class `loan`) into `#build-budget`, but the click handler in `setupBriefingClicks`
 (`src/app/approach.ts`) listens on `#build-sub`, a different element.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/ui-check.ts`. T-0009 creates it, so it could not be listed in `context`.
-2. In `tests/ui-check.ts` add this case at the end of `CASES`. Run it before the fix: it must fail.
+1. Also read `tests/ui-lib.ts` and, as an example, `tests/ui-cases/leave-flight.ts`. T-0009 creates them, so they could not be listed in `context`.
+2. Create `tests/ui-cases/emergency-credit.ts` with this content; `tests/ui-check.ts` finds it by itself. Run `npm run test:ui -- credit` before the fix: it must fail.
 
    ```ts
-   { name: 'the emergency credit pays out', run: async (page) => {
-     await page.evaluate(() => { localStorage.setItem('crashland.career', JSON.stringify({ money: 100, debt: 0, sp: 0, done: [] })); location.reload(); });
-     await page.waitForTimeout(500); await page.waitForFunction(() => window.__crashland);
-     await page.click('[data-orbit="base"]'); await page.click('.mbtn'); await page.click('.bb-more'); await page.click('.loan');
-     const debt = await page.evaluate(() => JSON.parse(localStorage.getItem('crashland.career')!).debt as number);
-     if (!(debt > 0)) throw new Error(`debt is ${debt}`);
-   } },
+   // UI case: The emergency credit pays out.
+   import type { UiCase } from '../ui-lib.ts';
+
+   export const uiCase: UiCase = {
+     name: 'the emergency credit pays out',
+     async run(page) {
+       await page.evaluate(() => { localStorage.setItem('crashland.career', JSON.stringify({ money: 100, debt: 0, sp: 0, done: [] })); location.reload(); });
+       await page.waitForTimeout(500); await page.waitForFunction(() => window.__crashland);
+       await page.click('[data-orbit="base"]'); await page.click('.mbtn'); await page.click('.bb-more'); await page.click('.loan');
+       const debt = await page.evaluate(() => JSON.parse(localStorage.getItem('crashland.career')!).debt as number);
+       if (!(debt > 0)) throw new Error(`debt is ${debt}`);
+     },
+   };
    ```
 3. In `setupBriefingClicks` take the credit part out of the `#build-sub` handler: the `ringsel` line ends with `builder.refresh(); }` and the handler closes there. Then add a second handler:
 

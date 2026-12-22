@@ -51,7 +51,8 @@ PRD statuses change only through `set`. Tasks of a draft PRD stay draft until th
 - `draft`: incomplete. `ready`: may be picked up.
 - `in-progress`: one coder owns it. `review`: waiting for a planner or the owner.
 - `done`: verified. `blocked`: see the note; the planner fixes the task, then `set <id> status ready`.
-- `dropped`: will not be done.
+- `dropped`: will not be done. `validate` reports an error when a `draft`, `ready`, `in-progress` or `review` task
+  depends on a dropped task: remove the dependency or drop that task too.
 
 ## Definition of ready
 
@@ -61,6 +62,10 @@ A small model can do the task with only the listed context. That means:
 - `context` has every file it must read, including interfaces it calls and the guide it must follow.
 - `touches` has every file it may change, including tests and new files.
 - `verify` commands fail before the change (where possible) and pass after it.
+- If a `verify` command needs a browser, the section "Needs" of the template is filled: the coder blocks the task if
+  Playwright with Chromium is missing.
+- Set `verify` with `npm run task -- set`, or write it as a block list with one whole command per item; hand-written
+  inline lists break at commas inside a command.
 - `depends_on` names every task whose result it needs.
 - Files an earlier task creates cannot be in `context` (they must exist): name them in Steps as "Also read ..."
   and set `depends_on`.
@@ -75,6 +80,9 @@ A small model can do the task with only the listed context. That means:
 - Put shared types or interfaces in an earlier task and depend on it.
 - `npm run docs:map` on `docs/architecture/modules/*` is not editing a generated file. It is needed only when
   files are added, removed or renamed, or a header's first sentence changes.
+- Tasks that share a file in `touches` are merged one after another, never side by side. Before merging the next one,
+  rebase it, then regenerate the generated files (`npm run docs:map`, `npm run task -- board`). Never merge those by hand.
+  If two tasks change the same lines of code, give them an order with `depends_on`.
 - Priority: 1 (highest) to 5. `next` picks the lowest number, then the lowest id.
 
 ## Handoff note
@@ -101,7 +109,8 @@ node tools/task.ts board
 node tools/check-files.ts [--report]
 ```
 
-`set` on lists: `set T-0007 context src/a.ts,src/b.ts`; `set T-0007 verify "npm test" "npm run build"`.
+`set` on lists: `set T-0007 context src/a.ts,src/b.ts`; `set T-0007 verify "npm test" "npm run build"`
+(for `verify` each argument is one whole command and is never split on commas).
 Frontmatter is restricted YAML: `key: value`, `[a, b]` or `- item` lists. No nesting, no trailing comments.
 
 Tests of the tooling: `node --test tools/*.test.ts`. Planning location can be overridden with `PLANNING_DIR` and `REPO_DIR`.

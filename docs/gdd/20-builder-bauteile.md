@@ -29,7 +29,7 @@ Zahlen: `balancing.md`. In Frachtmissionen entfällt der Kapsel-Slot (die Fracht
 
 `buildWarnings` prüft je Planet und meldet als Liste und als ⚠ an Planetenkacheln/Optionskarten:
 
-- Triebwerk zu schwach: Schub/Gewicht < 1 mit vollen Tanks (rot: dort nicht landbar), < 1,3 gelb.
+- Triebwerk zu schwach: Schub/Gewicht < 1 mit vollen Tanks (rot: dort nicht landbar). Unter 1,3 wird nur die Planetenkachel gelb, ohne Zeile in der Liste.
 - Weniger Δv als der Standard-Lander (< 93 %).
 - Zu schwer für den Schirm in dichter Luft (Flächenlast > +4,8 % gegenüber Standard).
 - Ohne Solar: „der Akku hält nur ~x min“; kleine Batterie + kleine Paneele: „Wenig Strom“.

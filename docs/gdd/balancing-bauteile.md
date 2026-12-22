@@ -27,6 +27,8 @@ Frachtflug: statt Kapsel der Frachtkern (`CARGO_CORE`, 2000 Cr).
 | Stark | `strong` | 240 | 280 | 1100 | 1,8 | 10000 | 5 |
 | Bündel | `cluster` | 330 | 275 | 1370 | 2,6 | 18000 | 8 |
 
+Der Code rechnet in N, nicht in kN: Das Standard-Triebwerk ist `F_MAX` = 185000.
+
 ## Tanks (zwei Stück; Masse je Tank)
 
 | Option | ID | Treibstoff | Masse (kg) | Preis | 🔬 |
@@ -86,7 +88,7 @@ Faktoren auf das Landefenster (`LAND`); „uneben“ = tolerierter Höhenuntersc
 
 ## Feste Teile (nicht wählbar)
 
-Rahmen 350 kg · Bordcomputer 150 kg (`COMPONENTS`). Tankkapazität `FUEL_MAX` 600 kg je Tank.
+Rahmen 350 kg · Bordcomputer 150 kg (`COMPONENTS`). Eine feste Tankkapazität gibt es nicht: Die Menge ist Treibstoff des Levels × Tankfaktor × Treibstoff-Einstellung (z. B. Mars Orbit, Riesig, Reichlich: 731 kg je Tank).
 
 ## Referenzrechnung Standard-Lander mit Fracht (Karriere)
 

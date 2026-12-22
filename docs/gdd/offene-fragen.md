@@ -42,6 +42,11 @@ Empfehlung: (c), siehe `ideen/07-auftragsbrett.md`.
 Heute: unbegrenzter zinsloser Notkredit. Optionen: so lassen; Kreditlimit mit „Neustart der Agentur“; Zinsen.
 Empfehlung: ein Kredit zur Zeit, danach Notaufträge (schlecht bezahlt, Lander gestellt) statt Game Over.
 
+**B5. Zoom im Flug auf Touch-Geräten?**
+Im Flug zoomt nur das Mausrad; zwei Finger zoomen nur im Builder. Auf Handy und Tablet kann der Spieler den Kameraabstand also nicht ändern.
+Optionen: (a) Zwei-Finger-Zoom auch im Flug; (b) so lassen, die Kamera wählt den Abstand selbst.
+Empfehlung: (a), sofern er Kipp-Pad und Schubhebel nicht stört.
+
 ## C. Ökonomie
 
 **C1. Ein oder zwei Währungen?**
@@ -51,7 +56,7 @@ Empfehlung: zwei behalten (Geld = Betrieb, 🔬 = Wissen), aber Geld braucht dau
 Empfehlung: an Planetenfortschritt binden, Notrufe mit Ablauf, kein kostenloses Neuwürfeln. `ideen/02-rettung-in-karriere.md`.
 
 **C3. Gewinnschätzung vor dem Start wieder zeigen?**
-Wurde im UI-Review entfernt. Empfehlung: als eine Zahl in den Details („bei sanfter Lieferung ca. +8k“).
+Wurde im UI-Review entfernt. Empfehlung: als eine Zahl in den Details (z. B. „bei sanfter Lieferung ca. +6,5k“).
 
 **C4. Lander als Verbrauchsmaterial oder als Besitz?**
 Empfehlung: Besitz (Hangar), mittelfristig. `ideen/05-hangar-wiederverwendung.md`.

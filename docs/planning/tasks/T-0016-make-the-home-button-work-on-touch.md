@@ -15,7 +15,7 @@ context:
   - docs/architecture/known-issues.md
 touches:
   - src/app/input/controls.ts
-  - tests/ui-check.ts
+  - tests/ui-cases/home-button.ts
   - docs/architecture/known-issues.md
   - docs/architecture/modules/tests.md
 verify:
@@ -31,17 +31,29 @@ updated: 2026-12-22
 The home button in flight (`#home-btn`) does nothing on a phone. It listens for `click`, but the HUD swallows touches, so no
 click follows a tap. `tap()` from `src/app/dom.ts` exists for this and is already used by all switches.
 
+## Needs
+
+Playwright with Chromium, installed locally or globally. It is not a dependency of this repo. If it is missing, block the
+task: do not install it, do not add it to `package.json`, and do not skip the command.
+
 ## Steps
 
-1. Also read `tests/ui-check.ts`. T-0009 creates it, so it could not be listed in `context`.
-2. In `tests/ui-check.ts` add this case at the end of `CASES`. Run it before the fix: it must fail.
+1. Also read `tests/ui-lib.ts` and, as an example, `tests/ui-cases/leave-flight.ts`. T-0009 creates them, so they could not be listed in `context`.
+2. Create `tests/ui-cases/home-button.ts` with this content; `tests/ui-check.ts` finds it by itself. Run `npm run test:ui -- home` before the fix: it must fail.
 
    ```ts
-   { name: 'touch: the first tap on the home button arms it, the second leaves', touch: true, run: async (page) => {
-     await startLuna(page); await page.tap('#home-btn');
-     if (!await page.evaluate(() => document.getElementById('home-btn')!.classList.contains('armed'))) throw new Error('not armed');
-     await page.tap('#home-btn'); await expectHidden(page, 'menu', false);
-   } },
+   // UI case: Touch: the first tap on the home button arms it, the second leaves.
+   import { expectHidden, startLuna, type UiCase } from '../ui-lib.ts';
+
+   export const uiCase: UiCase = {
+     name: 'touch: the first tap on the home button arms it, the second leaves',
+     touch: true,
+     async run(page) {
+       await startLuna(page); await page.tap('#home-btn');
+       if (!await page.evaluate(() => document.getElementById('home-btn')!.classList.contains('armed'))) throw new Error('not armed');
+       await page.tap('#home-btn'); await expectHidden(page, 'menu', false);
+     },
+   };
    ```
 3. In `setupHomeButton` (`src/app/input/controls.ts`) replace `$('home-btn').addEventListener('click', () => {` with `tap($('home-btn'), () => {`. Nothing else changes; `tap` is already imported.
 4. Delete the row "The home button is dead on touch" from `docs/architecture/known-issues.md`.
