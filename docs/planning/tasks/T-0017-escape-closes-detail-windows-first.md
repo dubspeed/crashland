@@ -56,7 +56,7 @@ open in the menu, Escape does nothing. Escape must close the open window first, 
    if (e.code === 'Escape') for (const id of DIALOGS) if (!$(id).hidden) { $(id).hidden = true; return; }
    ```
 5. Delete the line "[S] Escape closes help and builder; ..." from `docs/guides/ui-art-findings.md`.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/app.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

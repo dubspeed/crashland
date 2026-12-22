@@ -2,70 +2,70 @@
 
 # Module map: src/render
 
-46 files, 2280 lines.
+46 files.
 
 ## src/render
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `cargo.ts` | 138 | Cargo and base modules (prototype): simple procedural models in the lander's low-poly look. |
-| `debris.ts` | 172 | Crash and damage effects: cannon-es rigid bodies for the broken lander, plus fireballs, flashes, smoke and dust. |
-| `models.ts` | 28 | Loads every GLB part in src/assets/ (bundled by Vite) as a three.js group with shadows enabled. |
-| `reentry.ts` | 115 | Re-entry effects: a glowing plasma sheath on the lander's leading side, a long plasma trail behind it, an orange glow light on the hull. |
-| `ship.ts` | 96 | The lander model: assembles the part, flame, chute, puff, heat and loose-part modules (src/render/ship/) and poses it from the flight state each frame. |
-| `sim-types.ts` | 2 | Sim types used by the render layer, re-exported from the sim's public API. |
-| `world.ts` | 115 | The world around the lander: composes sky, lights, ground, pad, rocks and track (src/render/world/) and drives them each frame. |
+| File | Purpose |
+| --- | --- |
+| `cargo.ts` | Cargo and base modules (prototype): simple procedural models in the lander's low-poly look. |
+| `debris.ts` | Crash and damage effects: cannon-es rigid bodies for the broken lander, plus fireballs, flashes, smoke and dust. |
+| `models.ts` | Loads every GLB part in src/assets/ (bundled by Vite) as a three.js group with shadows enabled. |
+| `reentry.ts` | Re-entry effects: a glowing plasma sheath on the lander's leading side, a long plasma trail behind it, an orange glow light on the hull. |
+| `ship.ts` | The lander model: assembles the part, flame, chute, puff, heat and loose-part modules (src/render/ship/) and poses it from the flight state each frame. |
+| `sim-types.ts` | Sim types used by the render layer, re-exported from the sim's public API. |
+| `world.ts` | The world around the lander: composes sky, lights, ground, pad, rocks and track (src/render/world/) and drives them each frame. |
 
 ## src/render/moon
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `detail-texture.ts` | 64 | Procedural ground detail for the planet terrain: a tileable 512 px normal map (rg) plus albedo (b) of small craters and grain, from its own fixed-seed random n… |
-| `face.ts` | 28 | Cube-sphere face mapping of the terrain tiles, in JS (quadtree) and GLSL (vertex shader). |
-| `glsl-color.ts` | 52 | GLSL: moonHeight(), second half: the ground colour per planet style (only when wantCol). |
-| `glsl-craters.ts` | 27 | GLSL: one crater octave, twin of craters() in src/sim/terrain/relief-craters.ts. |
-| `glsl-height.ts` | 111 | GLSL: moonHeight(), first half: landing zone and outer relief (height at a direction on the sphere). |
-| `glsl-noise.ts` | 25 | GLSL: integer hash and value noise, bit-identical twin of src/sim/terrain/relief-noise.ts. |
-| `glsl-site.ts` | 16 | GLSL: landing-zone relief helpers (sstep, siteHeight, zoneNoise), twins of the flight model (src/sim). |
-| `glsl-uniforms.ts` | 26 | GLSL: the uniforms and the varying of the planet relief (set up in terrain-material.ts). |
-| `glsl.ts` | 17 | Assembles MOON_GLSL, the GPU twin of the planet relief (src/sim/terrain/) plus the landing-zone relief. |
-| `lod-constants.ts` | 17 | Level-of-detail constants of the CDLOD terrain, used by the tile grid, the quadtree and the shader. |
-| `quadtree.ts` | 46 | Per-frame tile selection on the CPU: walks the quadtree of each cube face, culls below the horizon, splits near the camera and writes the chosen tiles into the… |
-| `shader-fragment.ts` | 37 | Fragment shader chunks patched into three's standard material: per-pixel triplanar detail normals and albedo from the detail texture. |
-| `shader-vertex.ts` | 43 | Vertex shader chunks patched into three's standard material: tile placement, geomorphing and the relief (MOON_GLSL). |
-| `terrain-material.ts` | 23 | The terrain material: three's standard material (lights, shadows, fog) with the relief and detail shader chunks patched in. |
-| `terrain.ts` | 43 | CDLOD terrain of a planet on a cube sphere, one instanced draw call, displaced on the GPU. |
-| `tile-geometry.ts` | 29 | The one shared N x N grid of the terrain tiles and its per-instance attributes. |
-| `uniforms.ts` | 29 | The shader uniforms of one planet's terrain: size, colours, features, pads, detail texture. |
+| File | Purpose |
+| --- | --- |
+| `detail-texture.ts` | Procedural ground detail for the planet terrain: a tileable 512 px normal map (rg) plus albedo (b) of small craters and grain, from its own fixed-seed random n… |
+| `face.ts` | Cube-sphere face mapping of the terrain tiles, in JS (quadtree) and GLSL (vertex shader). |
+| `glsl-color.ts` | GLSL: moonHeight(), second half: the ground colour per planet style (only when wantCol). |
+| `glsl-craters.ts` | GLSL: one crater octave, twin of craters() in src/sim/terrain/relief-craters.ts. |
+| `glsl-height.ts` | GLSL: moonHeight(), first half: landing zone and outer relief (height at a direction on the sphere). |
+| `glsl-noise.ts` | GLSL: integer hash and value noise, bit-identical twin of src/sim/terrain/relief-noise.ts. |
+| `glsl-site.ts` | GLSL: landing-zone relief helpers (sstep, siteHeight, zoneNoise), twins of the flight model (src/sim). |
+| `glsl-uniforms.ts` | GLSL: the uniforms and the varying of the planet relief (set up in terrain-material.ts). |
+| `glsl.ts` | Assembles MOON_GLSL, the GPU twin of the planet relief (src/sim/terrain/) plus the landing-zone relief. |
+| `lod-constants.ts` | Level-of-detail constants of the CDLOD terrain, used by the tile grid, the quadtree and the shader. |
+| `quadtree.ts` | Per-frame tile selection on the CPU: walks the quadtree of each cube face, culls below the horizon, splits near the camera and writes the chosen tiles into the… |
+| `shader-fragment.ts` | Fragment shader chunks patched into three's standard material: per-pixel triplanar detail normals and albedo from the detail texture. |
+| `shader-vertex.ts` | Vertex shader chunks patched into three's standard material: tile placement, geomorphing and the relief (MOON_GLSL). |
+| `terrain-material.ts` | The terrain material: three's standard material (lights, shadows, fog) with the relief and detail shader chunks patched in. |
+| `terrain.ts` | CDLOD terrain of a planet on a cube sphere, one instanced draw call, displaced on the GPU. |
+| `tile-geometry.ts` | The one shared N x N grid of the terrain tiles and its per-instance attributes. |
+| `uniforms.ts` | The shader uniforms of one planet's terrain: size, colours, features, pads, detail texture. |
 
 ## src/render/ship
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `chute.ts` | 80 | The parachute canopy: packed, inflating, swinging with the airflow, collapsing after touchdown, or flying off when cut / torn. |
-| `com-helpers.ts` | 19 | Builder aids on the lander: centre-of-mass marker and thrust axis. |
-| `embers.ts` | 42 | Embers streaming off glowing parts (world space particles). |
-| `flame.ts` | 34 | The main engine's flame cones and their light. |
-| `heat.ts` | 41 | Heat glow: tints every part's emissive by its temperature and asks for embers from the glowing ones. |
-| `loose-parts.ts` | 64 | Parts that left the lander: blown off by heat or dropped by a decoupler, tumbling on their own. |
-| `parts.ts` | 71 | The lander's parts: one holder group per component whose model is swapped to the chosen variant, and the rebuild for a lander spec. |
-| `rcs-puffs.ts` | 52 | Side thruster (RCS) puffs at the four jet blocks, driven by the torque the sim reports. |
-| `shield-model.ts` | 15 | The heat shield model, built in code to fit the engine's nozzle. |
-| `textures.ts` | 24 | Small canvas textures of the lander's effects (needs the DOM). |
+| File | Purpose |
+| --- | --- |
+| `chute.ts` | The parachute canopy: packed, inflating, swinging with the airflow, collapsing after touchdown, or flying off when cut / torn. |
+| `com-helpers.ts` | Builder aids on the lander: centre-of-mass marker and thrust axis. |
+| `embers.ts` | Embers streaming off glowing parts (world space particles). |
+| `flame.ts` | The main engine's flame cones and their light. |
+| `heat.ts` | Heat glow: tints every part's emissive by its temperature and asks for embers from the glowing ones. |
+| `loose-parts.ts` | Parts that left the lander: blown off by heat or dropped by a decoupler, tumbling on their own. |
+| `parts.ts` | The lander's parts: one holder group per component whose model is swapped to the chosen variant, and the rebuild for a lander spec. |
+| `rcs-puffs.ts` | Side thruster (RCS) puffs at the four jet blocks, driven by the torque the sim reports. |
+| `shield-model.ts` | The heat shield model, built in code to fit the engine's nozzle. |
+| `textures.ts` | Small canvas textures of the lander's effects (needs the DOM). |
 
 ## src/render/world
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `atmosphere.ts` | 57 | The look of a planet's air and sky: background, fog, light colours, stars, and how they change with height. |
-| `curve.ts` | 37 | Maps the flight model's flat coords (x, z = arc length from the pad, h = height) onto the sphere the planet is drawn as. |
-| `dust.ts` | 37 | Dust particles in a box around the camera: they give a sense of speed and drift with the wind. |
-| `flat-ground.ts` | 33 | The fallback terrain of a world that is not drawn as a sphere: a displaced, vertex-coloured plane. |
-| `lights.ts` | 52 | Sun (with its shadow box) and hemisphere light; the sun follows the lander, or stands still in the planet frame on orbit levels. |
-| `pad-effects.ts` | 46 | Per-frame animation of what stands on the ground: light columns fading near the camera, the windsock, the blinking pad lamps. |
-| `pad.ts` | 51 | Builds the main landing pad into the ground group: deck, markings, lamps, windsock (only with air) and the light column. |
-| `rocks.ts` | 67 | The scattered rocks around the pad: one instanced mesh, seated on the flight model's terrain and kept off the pads. |
-| `side-pads.ts` | 63 | The approach side pads (small pad, markings, light column each) and the boulders of a rock-field pad, from the sim's pad and obstacle lists. |
-| `sky.ts` | 31 | The sky dome shader of planets with air: horizon to zenith, black space as the air thins, a limb glow from orbit. |
-| `stars.ts` | 20 | The star field: 1500 points on a far sphere. |
-| `track.ts` | 45 | The orbit ground track: a 30 m band drawn a little above the terrain. |
+| File | Purpose |
+| --- | --- |
+| `atmosphere.ts` | The look of a planet's air and sky: background, fog, light colours, stars, and how they change with height. |
+| `curve.ts` | Maps the flight model's flat coords (x, z = arc length from the pad, h = height) onto the sphere the planet is drawn as. |
+| `dust.ts` | Dust particles in a box around the camera: they give a sense of speed and drift with the wind. |
+| `flat-ground.ts` | The fallback terrain of a world that is not drawn as a sphere: a displaced, vertex-coloured plane. |
+| `lights.ts` | Sun (with its shadow box) and hemisphere light; the sun follows the lander, or stands still in the planet frame on orbit levels. |
+| `pad-effects.ts` | Per-frame animation of what stands on the ground: light columns fading near the camera, the windsock, the blinking pad lamps. |
+| `pad.ts` | Builds the main landing pad into the ground group: deck, markings, lamps, windsock (only with air) and the light column. |
+| `rocks.ts` | The scattered rocks around the pad: one instanced mesh, seated on the flight model's terrain and kept off the pads. |
+| `side-pads.ts` | The approach side pads (small pad, markings, light column each) and the boulders of a rock-field pad, from the sim's pad and obstacle lists. |
+| `sky.ts` | The sky dome shader of planets with air: horizon to zenith, black space as the air thins, a limb glow from orbit. |
+| `stars.ts` | The star field: 1500 points on a far sphere. |
+| `track.ts` | The orbit ground track: a 30 m band drawn a little above the terrain. |

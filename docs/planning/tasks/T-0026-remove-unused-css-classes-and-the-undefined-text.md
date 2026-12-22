@@ -48,7 +48,7 @@ Five CSS classes have no element: neither `index.html` nor any code in `src/` us
 3. In `09-missions.css` the rule `.base-card .best, .mlocked { display: none; }` becomes `.base-card .best { display: none; }`.
 4. In `04-menu.css` `.orbitline b`: replace `var(--text, #e8f2ff)` with `var(--ink)` (`#e9eef6`, practically the same colour).
 5. Delete the rows about `--text` and about the classes without a user in `docs/architecture/known-issues.md`. In `docs/guides/ui-art-findings.md` delete the line "No user found for ..." with its continuation line, and in the line about `.orbitline b` keep only the part about `--sci`.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/styles.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

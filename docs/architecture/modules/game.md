@@ -2,13 +2,13 @@
 
 # Module map: src/game
 
-4 files, 399 lines.
+4 files.
 
 ## src/game
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `base.ts` | 178 | Base building, step B (prototype): a small tech tree instead of a fixed mission order, slots the player picks (near or far ring), and builder parts unlocked by… |
-| `economy.ts` | 98 | Money for the base career (prototype): every part has a price, fuel costs per kg, a delivered cargo pays a fee. |
-| `rescue.ts` | 113 | Rescue missions: a lander that is not yours, an orbit you did not choose, and one of your bases to reach. |
-| `sim-types.ts` | 10 | Sim types as the game rules and the lander builder use them: the real types of the sim, plus two names the sim has no type of its own for. |
+| File | Purpose |
+| --- | --- |
+| `base.ts` | Base building, step B (prototype): a small tech tree instead of a fixed mission order, slots the player picks (near or far ring), and builder parts unlocked by… |
+| `economy.ts` | Money for the base career (prototype): every part has a price, fuel costs per kg, a delivered cargo pays a fee. |
+| `rescue.ts` | Rescue missions: a lander that is not yours, an orbit you did not choose, and one of your bases to reach. |
+| `sim-types.ts` | Sim types as the game rules and the lander builder use them: the real types of the sim, plus two names the sim has no type of its own for. |

@@ -49,6 +49,15 @@ function checkContext(store: Store, item: Item, error: Say): void {
   }
 }
 
+function checkPrdApproved(item: Item, prds: Map<string, string>, error: Say): void {
+  const prd = str(item, 'prd');
+  const state = prds.get(prd);
+  if (state === undefined || C.COMPLETE_PRD_STATUS.includes(state)) return;
+  if (!C.WORK_TASK_STATUS.includes(str(item, 'status'))) return;
+  const fix = state === 'dropped' ? 'set the task to dropped' : 'the owner approves it first, or set the task back to draft';
+  error(`${prd} is ${state}: ${fix}`);
+}
+
 function checkTask(store: Store, item: Item, ids: Set<string>, report: { error: Say; warn: Say }): void {
   const { error, warn } = report;
   const status = str(item, 'status');
@@ -109,13 +118,16 @@ export function validate(store: Store, loaded: Loaded): Report {
   for (const item of loaded.items) byId.set(str(item, 'id'), [...(byId.get(str(item, 'id')) ?? []), item.name]);
   for (const [id, names] of byId) if (names.length > 1) errors.push(`duplicate id ${id}: ${names.join(', ')}`);
   const ids = new Set(byId.keys());
+  const prds = new Map(loaded.items.filter((i) => i.kind === 'prd').map((i) => [str(i, 'id'), str(i, 'status')]));
   for (const item of loaded.items) {
     const report = {
       error: (m: string) => void errors.push(`${label(item)}: ${m}`),
       warn: (m: string) => void warnings.push(`${label(item)}: ${m}`),
     };
-    if (item.kind === 'task') checkTask(store, item, ids, report);
-    else checkPrd(store, item, report);
+    if (item.kind === 'task') {
+      checkTask(store, item, ids, report);
+      checkPrdApproved(item, prds, report.error);
+    } else checkPrd(store, item, report);
   }
   errors.push(...findCycles(loaded.items.filter((i) => i.kind === 'task')));
   return { errors, warnings };

@@ -83,7 +83,7 @@ ground by hand, separately from the real step (`S.advance`). Add a test that coa
    ```
 2. In the table of `docs/guides/testing.md` ("What each file proves") add after the `pads.test.ts` row: "| `predict.test.ts` | the touchdown cross agrees with a real flight without thrust (free fall, open chute, slowed orbit) |".
 3. In `docs/architecture/known-issues.md` extend the `predictImpact` entry: after "by hand." add " `tests/predict.test.ts` compares both."
-4. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+4. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

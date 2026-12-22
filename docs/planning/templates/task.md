@@ -32,4 +32,8 @@ updated: 2000-01-01
 
 ## Notes/handoff
 
-<!-- Coder writes: what was done, what is left, surprises. -->
+<!-- Coder writes, as three bullets:
+- Done: what changed, and where.
+- Left: what is open (or "nothing").
+- Watch out: surprises, deviations from the steps, follow-up ideas.
+-->

@@ -43,7 +43,7 @@ All three replacements were tried and pass with today's code.
    ```
 2. `tests/landings.test.ts`, test "missed orbit on ...": in the last assertion replace `Math.abs(S.trackMiss(s0) ? s.z : 0) < 60` with `Math.abs(s.z) < 60`. Keep the message.
 3. `tests/rescue.test.ts`, test "meeting plans: ...": replace `plans.some((m) => m!.ok)` with `plans.some((m) => m?.ok)`, so a missing plan gives the message and not a TypeError.
-4. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+4. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

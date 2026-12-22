@@ -36,7 +36,10 @@ test('show lists context files with line counts and verify commands', () => {
   fx.task('T-0001', { context: ['src/a.ts'], verify: ['npm test -- a,b'] });
   const out = cmd('show', 'T-0001').out;
   assert.match(out, /src\/a\.ts {2}\(3 lines\)\n {2}total: 3 lines \(budget 1200\)/);
-  assert.match(out, /npm test -- a,b/);
+  assert.match(out, /npm test -- a,b\nThese commands are the minimum\. If you changed code, also run: npm run check \(about 1 min\)\.\n/);
+  assert.match(out, /\n\nStart with: node tools\/task\.ts start T-0001\nWhen finished:/);
+  fx.task('T-0002', { status: 'in-progress' });
+  assert.doesNotMatch(cmd('show', 'T-0002').out, /Start with:/);
   assert.equal(cmd('show', 'T-0099').code, 1);
 });
 

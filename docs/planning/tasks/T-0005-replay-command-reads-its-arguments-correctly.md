@@ -44,7 +44,7 @@ in a TypeError. Read the arguments properly and report an unknown planet.
    ```ts
    if (!P) { console.error(`unknown planet "${rec.planet}" in ${file}`); process.exit(1); }
    ```
-4. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+4. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 5. Try the unknown planet with a file outside the repo: write `{"planet":"xyz","wind":0,"seed":1,"ev":[],"steps":1}` to `/tmp/x.json` and run `node tests/replay.ts /tmp/x.json; echo $?`.
 
 ## Acceptance criteria

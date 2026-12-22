@@ -2,35 +2,35 @@
 
 # Module map: tools
 
-21 files, 1421 lines.
+21 files.
 
 ## tools
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `check-files.test.ts` | 26 | Tests for the file size and header comment check. |
-| `check-files.ts` | 68 | Repo hygiene for small-context work: file length limits and header comments in src/, tools/, tests/. |
-| `check-layers.test.ts` | 62 | Tests for the layer rule check: which layer may import which, and the sim entry. |
-| `check-layers.ts` | 46 | Checks the layer rule of src/: app uses ui and render, ui uses game and sim, render and game use sim, sim uses nothing outside itself; code outside sim imports… |
-| `fixture.ts` | 59 | Test helper: a throwaway repo with planning folders in the OS temp directory. |
-| `module-map.test.ts` | 51 | Tests for the header comment extraction and purpose cells used by the module map generator. |
-| `module-map.ts` | 129 | Module map generator: writes docs/architecture/modules/<area>.md, one table per folder, from the header comments. |
-| `task.test.ts` | 88 | Tests for the CLI commands against a temporary planning directory. |
-| `task.ts` | 123 | Planning CLI entry point: dispatches `node tools/task.ts <command>`. |
-| `validate.test.ts` | 77 | Tests for validation rules and the frontmatter parser. |
+| File | Purpose |
+| --- | --- |
+| `check-files.test.ts` | Tests for the file size and header comment check. |
+| `check-files.ts` | Repo hygiene for small-context work: file length limits and header comments in src/, tools/, tests/. |
+| `check-layers.test.ts` | Tests for the layer rule check: which layer may import which, and the sim entry. |
+| `check-layers.ts` | Checks the layer rule of src/: app uses ui and render, ui uses game and sim, render and game use sim, sim uses nothing outside itself; code outside sim imports… |
+| `fixture.ts` | Test helper: a throwaway repo with planning folders in the OS temp directory. |
+| `module-map.test.ts` | Tests for the module map generator: header extraction, purpose cells, and what makes a map change. |
+| `module-map.ts` | Module map generator: writes docs/architecture/modules/<area>.md, one table per folder, from the header comments. |
+| `task.test.ts` | Tests for the CLI commands against a temporary planning directory. |
+| `task.ts` | Planning CLI entry point: dispatches `node tools/task.ts <command>`. |
+| `validate.test.ts` | Tests for validation rules and the frontmatter parser. |
 
 ## tools/lib
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `args.ts` | 25 | Minimal argument parser: positionals plus `--flag value` pairs, rejecting unknown flags. |
-| `board.ts` | 34 | Builds docs/planning/BOARD.md: per-PRD progress, then tasks grouped by status and PRD. |
-| `config.ts` | 28 | Constants and enums of the planning tool: statuses, roles, limits, required sections. |
-| `create.ts` | 41 | `new task` / `new prd`: fill a template with the next free id and a slug. |
-| `frontmatter.ts` | 91 | Parser and serializer for the restricted YAML frontmatter used by planning files. |
-| `header.ts` | 61 | Reads the header comment of a source file and turns its first paragraph into a one-sentence purpose. |
-| `markdown.ts` | 46 | Small markdown helpers: comment stripping, `## ` section lookup, checkboxes, line counting. |
-| `render.ts` | 79 | Plain-text output: the `list` table and the `show` brief handed to a coder AI. |
-| `store.ts` | 80 | Loads and saves PRD and task files. |
-| `update.ts` | 77 | State changes on existing items: start, review, done, block, set. |
-| `validate.ts` | 130 | Checks all planning files: schema, references, cycles, context budget. |
+| File | Purpose |
+| --- | --- |
+| `args.ts` | Minimal argument parser: positionals plus `--flag value` pairs, rejecting unknown flags. |
+| `board.ts` | Builds docs/planning/BOARD.md: per-PRD progress, then tasks grouped by status and PRD. |
+| `config.ts` | Constants and enums of the planning tool: statuses, roles, limits, required sections. |
+| `create.ts` | `new task` / `new prd`: fill a template with the next free id and a slug. |
+| `frontmatter.ts` | Parser and serializer for the restricted YAML frontmatter used by planning files. |
+| `header.ts` | Reads the header comment of a source file and turns its first paragraph into a one-sentence purpose. |
+| `markdown.ts` | Small markdown helpers: comment stripping, `## ` section lookup, checkboxes, line counting. |
+| `render.ts` | Plain-text output: the `list` table and the `show` brief handed to a coder AI. |
+| `store.ts` | Loads and saves PRD and task files. |
+| `update.ts` | State changes on existing items: start, review, done, block, set. |
+| `validate.ts` | Checks all planning files: schema, references, cycles, context budget. |

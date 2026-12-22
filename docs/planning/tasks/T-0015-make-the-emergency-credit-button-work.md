@@ -60,7 +60,7 @@ A player who cannot pay for the cheapest lander is offered "Notkredit" in the mi
    ```
 4. Correct the doc comment of `setupBriefingClicks`: the credit is in the cost card.
 5. Delete the row "The emergency credit button does nothing" from `docs/architecture/known-issues.md`. In the row "The emergency credit is unlimited" delete "(once its button works)".
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/app.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

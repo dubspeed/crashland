@@ -40,7 +40,7 @@ updated: 2026-12-22
 1. `tests/builder.test.ts`: import `slotPos` from `../src/game/base.ts` and replace `S.baseSlot(k)` with `slotPos(k)`.
 2. `src/sim/cargo-missions.ts`: delete the function `baseSlot` and its comment. `src/sim/index.ts`: remove `baseSlot` from the export list.
 3. If the header comment of `src/sim/cargo-missions.ts` names `baseSlot`, correct it. Delete the row about `baseSlot` in `docs/architecture/known-issues.md`.
-4. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/sim.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+4. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

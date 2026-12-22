@@ -46,7 +46,7 @@ fail in both cases.
    assert.deepEqual(Object.keys(want), Object.keys(now), 'the list of reference flights changed');
    ```
 4. In `docs/guides/testing.md` replace the sentence "A missing `golden.json` is written silently by the test, so never delete it." with "A missing `golden.json`, or a flight that is only on one side, fails the test. Restore the file with git."
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 6. Try it: `mv tests/golden.json /tmp/golden.json`, run `node --test tests/replay.test.ts` (it must fail with "is missing" and create no file), then `mv /tmp/golden.json tests/golden.json`.
 
 ## Acceptance criteria

@@ -57,7 +57,7 @@ real position of the switches.
    ```
 3. `src/app/screen-marks.ts`, `placePredMark`: before the line with `const L = 34, ...` add `const tg = document.querySelector('#controls .toggles')?.getBoundingClientRect();`. In that line `B` becomes `tg?.height && innerWidth < 560 ? tg.top - 34 : innerHeight - 150`. (34 px, like at the sides: the arrow reaches up to 31 px from its point.)
 4. Delete the finding "Phone flight: the off-screen impact marker sits on top ..." from `docs/guides/ui-art-findings.md`.
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/app.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

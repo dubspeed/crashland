@@ -45,7 +45,7 @@ click follows a tap. `tap()` from `src/app/dom.ts` exists for this and is alread
    ```
 3. In `setupHomeButton` (`src/app/input/controls.ts`) replace `$('home-btn').addEventListener('click', () => {` with `tap($('home-btn'), () => {`. Nothing else changes; `tap` is already imported.
 4. Delete the row "The home button is dead on touch" from `docs/architecture/known-issues.md`.
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

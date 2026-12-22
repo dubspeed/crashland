@@ -68,7 +68,7 @@ A prototype of exactly this method worked (8 s, largest difference 0.025 m).
 5. Compare: the largest `|height - gpu|` per case must be below 0.05 m. Leave out points with `edge - 300 < r < edge - 250`: there the two really differ by up to 5.7 m. That is a known defect with its own task (T-0018); name it in a comment. Print one line per case (name, largest difference, where) and exit with 1 on a failure.
 6. `package.json`: add the script `"test:gpu": "node tests/terrain-gpu.ts"` after `test:full`. It is not part of `check` or CI, because Playwright is not a dependency.
 7. Docs: a short section "Terrain on the GPU" in `docs/guides/testing.md` (run it after any change in `src/sim/terrain/` or `src/render/moon/glsl*.ts`); a line for both files in `tests/AGENTS.md`; in `src/sim/AGENTS.md` replace "; no test compares it with the shader" with ", and `npm run test:gpu` (sim against shader)"; in `docs/architecture/render.md` replace "no automatic test catches that" (it runs over a line break) with "`npm run test:gpu` compares them"; delete the row "JS and GLSL terrain are twins without a test" in `docs/architecture/known-issues.md`.
-8. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+8. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

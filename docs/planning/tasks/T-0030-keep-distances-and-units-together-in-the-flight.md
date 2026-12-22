@@ -43,7 +43,7 @@ no-break spaces (`\u00a0`) there.
    ```
 3. `src/ui/hud/navigation.ts`, `updateNavigation`: in the `Landeplatz` text write `...yaw)}\u00a0${fmt(padDist, 0)}\u00a0m</b>`, and in the `Kreuz` text `${fmt(miss, 0)}\u00a0m daneben`. In a template string `\u00a0` is written exactly like this.
 4. In `docs/guides/ui-art-findings.md` shorten the finding "Desktop flight panel: ..." to: "Desktop flight panel: \"Landeplatz … · Kreuz … daneben\" wraps to several lines."
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

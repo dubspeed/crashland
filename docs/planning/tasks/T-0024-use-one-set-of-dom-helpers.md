@@ -39,7 +39,7 @@ the short names stay, so no caller changes.
 1. `src/ui/builder/dom.ts`: replace the definitions of `$` and `f` with `export { byId as $ } from '../dom.ts';` and `export { fmt as f } from '../format.ts';`. Keep a one-line comment for each, and `nb` and `esc` as they are.
 2. `src/app/dom.ts`: replace the definition of `$` with `export { byId as $ } from '../ui/dom.ts';`. Move its comment into that line.
 3. If other code inside `src/app/dom.ts` uses `$`, import `byId` as well.
-4. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/ui.md`, `docs/architecture/modules/app.md`. That is expected; never edit those files by hand.
+4. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

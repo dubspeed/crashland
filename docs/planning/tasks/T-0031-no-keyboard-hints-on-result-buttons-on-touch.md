@@ -44,7 +44,7 @@ The buttons of the result window show "R" and "M" as key hints, on phones too. O
    ```
 3. `src/styles/01-base.css`: directly after the rule `.sheet .row button kbd` add `@media (pointer: coarse) { .sheet .row button kbd { display: none; } }`.
 4. Delete the finding "Phone result: keyboard chips R / M show on touch ..." from `docs/guides/ui-art-findings.md`.
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/styles.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

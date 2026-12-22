@@ -49,7 +49,7 @@ orbit levels). The planet's own relief is added from 1000 m on, but it already i
    ```
 4. Run `npm run test:gpu` again. It passes and rewrites `tests/terrain-twin.json`.
 5. If `docs/guides/testing.md` mentions the left-out ring, delete that.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/sim.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

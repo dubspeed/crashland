@@ -2,22 +2,22 @@
 
 # Module map: src/styles
 
-13 files, 1065 lines.
+13 files.
 
 ## src/styles
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `01-base.css` | 158 | root tokens, base elements, HUD panels, crew, controls |
-| `02-phone.css` | 133 | phone and short-screen layouts, phone HUD, touchdown gauges |
-| `03-flight.css` | 60 | wind and pad navigation, radar, tilt pad, result window |
-| `04-menu.css` | 66 | start menu and help, markers, orbit map, debug overlay |
-| `05-builder.css` | 79 | lander builder (fullscreen 3D editor), slots and options |
-| `06-result.css` | 29 | result window: score, stars, tiles, notes |
-| `07-power.css` | 87 | start menu tool buttons, power block, builder warnings |
-| `08-controls.css` | 91 | base building, control buttons, icon switches, help legend |
-| `09-missions.css` | 96 | mission briefing, career money, base steps, chips, rescue |
-| `10-flight-declutter.css` | 93 | decluttered flight screen, RCS mode, approach briefing |
-| `11-builder-designs.css` | 66 | builder mission card, saved designs, key line |
-| `12-polish-research.css` | 70 | design review round, late HUD fixes, research tree |
-| `index.css` | 37 | Stylesheet entry point. |
+| File | Purpose |
+| --- | --- |
+| `01-base.css` | root tokens, base elements, HUD panels, crew, controls |
+| `02-phone.css` | phone and short-screen layouts, phone HUD, touchdown gauges |
+| `03-flight.css` | wind and pad navigation, radar, tilt pad, result window |
+| `04-menu.css` | start menu and help, markers, orbit map, debug overlay |
+| `05-builder.css` | lander builder (fullscreen 3D editor), slots and options |
+| `06-result.css` | result window: score, stars, tiles, notes |
+| `07-power.css` | start menu tool buttons, power block, builder warnings |
+| `08-controls.css` | base building, control buttons, icon switches, help legend |
+| `09-missions.css` | mission briefing, career money, base steps, chips, rescue |
+| `10-flight-declutter.css` | decluttered flight screen, RCS mode, approach briefing |
+| `11-builder-designs.css` | builder mission card, saved designs, key line |
+| `12-polish-research.css` | design review round, late HUD fixes, research tree |
+| `index.css` | Stylesheet entry point. |

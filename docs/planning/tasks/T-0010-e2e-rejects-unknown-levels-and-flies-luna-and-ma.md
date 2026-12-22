@@ -41,7 +41,7 @@ run passed. Also, the header says every level is flown, but the Luna and Mars ap
 3. Move `const URL_BASE = await startPreview();` below this check, so a typo does not start a server.
 4. Header comment: "every level flown" becomes "every level but the Brontes approach flown". Add the reason in the comment above `CASES`: "the autopilot cannot land the Brontes approach, see T-0014".
 5. `docs/guides/testing.md`, section "End to end": "Terra, the four orbit levels, and Terra Orbit again with hints off" becomes "Luna, Mars, Terra, the four orbit levels, and Terra Orbit again with hints off". Add to the selection bullet: "An unknown level name is an error."
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

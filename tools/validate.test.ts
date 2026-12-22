@@ -33,6 +33,28 @@ test('schema, reference and body errors', () => {
   }
 });
 
+test('a task of an unapproved PRD must not be ready, in progress or in review', () => {
+  const prd = (status: string) => fx.file('docs/planning/prd/PRD-0001-p.md',
+    `---\nid: PRD-0001\ntitle: P\nstatus: ${status}\ncreated: 2000-01-01\nupdated: 2000-01-01\ngdd: []\n---\n`);
+  const blocked = (status: string) => {
+    fx.task('T-0001', { prd: 'PRD-0001', status });
+    return /T-0001.*PRD-0001 is/.test(errors());
+  };
+  prd('draft');
+  for (const status of ['ready', 'in-progress', 'review']) assert.ok(blocked(status), status);
+  assert.match(errors(), /PRD-0001 is draft: the owner approves it first, or set the task back to draft/);
+  for (const status of ['draft', 'blocked', 'dropped']) assert.ok(!blocked(status), status);
+  prd('dropped');
+  assert.ok(blocked('ready'));
+  assert.match(errors(), /PRD-0001 is dropped: set the task to dropped/);
+  for (const status of ['approved', 'in-progress', 'done']) {
+    prd(status);
+    assert.ok(!blocked('ready'), status);
+  }
+  fx.task('T-0001', { prd: 'none' });
+  assert.doesNotMatch(errors(), /T-0001/);
+});
+
 test('duplicate ids, wrong filenames and unreadable files', () => {
   fx.task('T-0001');
   fx.file('docs/planning/tasks/T-0002-copy.md', fx.read('docs/planning/tasks/T-0001-x.md'));

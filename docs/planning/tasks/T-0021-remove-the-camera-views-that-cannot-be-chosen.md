@@ -44,7 +44,7 @@ Remove `top` and `oblique`.
 3. `src/app/camera.ts`: delete `topView` and `obliqueView`, their two branches in `placeCamera` (the chain starts with `if (view === 'target')`), and the line `if (view === 'top') camera.position.set(...)` in `applyPitch`. Remove the parameter `view` of `applyPitch`. The canopy line becomes `ship.setCanopyAlpha(view === 'chase' ? 1 : 0.45);`.
 4. In `applyPitch` keep `bx` / `bz`, which are still the fallback for `h <= 0.01`, but shorten the comment: no straight-down view any more. Remove "and the unused top / oblique ones" from the header comment.
 5. `docs/gdd/31-steuerung-hud.md` (German): delete the line "Ansichten „Schräg“ und „Oben“ existieren intern noch, ...". Delete the row about the views in `docs/architecture/known-issues.md`.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/app.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

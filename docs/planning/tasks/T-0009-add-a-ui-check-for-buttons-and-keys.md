@@ -111,7 +111,7 @@ browser run, `npm run test:ui`, with one case per behaviour, so that later UI ta
 3. `package.json`: add the script `"test:ui": "npm run build && node tests/ui-check.ts"` after `e2e`.
 4. `docs/guides/testing.md`: in the table "What to run", row `src/app`, `src/ui`, ..., write "`npm run test:ui`, `npm run e2e` and a screenshot". Add a short section "UI check" before "End to end": what it is, `npm run test:ui -- <text>` runs the cases whose name contains the text, a UI fix adds a case, not part of CI.
 5. `tests/AGENTS.md`: add under "Files" the line "- `ui-check`: buttons, keys and phone layout in Chromium (`npm run test:ui`). One case per behaviour." `AGENTS.md`: add the row "| `npm run test:ui` | build, then check buttons and keys in Chromium | 30 s |" after the `e2e` row.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

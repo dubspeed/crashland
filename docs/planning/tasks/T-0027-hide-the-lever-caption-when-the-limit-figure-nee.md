@@ -53,7 +53,7 @@ low limits they cover each other. Hide the caption then.
 3. `src/ui/hud/flight-controls.ts`, `updateControls`: after `lever.classList.toggle('on', s.throttle > 0);` add `lever.classList.toggle('low', s.limit < 0.2); // the figure is where the caption is`.
 4. `src/styles/01-base.css`: after the rule `.lever.on .lbl` add `.lever.low .lbl:not(.rcsl) { opacity: 0; }`.
 5. Delete the finding "Phone lever: the limit figure overlaps "SCHUB" ..." from `docs/guides/ui-art-findings.md`.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/ui.md`, `docs/architecture/modules/styles.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

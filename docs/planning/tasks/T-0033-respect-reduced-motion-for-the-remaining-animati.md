@@ -47,7 +47,7 @@ animations have a `prefers-reduced-motion` rule. Add the missing ones in one blo
 2. Check that each selector still exists, as written, in the file that defines the animation: `#ship-mark svg` (04), `.tog.warn` (01), `.tog.pending .badge` (08), `.bd-opts.enter .bo` (05), `#crew-say.fresh` (01), `.td-scale i` (02).
 3. Look at it: `npm run dev`, in the browser's developer tools switch on "prefers-reduced-motion: reduce", start a flight, press T (the badge must not blink). Switch it off again: it blinks.
 4. Delete the finding "Reduced motion misses ..." from `docs/guides/ui-art-findings.md`.
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/styles.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

@@ -45,7 +45,7 @@ Every planet is drawn as a sphere: `surfaceR(planet)` (`src/sim/planets.ts`) is 
 2. Delete `src/render/world/flat-ground.ts`.
 3. `src/render/world.ts`, `buildGround`: remove the `if (curveR)` / `else` around the terrain and keep the body of the `if`. Remove the import of `flatGround`.
 4. `docs/architecture/render.md`: delete the sentence "`flatGround` is a fallback that no planet uses." Delete the row about the flat terrain in `docs/architecture/known-issues.md` and the line "Flat-ground terrain path looks unused" in `docs/guides/ui-art-findings.md`.
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/render.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

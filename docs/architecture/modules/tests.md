@@ -2,31 +2,31 @@
 
 # Module map: tests
 
-22 files, 1373 lines.
+22 files.
 
 ## tests
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `alt.test.ts` | 29 | The start-height setting of the approach levels: it scales the start, and the test pilot still lands. |
-| `base.test.ts` | 85 | Base building B: tech tree, slots, unlocked parts. |
-| `browser.ts` | 34 | The part of Playwright that e2e.ts uses, typed here because Playwright is not a dependency of this repo (a local or global install is loaded at run time). |
-| `builder.test.ts` | 159 | Lander builder: every option does what it says, every build is flyable, replays include the build. |
-| `dvneed.test.ts` | 24 | the builder's "Δv needed" for base missions: the standard lander has it with every cargo (as the pilot shows, tests/rescue and landings), a lander that is clea… |
-| `e2e.ts` | 116 | End-to-end run in the real game (headless Chromium): every level flown by the test autopilot at 10x speed, with the HUD messages logged, the orbit map opened o… |
-| `economy.test.ts` | 29 | Base career money: prices, costs, payouts (src/game/economy.ts). |
-| `env.ts` | 3 | Test matrix switch, imported by the files that have a short and a complete run. |
-| `landings.test.ts` | 82 | Every level is landable by following the HUD: the autopilots in pilots.ts only use player controls. |
-| `pads.test.ts` | 53 | approach layout 2: side pads (rock field, rock pillar) on rough ground, sideways start Takes for granted: pilots.ts flies like a player. |
-| `pilots.ts` | 230 | Autopilots for the tests: they only use what a player has (thrust, limiter, tilt pad, chute, panels, attitude mode) and follow the HUD's advice. |
-| `preview-server.ts` | 60 | Serves dist/ with `vite preview` for e2e.ts, on a free port, and makes sure the server dies with the run. |
-| `replay-lib.ts` | 99 | Replay a recorded flight (the JSON from "Flug exportieren" in the result window, or exportFlight()). |
-| `replay.test.ts` | 38 | Replays and the golden snapshot: a recorded flight replays bit-identically, and the fixed reference flights below end exactly where they did when golden.json w… |
-| `replay.ts` | 42 | Replay an exported flight ("Flug exportieren" in the result window) and print what happened. |
-| `rescue-brontes.test.ts` | 4 | Rescue flights on Brontes: the test pilot lands the offered lander / orbit combinations. |
-| `rescue-lib.ts` | 42 | Rescue flights shared by the per-planet test files (one file each, so node --test runs them in parallel). |
-| `rescue-luna.test.ts` | 4 | Rescue flights on Luna: the test pilot lands the offered lander / orbit combinations. |
-| `rescue-mars.test.ts` | 4 | Rescue flights on Mars: the test pilot lands the offered lander / orbit combinations. |
-| `rescue-terra.test.ts` | 4 | Rescue flights on Terra: the test pilot lands the offered lander / orbit combinations. |
-| `rescue.test.ts` | 41 | Rescue missions: every lander / orbit combination a planet offers is landable by following the HUD. |
-| `sim.test.ts` | 191 | Flight-model basics: determinism, orbit computer, terrain, chute safety, attitude modes, aerobraking. |
+| File | Purpose |
+| --- | --- |
+| `alt.test.ts` | The start-height setting of the approach levels: it scales the start, and the test pilot still lands. |
+| `base.test.ts` | Base building B: tech tree, slots, unlocked parts. |
+| `browser.ts` | The part of Playwright that e2e.ts uses, typed here because Playwright is not a dependency of this repo (a local or global install is loaded at run time). |
+| `builder.test.ts` | Lander builder: every option does what it says, every build is flyable, replays include the build. |
+| `dvneed.test.ts` | the builder's "Δv needed" for base missions: the standard lander has it with every cargo (as the pilot shows, tests/rescue and landings), a lander that is clea… |
+| `e2e.ts` | End-to-end run in the real game (headless Chromium): every level flown by the test autopilot at 10x speed, with the HUD messages logged, the orbit map opened o… |
+| `economy.test.ts` | Base career money: prices, costs, payouts (src/game/economy.ts). |
+| `env.ts` | Test matrix switch, imported by the files that have a short and a complete run. |
+| `landings.test.ts` | Every level is landable by following the HUD: the autopilots in pilots.ts only use player controls. |
+| `pads.test.ts` | approach layout 2: side pads (rock field, rock pillar) on rough ground, sideways start Takes for granted: pilots.ts flies like a player. |
+| `pilots.ts` | Autopilots for the tests: they only use what a player has (thrust, limiter, tilt pad, chute, panels, attitude mode) and follow the HUD's advice. |
+| `preview-server.ts` | Serves dist/ with `vite preview` for e2e.ts, on a free port, and makes sure the server dies with the run. |
+| `replay-lib.ts` | Replay a recorded flight (the JSON from "Flug exportieren" in the result window, or exportFlight()). |
+| `replay.test.ts` | Replays and the golden snapshot: a recorded flight replays bit-identically, and the fixed reference flights below end exactly where they did when golden.json w… |
+| `replay.ts` | Replay an exported flight ("Flug exportieren" in the result window) and print what happened. |
+| `rescue-brontes.test.ts` | Rescue flights on Brontes: the test pilot lands the offered lander / orbit combinations. |
+| `rescue-lib.ts` | Rescue flights shared by the per-planet test files (one file each, so node --test runs them in parallel). |
+| `rescue-luna.test.ts` | Rescue flights on Luna: the test pilot lands the offered lander / orbit combinations. |
+| `rescue-mars.test.ts` | Rescue flights on Mars: the test pilot lands the offered lander / orbit combinations. |
+| `rescue-terra.test.ts` | Rescue flights on Terra: the test pilot lands the offered lander / orbit combinations. |
+| `rescue.test.ts` | Rescue missions: every lander / orbit combination a planet offers is landable by following the HUD. |
+| `sim.test.ts` | Flight-model basics: determinism, orbit computer, terrain, chute safety, attitude modes, aerobraking. |

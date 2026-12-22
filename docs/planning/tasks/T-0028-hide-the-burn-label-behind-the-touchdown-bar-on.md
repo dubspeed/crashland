@@ -48,7 +48,7 @@ close to the ground. Both are drawn over each other. Hide the label while the ba
    ```
 3. `src/styles/12-polish-research.css`: in the block `@media (max-width: 520px), (max-height: 520px)`, directly after the `#burn-label` rule, add `#hud:has(#td:not([hidden])) #burn-label { display: none !important; } /* the touchdown bar covers it */`. The `!important` is needed because the rule above has one.
 4. Delete the finding "Phone flight: the burn label under the left strip collides ..." from `docs/guides/ui-art-findings.md`.
-5. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/styles.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+5. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

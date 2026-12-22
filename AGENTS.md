@@ -12,7 +12,8 @@ TypeScript. A deterministic flight model, a builder, a base career and rescue mi
   3. Read only the files in the task's `context`.
   4. Change only the files in `touches` (and the task file).
   5. Run every `verify` command.
-  6. Tick the checkboxes, write the handoff note, `npm run task -- review <id>`.
+  6. If you changed code, also run `npm run check`.
+  7. Tick the checkboxes, write the handoff note, `npm run task -- review <id>`.
 
 Lifecycle, task format and planner steps: `docs/planning/README.md`.
 The project owner decides direction and approves PRDs.
@@ -46,7 +47,8 @@ The project owner decides direction and approves PRDs.
    `.ts`, types are imported with `import type`.
 6. **Language:** UI text German; code, comments, commits and docs English; the GDD (`docs/gdd/`) German.
 7. **No secrets** in the repo (keys, tokens, `.env` files).
-8. **Do not edit generated files:** `docs/planning/BOARD.md`, `docs/architecture/modules/*`.
+8. **Do not edit generated files:** `docs/planning/BOARD.md`, `docs/architecture/modules/*`;
+   regenerate them with `npm run docs:map` / `npm run task -- board`.
 9. **No new dependency** without a task that asks for it.
 10. **Blocked? Stop.** Missing context, wrong assumption or other files needed:
     `npm run task -- block <id> "<reason>"`. Do not improvise.

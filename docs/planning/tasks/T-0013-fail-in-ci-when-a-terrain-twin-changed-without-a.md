@@ -44,7 +44,7 @@ both sides after each successful GPU run, and let a normal Node test fail when a
 4. Create `tests/terrain-twin.test.ts` (header comment first): read the JSON, `assert.deepEqual(fingerprint(), stored, "the terrain changed: run npm run test:gpu, it compares sim and shader and updates terrain-twin.json")`. A missing file must fail, not be created.
 5. Run `npm run test:gpu` once to create the JSON file.
 6. `docs/guides/testing.md`: add the test to the table and one sentence to the section "Terrain on the GPU": never edit `terrain-twin.json` by hand. `tests/AGENTS.md`: name the new files under "Files" and add "Edit `terrain-twin.json` by hand" to the list under "Never".
-7. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+7. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

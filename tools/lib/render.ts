@@ -72,7 +72,9 @@ export function show(store: Store, loaded: Loaded, item: Item): string {
     '',
     'Verify (all must pass):',
     ...(verify.length ? verify.map((v) => `  ${v}`) : ['  (none)']),
+    'These commands are the minimum. If you changed code, also run: npm run check (about 1 min).',
     '',
+    ...(str(item, 'status') === 'ready' ? [`Start with: node tools/task.ts start ${id}`] : []),
     `When finished: tick the checkboxes, write "Notes/handoff", run: node tools/task.ts review ${id}`,
     `If stuck: node tools/task.ts block ${id} "<reason>"`,
   ].join('\n');

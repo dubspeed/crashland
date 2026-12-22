@@ -75,7 +75,7 @@ Code finds elements by id with helpers that assume the element exists (`$('x')`,
 3. `package.json`: add the script `"check:ids": "node tools/check-ids.ts"` after `check:layers`, and in `check` insert `npm run check:ids && ` directly after `npm run check:layers && `.
 4. `.github/workflows/test.yml`: add `- run: npm run check:ids` after the `check:layers` line.
 5. `AGENTS.md`: add the row "| `npm run check:ids` | DOM ids used in code exist | 1 s |" after the `check:layers` row. `tools/AGENTS.md`: add under "Files" the line "- `check-ids.ts`: ids looked up in `src` must be in `index.html` or in HTML rendered by code."
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/tools.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

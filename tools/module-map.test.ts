@@ -1,7 +1,8 @@
-// Tests for the header comment extraction and purpose cells used by the module map generator.
+// Tests for the module map generator: header extraction, purpose cells, and what makes a map change.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cssPartPurpose } from './module-map.ts';
+import { fixture } from './fixture.ts';
+import { buildArea, cssPartPurpose } from './module-map.ts';
 import { extractHeader, NO_HEADER, purposeCell } from './lib/header.ts';
 
 test('line comments: first paragraph, first sentence, whitespace collapsed', () => {
@@ -48,4 +49,20 @@ test('stylesheet part purpose comes from the matching index.css line', () => {
   const index = ' * Parts:\n *   01-base.css             root tokens, base elements\n *   02-phone.css            phone layouts\n';
   assert.equal(cssPartPurpose('01-base.css', index), 'root tokens, base elements');
   assert.equal(cssPartPurpose('09-missing.css', index), null);
+});
+
+test('a map changes with files and first header sentences, not with file length', () => {
+  const fx = fixture();
+  try {
+    const content = () => buildArea(fx.store.repoDir, 'src', '').content;
+    fx.file('src/a.ts', '// Does A. More.\nexport {};\n');
+    const before = content();
+    assert.match(before, /\n1 files\.\n[\s\S]*\| File \| Purpose \|\n\| --- \| --- \|\n\| `a\.ts` \| Does A\. \|\n/);
+    fx.file('src/a.ts', '// Does A. Other.\nexport const x = 1;\nexport const y = 2;\n');
+    assert.equal(content(), before);
+    fx.file('src/a.ts', '// Does B.\nexport {};\n');
+    assert.notEqual(content(), before);
+  } finally {
+    fx.cleanup();
+  }
 });

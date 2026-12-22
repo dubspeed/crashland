@@ -2,105 +2,105 @@
 
 # Module map: src/sim
 
-61 files, 3147 lines.
+61 files.
 
 ## src/sim
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `actions.ts` | 41 | What the game calls every step: act (single pilot actions such as switching the mode, also recorded for replays) and advance (one fixed step including the refr… |
-| `atmosphere.ts` | 33 | The air: density by height and the wind (levels, gusts, shear near the ground). |
-| `cargo-missions.ts` | 65 | Base building as data: the cargo types with size, limits and what they give a base (CARGO), the order of the missions, where module k stands and the combined b… |
-| `chute.ts` | 40 | The parachute as the pilot sees it: open or cut it, is it safe to open, brake first and how hard. |
-| `constants.ts` | 45 | Physical constants of the flight model that several files share: engine, side jets, air drag, parachute, heating, control tuning. |
-| `crash.ts` | 17 | What a crash looks like: explosion or wreck, does the crew survive, how much fuel burns. |
-| `crew.ts` | 17 | The crew: who flies, and how much g-load each one takes. |
-| `descent.ts` | 55 | The computer's braking figures for a vertical descent: stopping distance, burn point, time until it. |
-| `geometry.ts` | 48 | Attitude and position of the lander as geometry: thrust axis, tilt, foot positions, height above the ground, height spread of the ground. |
-| `heat.ts` | 38 | Aerodynamic heating: how much of the flux a part takes (exposure) and the hint that the heat shield can be dropped. |
-| `index.ts` | 82 | Public API of the flight simulation. |
-| `landing-grades.ts` | 20 | Grading of a touchdown: limits per value and the four grades. |
-| `mass.ts` | 29 | Mass properties of the lander: total mass, centre of mass, inertia, fuel left. |
-| `planets.ts` | 50 | The planets: PLANETS (approach levels) and ORBIT_PLANETS (orbit levels) as data, plus helpers that say which surface is drawn for a planet. |
-| `predict.ts` | 63 | predictImpact: where the lander touches down without thrust. |
-| `random.ts` | 13 | The seeded random generator. |
-| `round.ts` | 58 | newRound: starts a round from planet, wind level, seed, settings and build. |
-| `settings.ts` | 25 | Difficulty settings of a flight: the levels offered in the menu, their score multipliers and the defaults. |
-| `ship-parts.ts` | 35 | Parts of the flying lander: is it there, lose it (destroy), drop it (jettison), fold the panels; and the g limit the computer plans with. |
-| `state.ts` | 82 | createState: builds the complete start state of a flight (SimState, explained in types/state.ts) for a planet and a build. |
+| File | Purpose |
+| --- | --- |
+| `actions.ts` | What the game calls every step: act (single pilot actions such as switching the mode, also recorded for replays) and advance (one fixed step including the refr… |
+| `atmosphere.ts` | The air: density by height and the wind (levels, gusts, shear near the ground). |
+| `cargo-missions.ts` | Base building as data: the cargo types with size, limits and what they give a base (CARGO), the order of the missions, where module k stands and the combined b… |
+| `chute.ts` | The parachute as the pilot sees it: open or cut it, is it safe to open, brake first and how hard. |
+| `constants.ts` | Physical constants of the flight model that several files share: engine, side jets, air drag, parachute, heating, control tuning. |
+| `crash.ts` | What a crash looks like: explosion or wreck, does the crew survive, how much fuel burns. |
+| `crew.ts` | The crew: who flies, and how much g-load each one takes. |
+| `descent.ts` | The computer's braking figures for a vertical descent: stopping distance, burn point, time until it. |
+| `geometry.ts` | Attitude and position of the lander as geometry: thrust axis, tilt, foot positions, height above the ground, height spread of the ground. |
+| `heat.ts` | Aerodynamic heating: how much of the flux a part takes (exposure) and the hint that the heat shield can be dropped. |
+| `index.ts` | Public API of the flight simulation. |
+| `landing-grades.ts` | Grading of a touchdown: limits per value and the four grades. |
+| `mass.ts` | Mass properties of the lander: total mass, centre of mass, inertia, fuel left. |
+| `planets.ts` | The planets: PLANETS (approach levels) and ORBIT_PLANETS (orbit levels) as data, plus helpers that say which surface is drawn for a planet. |
+| `predict.ts` | predictImpact: where the lander touches down without thrust. |
+| `random.ts` | The seeded random generator. |
+| `round.ts` | newRound: starts a round from planet, wind level, seed, settings and build. |
+| `settings.ts` | Difficulty settings of a flight: the levels offered in the menu, their score multipliers and the defaults. |
+| `ship-parts.ts` | Parts of the flying lander: is it there, lose it (destroy), drop it (jettison), fold the panels; and the g limit the computer plans with. |
+| `state.ts` | createState: builds the complete start state of a flight (SimState, explained in types/state.ts) for a planet and a build. |
 
 ## src/sim/attitude
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `control-axis.ts` | 39 | The attitude controller of one tilt axis: turns pilot input or a target angle into jet torque. |
-| `mode-targets.ts` | 86 | Which way the nose should point in each attitude mode: modeTargets returns the target angles (roll a, pitch b) for Bremsen (retro), Seite, Ziel and the realist… |
-| `retro2.ts` | 43 | The mode Landen (retro2): which way to lean so that the lander stops over the ground or follows the pad. |
+| File | Purpose |
+| --- | --- |
+| `control-axis.ts` | The attitude controller of one tilt axis: turns pilot input or a target angle into jet torque. |
+| `mode-targets.ts` | Which way the nose should point in each attitude mode: modeTargets returns the target angles (roll a, pitch b) for Bremsen (retro), Seite, Ziel and the realist… |
+| `retro2.ts` | The mode Landen (retro2): which way to lean so that the lander stops over the ground or follows the pad. |
 
 ## src/sim/orbit
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `frame.ts` | 38 | Coordinate frame of the orbit levels: conversion to the planet-centred frame (inertial), the curvature terms of the equations of motion, the circular orbit spe… |
-| `ground-track.ts` | 61 | The line on the ground under the orbit and whether it runs over the base: groundTrack (for map and world) and trackMiss (the sideways burn that fixes it, used… |
-| `guide.ts` | 40 | Cues for the descent from orbit: when to start the braking or deorbit burn (orbitGuide) and how far to throttle while the predicted touchdown nears the pad (fi… |
-| `info.ts` | 84 | Figures about the current orbit for HUD, map and computer: Kepler elements (orbitInfo), aerobraking phase (aeroState), distance to the pad along the track (pad… |
-| `sunlight.ts` | 46 | Day and night on the orbit levels: the sun's direction, light at a point, the sun as seen from the lander, when the next night begins. |
+| File | Purpose |
+| --- | --- |
+| `frame.ts` | Coordinate frame of the orbit levels: conversion to the planet-centred frame (inertial), the curvature terms of the equations of motion, the circular orbit spe… |
+| `ground-track.ts` | The line on the ground under the orbit and whether it runs over the base: groundTrack (for map and world) and trackMiss (the sideways burn that fixes it, used… |
+| `guide.ts` | Cues for the descent from orbit: when to start the braking or deorbit burn (orbitGuide) and how far to throttle while the predicted touchdown nears the pad (fi… |
+| `info.ts` | Figures about the current orbit for HUD, map and computer: Kepler elements (orbitInfo), aerobraking phase (aeroState), distance to the pad along the track (pad… |
+| `sunlight.ts` | Day and night on the orbit levels: the sun's direction, light at a point, the sun as seen from the lander, when the next night begins. |
 
 ## src/sim/parts
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `components.ts` | 21 | The parts of the standard lander: names, models, masses, positions and heat limits. |
-| `layout.ts` | 27 | Where every part of a build goes: positions follow from the attachment sizes of the chosen variants. |
-| `slots.ts` | 68 | The lander builder's choices: slots with their options (texts for the German UI), the default build, and normalizeBuild, which completes and repairs a saved bu… |
-| `spec.ts` | 52 | makeSpec: the lander as built, i.e. |
-| `variants.ts` | 56 | What each builder option (parts/slots.ts) means physically: model, mass, performance, attachment sizes. |
-| `warnings.ts` | 51 | Builder advice: how much Δv a base mission needs (dvNeed) and what a build cannot do or barely does on the chosen planets (buildWarnings, German UI texts). |
+| File | Purpose |
+| --- | --- |
+| `components.ts` | The parts of the standard lander: names, models, masses, positions and heat limits. |
+| `layout.ts` | Where every part of a build goes: positions follow from the attachment sizes of the chosen variants. |
+| `slots.ts` | The lander builder's choices: slots with their options (texts for the German UI), the default build, and normalizeBuild, which completes and repairs a saved bu… |
+| `spec.ts` | makeSpec: the lander as built, i.e. |
+| `variants.ts` | What each builder option (parts/slots.ts) means physically: model, mass, performance, attachment sizes. |
+| `warnings.ts` | Builder advice: how much Δv a base mission needs (dvNeed) and what a build cannot do or barely does on the chosen planets (buildWarnings, German UI texts). |
 
 ## src/sim/rendezvous
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `docking.ts` | 38 | Docking with a module: the computer's final approach with the side jets, latching on, bumping off. |
-| `maneuver.ts` | 28 | maneuver: which speed change the computer steers for in the modes Seite (orbit plane over the base) and Ziel (to the module). |
-| `meeting.ts` | 59 | Meeting a module that is far away on the orbit: the burn that meets it after k laps (meetPlan) and the closest approach if nothing is burned (closestApproach). |
-| `target.ts` | 90 | Objects in orbit (station, module): creating them next to the lander, coasting along, and where they are as seen from the lander (targetRel, the basis of the m… |
+| File | Purpose |
+| --- | --- |
+| `docking.ts` | Docking with a module: the computer's final approach with the side jets, latching on, bumping off. |
+| `maneuver.ts` | maneuver: which speed change the computer steers for in the modes Seite (orbit plane over the base) and Ziel (to the module). |
+| `meeting.ts` | Meeting a module that is far away on the orbit: the burn that meets it after k laps (meetPlan) and the closest approach if nothing is burned (closestApproach). |
+| `target.ts` | Objects in orbit (station, module): creating them next to the lander, coasting along, and where they are as seen from the lander (targetRel, the basis of the m… |
 
 ## src/sim/step
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `aero.ts` | 66 | Step phase 3: aerodynamics, i.e. |
-| `attitude.ts` | 46 | Step phase 2: attitude, the same controller on both tilt axes. |
-| `engine.ts` | 51 | Step phase 1: the engine. |
-| `heating.ts` | 40 | Step phase 7: aerodynamic heating. |
-| `index.ts` | 38 | step: advances the flight by one time step. |
-| `loads.ts` | 27 | Step phase 5: the g-load. |
-| `motion.ts` | 45 | Step phase 4: translation. |
-| `power.ts` | 31 | Step phase 6: electric power. |
-| `touchdown.ts` | 43 | Step phase 8: touchdown. |
+| File | Purpose |
+| --- | --- |
+| `aero.ts` | Step phase 3: aerodynamics, i.e. |
+| `attitude.ts` | Step phase 2: attitude, the same controller on both tilt axes. |
+| `engine.ts` | Step phase 1: the engine. |
+| `heating.ts` | Step phase 7: aerodynamic heating. |
+| `index.ts` | step: advances the flight by one time step. |
+| `loads.ts` | Step phase 5: the g-load. |
+| `motion.ts` | Step phase 4: translation. |
+| `power.ts` | Step phase 6: electric power. |
+| `touchdown.ts` | Step phase 8: touchdown. |
 
 ## src/sim/terrain
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `height.ts` | 99 | The ground height, terrainHeight(x, z), and the only place with module-level state of the sim: which terrain is set up right now (planet relief, site, pads) an… |
-| `noise.ts` | 18 | Pure height functions of the landing zone: hills, rough ground, the soft step. |
-| `pads.ts` | 43 | The landing pads of the approach levels (settings.layout 2): kinds, random placement from the seed, and which pad the lander is on. |
-| `relief-craters.ts` | 34 | The crater octaves of the planet relief (flight model side; GLSL twin: src/render/moon/glsl-craters.ts). |
-| `relief-features.ts` | 38 | Turns a planet's feature layout into direction vectors, shared by the JS relief and the shader uniforms. |
-| `relief-layouts.ts` | 54 | Data only: the hand-placed relief features of each orbit planet (rilles, canyons, volcano, hero crater). |
-| `relief-noise.ts` | 40 | Hashing and value noise behind the planet relief; bit-identical to the GLSL twin in src/render/moon/glsl-noise.ts. |
-| `relief.ts` | 76 | Orbit planets: procedural relief used by the flight model (JS; the renderer has a GLSL twin in src/render/moon/). |
-| `sites.ts` | 14 | The landing sites: names and icons of the land shapes around the pad. |
+| File | Purpose |
+| --- | --- |
+| `height.ts` | The ground height, terrainHeight(x, z), and the only place with module-level state of the sim: which terrain is set up right now (planet relief, site, pads) an… |
+| `noise.ts` | Pure height functions of the landing zone: hills, rough ground, the soft step. |
+| `pads.ts` | The landing pads of the approach levels (settings.layout 2): kinds, random placement from the seed, and which pad the lander is on. |
+| `relief-craters.ts` | The crater octaves of the planet relief (flight model side; GLSL twin: src/render/moon/glsl-craters.ts). |
+| `relief-features.ts` | Turns a planet's feature layout into direction vectors, shared by the JS relief and the shader uniforms. |
+| `relief-layouts.ts` | Data only: the hand-placed relief features of each orbit planet (rilles, canyons, volcano, hero crater). |
+| `relief-noise.ts` | Hashing and value noise behind the planet relief; bit-identical to the GLSL twin in src/render/moon/glsl-noise.ts. |
+| `relief.ts` | Orbit planets: procedural relief used by the flight model (JS; the renderer has a GLSL twin in src/render/moon/). |
+| `sites.ts` | The landing sites: names and icons of the land shapes around the pad. |
 
 ## src/sim/types
 
-| File | Lines | Purpose |
-| --- | ---: | --- |
-| `build.ts` | 109 | Types of the lander: what the builder chooses (Build), the parts it consists of (Component) and the resulting performance figures (Spec). |
-| `index.ts` | 6 | All types of the flight simulation in one place; the sim's files import from here, other layers through src/sim/index.ts. |
-| `planet.ts` | 88 | Types of the planet records (data in planets.ts). |
-| `settings.ts` | 64 | Types of what a round is started with and steered by: Settings (difficulty, mission set-up; stored in replays) and Input (pilot controls of one step). |
-| `state.ts` | 294 | SimState: the complete state of one flight, the central record of the game. |
+| File | Purpose |
+| --- | --- |
+| `build.ts` | Types of the lander: what the builder chooses (Build), the parts it consists of (Component) and the resulting performance figures (Spec). |
+| `index.ts` | All types of the flight simulation in one place; the sim's files import from here, other layers through src/sim/index.ts. |
+| `planet.ts` | Types of the planet records (data in planets.ts). |
+| `settings.ts` | Types of what a round is started with and steered by: Settings (difficulty, mission set-up; stored in replays) and Input (pilot controls of one step). |
+| `state.ts` | SimState: the complete state of one flight, the central record of the game. |

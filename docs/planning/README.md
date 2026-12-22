@@ -1,6 +1,6 @@
 # Planning workflow
 
-Backlog and PRDs are markdown files here, managed with `node tools/task.ts`.
+Backlog and PRDs are markdown files here, managed with `node tools/task.ts <cmd>` (same as `npm run task -- <cmd>`).
 Layout: `prd/`, `tasks/`, `templates/`, `BOARD.md` (generated, never edit).
 
 ## Roles
@@ -17,7 +17,7 @@ All roles: max 8 context files.
 1. `node tools/task.ts next --role coder-small` (or `show T-0007`).
 2. `node tools/task.ts start T-0007`.
 3. Read only the listed context files. Change only files under `touches` (and the task file).
-4. Run every `verify` command.
+4. Run every `verify` command. They are the minimum; after code changes also run `npm run check`.
 5. Tick the checkboxes, write the handoff note, then `review T-0007`.
 6. Cannot finish (missing context, wrong assumption, would need other files): `block T-0007 "<reason>"`. Do not improvise.
 
@@ -29,6 +29,9 @@ All roles: max 8 context files.
 4. `set T-0007 status ready` (refused if this would add validation errors), then `validate` and `board`.
 5. Review tasks in `review`: `done T-0007`, or `set T-0007 status ready` with a note on what to fix.
 
+A task removes its fixed entry from `docs/architecture/known-issues.md` only if that file is in `touches`;
+otherwise the planner removes it at review.
+
 ## PRD lifecycle
 
 `draft` -> `approved` -> `in-progress` -> `done` (or `dropped` at any point)
@@ -38,7 +41,8 @@ All roles: max 8 context files.
 - `in-progress`: at least one task started.
 - `done`: acceptance criteria met. `dropped`: will not be built.
 
-PRD statuses change only through `set`.
+PRD statuses change only through `set`. Tasks of a draft PRD stay draft until the owner approves the PRD
+(`validate` rejects `ready`, `in-progress` and `review` unless the PRD is `approved`, `in-progress` or `done`).
 
 ## Task lifecycle
 
@@ -58,6 +62,10 @@ A small model can do the task with only the listed context. That means:
 - `touches` has every file it may change, including tests and new files.
 - `verify` commands fail before the change (where possible) and pass after it.
 - `depends_on` names every task whose result it needs.
+- Files an earlier task creates cannot be in `context` (they must exist): name them in Steps as "Also read ..."
+  and set `depends_on`.
+- A step may change a file outside `touches` for a moment to prove a check fails, if the task says so and it is
+  restored before the commit.
 
 ## Cutting tasks
 
@@ -65,6 +73,8 @@ A small model can do the task with only the listed context. That means:
 - About 200 changed lines at most. Size `S` or `M` only; anything bigger must be split.
 - List exact files. Avoid broad globs.
 - Put shared types or interfaces in an earlier task and depend on it.
+- `npm run docs:map` on `docs/architecture/modules/*` is not editing a generated file. It is needed only when
+  files are added, removed or renamed, or a header's first sentence changes.
 - Priority: 1 (highest) to 5. `next` picks the lowest number, then the lowest id.
 
 ## Handoff note

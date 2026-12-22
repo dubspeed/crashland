@@ -48,7 +48,7 @@ radar. Remove them.
 3. `src/app/types.ts`: delete `limitDir: number;` from `PilotInput`. `src/app/state.ts`: `input` becomes `{ thrust: false, rcs: 0 }`.
 4. `src/ui/hud/radar.ts`: delete `const far = padD > RANGE;`. `padD` stays, it is used below; `RANGE` stays if it is used elsewhere in the file, otherwise delete it too.
 5. Delete the rows about `sasTorque` and `log`, `input.limitDir` and `far` in `docs/architecture/known-issues.md`.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/sim.md`, `docs/architecture/modules/app.md`, `docs/architecture/modules/ui.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

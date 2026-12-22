@@ -81,7 +81,7 @@ materials. Dispose what is dropped, and only that.
 5. `src/render/world/rocks.ts`, function `build`: after `rocks.receiveShadow = true;` add `rocks.userData.shared = true; // the geometry belongs to the loaded model`.
 6. `src/render/world.ts`, function `buildGround`: replace `frame.ground.traverse(...)` with `disposeTree(frame.ground);` and import `disposeTree` from `./world/side-pads.ts`.
 7. Delete the three rows of "Rendering resources" and the heading from `docs/architecture/known-issues.md`.
-8. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/render.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+8. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 

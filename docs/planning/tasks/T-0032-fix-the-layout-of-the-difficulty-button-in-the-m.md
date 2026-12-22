@@ -53,7 +53,7 @@ is a cell of its own. In the mode Anflug the button beside it (`#build-btn`) is 
 3. `src/app/menu/difficulty.ts`, `renderDifficultyButton`: put the title and the factor into one `<span>`: `<span>Schwierigkeit${...}</span><small>...`. The part in `${...}` stays as it is.
 4. `src/styles/07-power.css`: after the rule `.menu-tools` add `.menu-tools:has(#build-btn[hidden]) { grid-template-columns: 1fr; }`.
 5. Delete the finding "Menu: "×1,1" drops to its own line ..." from `docs/guides/ui-art-findings.md`.
-6. Run `npm run docs:map`. It rewrites the line counts in `docs/architecture/modules/styles.md`, `docs/architecture/modules/tests.md`. That is expected; never edit those files by hand.
+6. Run `npm run docs:map` (it updates the module map if a file was added, removed or renamed or a header changed). That is expected; never edit those files by hand.
 
 ## Acceptance criteria
 
