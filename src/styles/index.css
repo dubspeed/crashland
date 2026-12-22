@@ -1,0 +1,37 @@
+/*
+ * Stylesheet entry point.
+ *
+ * The game CSS is split into parts. The parts are loaded in cascade order
+ * and must stay in this order: later rules override earlier ones at equal
+ * specificity, so do not reorder, rename into a different sequence, or
+ * move rules between parts without checking the cascade.
+ *
+ * Parts:
+ *   01-base.css             root tokens, base elements, HUD panels, crew, controls
+ *   02-phone.css            phone and short-screen layouts, phone HUD, touchdown gauges
+ *   03-flight.css           wind and pad navigation, radar, tilt pad, result window
+ *   04-menu.css             start menu and help, markers, orbit map, debug overlay
+ *   05-builder.css          lander builder (fullscreen 3D editor), slots and options
+ *   06-result.css           result window: score, stars, tiles, notes
+ *   07-power.css            start menu tool buttons, power block, builder warnings
+ *   08-controls.css         base building, control buttons, icon switches, help legend
+ *   09-missions.css         mission briefing, career money, base steps, chips, rescue
+ *   10-flight-declutter.css decluttered flight screen, RCS mode, approach briefing
+ *   11-builder-designs.css  builder mission card, saved designs, key line
+ *   12-polish-research.css  design review round, late HUD fixes, research tree
+ *
+ * Rules: new rules go into the part that matches their topic. A part that
+ * grows over 300 lines must be split into two parts, and index.css updated.
+ */
+@import './01-base.css';
+@import './02-phone.css';
+@import './03-flight.css';
+@import './04-menu.css';
+@import './05-builder.css';
+@import './06-result.css';
+@import './07-power.css';
+@import './08-controls.css';
+@import './09-missions.css';
+@import './10-flight-declutter.css';
+@import './11-builder-designs.css';
+@import './12-polish-research.css';

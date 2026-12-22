@@ -1,0 +1,60 @@
+/* wind setting in the menu */
+.wind-row { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; flex-wrap: wrap; }
+.wind-label { font: 600 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+#wind-select, .opt-select { display: flex; gap: 6px; flex-wrap: wrap; }
+#wind-select button, .opt-select button { display: grid; gap: 1px; text-align: left; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--glass-edge); background: var(--glass); font: 700 14px var(--display); letter-spacing: 0.04em; }
+#wind-select button small, .opt-select button small { font: 400 10px var(--mono); color: var(--mute); }
+#wind-select button.on, .opt-select button.on { border-color: var(--amber); color: var(--amber); }
+#wind-select button.on small, .opt-select button.on small { color: var(--amber); }
+
+/* wind + pad navigation */
+.nav { display: grid; gap: 1px; margin: 2px 0 4px; font-size: 12px; color: var(--mute); }
+.nav b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.nav em { font-style: normal; color: var(--warn); font-weight: 600; }
+.nav .ok b { color: var(--ok); } .nav .warn b { color: var(--warn); }
+@media (max-width: 520px), (max-height: 520px) {
+  #flight .nav { display: grid !important; position: fixed; top: calc(84px + env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px)); font-size: 11px; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+}
+@media (max-width: 520px) { #wind-select button { padding: 6px 9px; font-size: 12px; } #wind-select button small { display: none; } }
+
+/* radar compass */
+#flight { position: relative; }
+#radar { position: absolute; top: 10px; right: 10px; width: 68px; height: 68px; border-radius: 50%; }
+@media (max-width: 520px), (max-height: 520px) {
+  #flight .nav { display: none !important; }
+  #radar { position: fixed; top: calc(84px + env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px)); right: auto; width: 60px; height: 60px; }
+}
+
+/* four-way tilt pad */
+.rcs { width: var(--rcs-w, 140px); height: var(--rcs-h, 140px); border-radius: 50%; cursor: move;
+  background: radial-gradient(circle, rgba(9,13,22,0.75) 0 30%, rgba(143,227,255,0.12) 70%, rgba(143,227,255,0.2) 100%), var(--glass); }
+.rcs::before, .rcs::after { content: ''; position: absolute; background: rgba(160,200,255,0.18); pointer-events: none; }
+.rcs::before { left: 50%; top: 12%; bottom: 12%; width: 1px; }
+.rcs::after { top: 50%; left: 12%; right: 12%; height: 1px; }
+.rcs .ar { position: absolute; font-size: 13px; color: var(--ink); opacity: 0.75; pointer-events: none; transform: translate(-50%, -50%); }
+.rcs .ar.u { left: 50%; top: 11%; } .rcs .ar.d { left: 50%; top: 89%; } .rcs .ar.l { left: 11%; top: 50%; } .rcs .ar.r { left: 89%; top: 50%; }
+.rcs .knob { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+/* desktop: toggles in two columns next to the tilt pad */
+@media (min-width: 521px) and (min-height: 521px) {
+  .left { flex-direction: row-reverse; align-items: flex-end; }
+  .toggles { display: grid; grid-template-columns: auto auto; max-width: none; }
+}
+@media (max-height: 520px) { .toggles { display: grid; grid-template-columns: auto auto; flex-direction: initial; } }
+
+/* result window: fixed width that fits the screen, values wrap */
+.sheet.small { width: min(460px, calc(100vw - 32px)); box-sizing: border-box; max-height: calc(100vh - 32px); overflow-y: auto; }
+#r-reason { overflow-wrap: anywhere; }
+.r-close { display: inline-block; margin: 0; background: none; border: 0; color: var(--mute); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.result-open { position: fixed; left: 50%; transform: translateX(-50%); top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 5; max-width: calc(100vw - 32px);
+  padding: 12px 18px; border-radius: 999px; border: 1px solid var(--amber); background: var(--glass); backdrop-filter: blur(6px); font: 600 14px var(--mono); color: var(--ink); box-shadow: 0 4px 18px rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-open b { font-family: var(--display); letter-spacing: 0.04em; }
+@media (max-width: 520px) {
+  .result-open { top: calc(150px + env(safe-area-inset-top, 0px)); font-size: 13px; padding: 10px 14px; }
+  .sheet.small { padding: 16px; }
+  .sheet.small h1 { font-size: 26px; }
+  .sheet .row button { padding: 10px 8px; font-size: 13px; }
+}
+
+#td { z-index: 4; }
+@media (max-width: 400px) { #controls .tog { font-size: 10.5px; padding: 6px 7px; } #controls .toggles { gap: 5px; } }
+
