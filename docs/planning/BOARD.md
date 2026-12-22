@@ -5,6 +5,66 @@
 ## PRD progress
 
 - [PRD-0001](prd/PRD-0001-planning-tooling-bootstrap.md) Planning tooling bootstrap (done): 1/1 tasks done
+- [PRD-0002](prd/PRD-0002-guard-rails-for-small-context-coders.md) Guard rails for small-context coders (approved): 0/13 tasks done
+- [PRD-0003](prd/PRD-0003-fix-confirmed-defects.md) Fix confirmed defects (draft): 0/6 tasks done
+- [PRD-0004](prd/PRD-0004-remove-dead-code-and-duplicates.md) Remove dead code and duplicates (draft): 0/6 tasks done
+- [PRD-0005](prd/PRD-0005-ui-polish-from-the-design-findings.md) UI polish from the design findings (draft): 0/7 tasks done
+
+## draft (19)
+
+### PRD-0003
+
+| ID | P | Size | Role | Title |
+| --- | --- | --- | --- | --- |
+| [T-0015](tasks/T-0015-make-the-emergency-credit-button-work.md) | 2 | S | coder-small | Make the emergency credit button work |
+| [T-0016](tasks/T-0016-make-the-home-button-work-on-touch.md) | 2 | S | coder-small | Make the home button work on touch |
+| [T-0017](tasks/T-0017-escape-closes-detail-windows-first.md) | 3 | S | coder-small | Escape closes detail windows first |
+| [T-0018](tasks/T-0018-remove-the-step-in-the-terrain-at-the-edge-of-th.md) | 2 | S | coder-small | Remove the step in the terrain at the edge of the landing zone |
+| [T-0019](tasks/T-0019-free-the-gpu-memory-of-crash-effects-and-of-the.md) | 3 | S | coder-small | Free the GPU memory of crash effects and of the old ground |
+| [T-0020](tasks/T-0020-add-the-missing-miss-field-to-orbitoverride.md) | 4 | S | coder-small | Add the missing miss field to OrbitOverride |
+
+### PRD-0004
+
+| ID | P | Size | Role | Title |
+| --- | --- | --- | --- | --- |
+| [T-0021](tasks/T-0021-remove-the-camera-views-that-cannot-be-chosen.md) | 4 | S | coder-small | Remove the camera views that cannot be chosen |
+| [T-0022](tasks/T-0022-remove-values-that-are-never-read.md) | 4 | S | coder-small | Remove values that are never read |
+| [T-0023](tasks/T-0023-remove-baseslot-a-copy-of-slotpos.md) | 4 | S | coder-small | Remove baseSlot, a copy of slotPos |
+| [T-0024](tasks/T-0024-use-one-set-of-dom-helpers.md) | 5 | S | coder-small | Use one set of DOM helpers |
+| [T-0025](tasks/T-0025-remove-the-flat-terrain-mesh.md) | 5 | S | coder-small | Remove the flat terrain mesh |
+| [T-0026](tasks/T-0026-remove-unused-css-classes-and-the-undefined-text.md) | 4 | S | coder-small | Remove unused CSS classes and the undefined --text |
+
+### PRD-0005
+
+| ID | P | Size | Role | Title |
+| --- | --- | --- | --- | --- |
+| [T-0027](tasks/T-0027-hide-the-lever-caption-when-the-limit-figure-nee.md) | 3 | S | coder-small | Hide the lever caption when the limit figure needs its place |
+| [T-0028](tasks/T-0028-hide-the-burn-label-behind-the-touchdown-bar-on.md) | 3 | S | coder-small | Hide the burn label behind the touchdown bar on phones |
+| [T-0029](tasks/T-0029-keep-the-arrow-to-the-touchdown-point-above-the.md) | 3 | S | coder-small | Keep the arrow to the touchdown point above the switches |
+| [T-0030](tasks/T-0030-keep-distances-and-units-together-in-the-flight.md) | 4 | S | coder-small | Keep distances and units together in the flight panel |
+| [T-0031](tasks/T-0031-no-keyboard-hints-on-result-buttons-on-touch.md) | 4 | S | coder-small | No keyboard hints on result buttons on touch |
+| [T-0032](tasks/T-0032-fix-the-layout-of-the-difficulty-button-in-the-m.md) | 4 | S | coder-small | Fix the layout of the difficulty button in the menu |
+| [T-0033](tasks/T-0033-respect-reduced-motion-for-the-remaining-animati.md) | 4 | S | coder-small | Respect reduced motion for the remaining animations |
+
+## ready (13)
+
+### PRD-0002
+
+| ID | P | Size | Role | Title |
+| --- | --- | --- | --- | --- |
+| [T-0002](tasks/T-0002-remove-the-unused-pilot-options-aimx-and-aimz.md) | 1 | S | coder-small | Remove the unused pilot options aimX and aimZ |
+| [T-0003](tasks/T-0003-make-three-weak-test-assertions-prove-what-they.md) | 2 | S | coder-small | Make three weak test assertions prove what they claim |
+| [T-0004](tasks/T-0004-golden-test-never-writes-its-file-unasked.md) | 2 | S | coder-small | Golden test never writes its file unasked |
+| [T-0005](tasks/T-0005-replay-command-reads-its-arguments-correctly.md) | 3 | S | coder-small | Replay command reads its arguments correctly |
+| [T-0006](tasks/T-0006-check-the-layer-rule-automatically.md) | 2 | M | coder-small | Check the layer rule automatically |
+| [T-0007](tasks/T-0007-check-that-dom-ids-used-in-code-exist.md) | 2 | S | coder-small | Check that DOM ids used in code exist |
+| [T-0008](tasks/T-0008-test-the-predicted-touchdown-against-the-real-fl.md) | 2 | S | coder-small | Test the predicted touchdown against the real flight |
+| [T-0009](tasks/T-0009-add-a-ui-check-for-buttons-and-keys.md) | 2 | M | coder-small | Add a UI check for buttons and keys |
+| [T-0010](tasks/T-0010-e2e-rejects-unknown-levels-and-flies-luna-and-ma.md) | 3 | S | coder-small | e2e rejects unknown levels and flies Luna and Mars |
+| [T-0011](tasks/T-0011-correct-stale-statements-in-docs-and-comments.md) | 3 | S | coder-small | Correct stale statements in docs and comments |
+| [T-0012](tasks/T-0012-compare-the-sim-terrain-with-the-shader-terrain.md) | 2 | M | coder | Compare the sim terrain with the shader terrain on the GPU |
+| [T-0013](tasks/T-0013-fail-in-ci-when-a-terrain-twin-changed-without-a.md) | 3 | S | coder-small | Fail in CI when a terrain twin changed without a GPU run |
+| [T-0014](tasks/T-0014-find-out-whether-the-brontes-approach-can-be-lan.md) | 3 | M | planner | Find out whether the Brontes approach can be landed |
 
 ## done (1)
 
