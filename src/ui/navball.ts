@@ -1,14 +1,20 @@
-// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Navball: an attitude ball drawn into the tilt pad. The centre is where the lander's nose (the thrust axis)
 // points; blue sky above the horizon, brown ground below, lines every 30°. Markers: flight direction
 // (prograde, yellow), against it (retrograde, yellow ✕) and the base (magenta). Screen up on the ball is the
 // direction away from the camera when upright; the ball turns with the lander's own axes (rotated by the camera's
 // heading), so it never flips, and the pad steers in the same frame: dragging toward a marker moves the nose to it.
+// Must not change the sim. Main entry points: createNavball, padToTilt, ballFrame.
 import * as S from '../sim/index.ts';
+import type { SimState } from './sim-types.ts';
+
+/** A direction or speed in world axes (x, y up, z). */
+interface Vec3 { x: number; y: number; z: number }
+/** Draws one marker at canvas position (x, y); a = size and opacity factor (1 front, 0.5 behind). */
+type Marker = (x: number, y: number, a: number) => void;
 
 /** the ball's frame: N = nose (thrust axis), Br / Bu = screen right / up on the ball; Ja / Jb = how the nose
  *  moves for the two tilt commands (rcs tips the top to -x, rcsZ to +z), unit length and perpendicular to N */
-export function ballFrame(s, yaw) {
+export function ballFrame(s: Pick<SimState, 'a' | 'b'>, yaw: number) {
   const a = s.a, b = s.b || 0, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
   const N = { x: -sa, y: ca * cb, z: ca * sb };
   const Ja = { x: -ca, y: -sa * cb, z: -sa * sb };
@@ -20,7 +26,7 @@ export function ballFrame(s, yaw) {
   return { N, Br, Bu, Ja, Jb };
 }
 /** the tilt pad in the ball's frame: (u right, v up) -> tilt commands that move the nose that way on the ball */
-export function padToTilt(s, yaw, u, v) {
+export function padToTilt(s: Pick<SimState, 'a' | 'b'>, yaw: number, u: number, v: number) {
   const { Br, Bu, Ja, Jb } = ballFrame(s, yaw);
   const D = { x: Br.x * u + Bu.x * v, y: Br.y * u + Bu.y * v, z: Br.z * u + Bu.z * v };
   return { rcs: D.x * Ja.x + D.y * Ja.y + D.z * Ja.z, rcsZ: D.x * Jb.x + D.y * Jb.y + D.z * Jb.z };
@@ -29,23 +35,24 @@ export function padToTilt(s, yaw, u, v) {
 const SKY = [47, 111, 176], SKY2 = [120, 175, 225], GROUND = [122, 74, 38], GROUND2 = [70, 42, 22];
 const PRO = '#e8ff4a', TGT = '#ff5cf0';
 
-export function createNavball(host) {
+/** Adds the ball canvas to host (the tilt pad); draw(state, camera yaw in rad) each frame. */
+export function createNavball(host: HTMLElement) {
   const cv = document.createElement('canvas');
   cv.className = 'navball';
   host.prepend(cv);
-  const ctx = cv.getContext('2d');
-  let img = null, W = 0;
-  const v3 = (x, y, z) => ({ x, y, z });
-  const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
-  const norm = (a) => { const l = Math.hypot(a.x, a.y, a.z) || 1; return v3(a.x / l, a.y / l, a.z / l); };
+  const ctx = cv.getContext('2d')!;
+  let img: ImageData | null = null, W = 0;
+  const v3 = (x: number, y: number, z: number): Vec3 => ({ x, y, z });
+  const dot = (a: Vec3, b: Vec3) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const norm = (a: Vec3) => { const l = Math.hypot(a.x, a.y, a.z) || 1; return v3(a.x / l, a.y / l, a.z / l); };
 
-  function draw(s, yaw) {
+  function draw(s: SimState, yaw: number): void {
     const css = cv.clientWidth;
     if (!css) return;
     const px = Math.min(220, Math.round(css * Math.min(2, devicePixelRatio || 1)));
     if (px !== W) { W = px; cv.width = cv.height = W; img = ctx.createImageData(W, W); }
     const { N, Br, Bu } = ballFrame(s, yaw);
-    const d = img.data, r = W / 2;
+    const d = img!.data, r = W / 2;
     // the ball, pixel by pixel: the direction under each pixel (front half), coloured by its elevation
     for (let j = 0; j < W; j++) {
       const v = (r - j - 0.5) / r;
@@ -65,9 +72,9 @@ export function createNavball(host) {
         d[o] = cr * shade; d[o + 1] = cg * shade; d[o + 2] = cb * shade; d[o + 3] = 255;
       }
     }
-    ctx.putImageData(img, 0, 0);
+    ctx.putImageData(img!, 0, 0);
     // markers: in front at their spot, behind the ball at the rim (small, dimmed)
-    const mark = (dir, fn) => {
+    const mark = (dir: Vec3, fn: Marker) => {
       const n = norm(dir), f = dot(n, N), x = dot(n, Br), y = dot(n, Bu);
       if (f >= 0) fn(r + x * r * 0.97, r - y * r * 0.97, 1);
       else { const l = Math.hypot(x, y) || 1; fn(r + (x / l) * r * 0.86, r - (y / l) * r * 0.86, 0.5); }
@@ -94,7 +101,7 @@ export function createNavball(host) {
     // across the orbit: ▲ normal / ▼ antinormal (violet); thrust toward one swings the orbit plane (and the
     // ground track) to that side
     const nl = S.normalLocal(s);
-    if (nl) for (const [sg, up] of [[1, true], [-1, false]]) mark(v3(nl.x * sg, nl.y * sg, nl.z * sg), (x, y, a) => {
+    if (nl) for (const [sg, up] of [[1, true], [-1, false]] as const) mark(v3(nl.x * sg, nl.y * sg, nl.z * sg), (x, y, a) => {
       ctx.globalAlpha = a; ctx.strokeStyle = ctx.fillStyle = '#c58bff'; ctx.lineWidth = lw; const k = R0 * 0.95 * a;
       ctx.beginPath(); if (up) { ctx.moveTo(x, y - k); ctx.lineTo(x + k * 0.9, y + k * 0.6); ctx.lineTo(x - k * 0.9, y + k * 0.6); } else { ctx.moveTo(x, y + k); ctx.lineTo(x + k * 0.9, y - k * 0.6); ctx.lineTo(x - k * 0.9, y - k * 0.6); }
       ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, lw * 0.9, 0, Math.PI * 2); ctx.fill();
@@ -116,14 +123,14 @@ export function createNavball(host) {
     // (the station is only scenery: nothing to approach, the diamond stays the side burn)
     if (s.settings?.realistic) {
       // realistic: the raw directions (radial out / in in light blue), and away from the target; no solution ◇
-      const ring = (x, y, a, cross) => { ctx.globalAlpha = a; ctx.strokeStyle = '#5fd8ff'; ctx.lineWidth = lw; const k = R0 * 0.8 * a; ctx.beginPath(); ctx.arc(x, y, k, 0, Math.PI * 2); ctx.stroke();
+      const ring = (x: number, y: number, a: number, cross: boolean) => { ctx.globalAlpha = a; ctx.strokeStyle = '#5fd8ff'; ctx.lineWidth = lw; const k = R0 * 0.8 * a; ctx.beginPath(); ctx.arc(x, y, k, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); if (cross) { ctx.moveTo(x - k * 0.6, y - k * 0.6); ctx.lineTo(x + k * 0.6, y + k * 0.6); ctx.moveTo(x + k * 0.6, y - k * 0.6); ctx.lineTo(x - k * 0.6, y + k * 0.6); } else ctx.arc(x, y, lw, 0, Math.PI * 2); ctx.stroke(); };
       mark(v3(0, 1, 0), (x, y, a) => ring(x, y, a, false));
       mark(v3(0, -1, 0), (x, y, a) => ring(x, y, a, true));
       if (tr) mark(v3(-tr.rel.x, -tr.rel.y, -tr.rel.z), (x, y, a) => { ctx.globalAlpha = a; ctx.strokeStyle = '#ffb547'; ctx.lineWidth = lw; const k = R0 * 0.7 * a; ctx.beginPath(); ctx.arc(x, y, k, 0, Math.PI * 2); ctx.moveTo(x - k, y - k); ctx.lineTo(x + k, y + k); ctx.moveTo(x + k, y - k); ctx.lineTo(x - k, y + k); ctx.stroke(); });
     }
-    const fetch = tr && s.target.dock, tm0 = s.settings?.realistic ? null : S.trackMiss(s), tm = fetch && !s.settings?.realistic ? { dv: tr.dv, dvMag: tr.dvMag, miss: 1e9, ahead: 1e9 } : tm0;
-    if (tm && Math.abs(tm.miss) >= 40 && tm.dvMag > (fetch ? 0.15 : S.SIDE_DONE) && tm.ahead * s.planet.R > 2500) mark(v3(tm.dv.x, tm.dv.y, tm.dv.z), (x, y, a) => {
+    const fetch = tr && s.target!.dock, tm0 = s.settings?.realistic ? null : S.trackMiss(s), tm = fetch && !s.settings?.realistic ? { dv: tr.dv, dvMag: tr.dvMag, miss: 1e9, ahead: 1e9 } : tm0;
+    if (tm && Math.abs(tm.miss) >= 40 && tm.dvMag > (fetch ? 0.15 : S.SIDE_DONE) && tm.ahead * s.planet.R! > 2500) mark(v3(tm.dv.x, tm.dv.y, tm.dv.z), (x, y, a) => {
       ctx.globalAlpha = a; ctx.strokeStyle = '#8fe3ff'; ctx.lineWidth = lw; const k = R0 * 1.1 * a;
       ctx.beginPath(); ctx.moveTo(x, y - k); ctx.lineTo(x + k, y); ctx.lineTo(x, y + k); ctx.lineTo(x - k, y); ctx.closePath(); ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y, lw, 0, Math.PI * 2); ctx.fillStyle = '#8fe3ff'; ctx.fill();
