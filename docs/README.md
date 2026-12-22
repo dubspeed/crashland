@@ -30,7 +30,7 @@
 
 **Coder**
 1. `../AGENTS.md`, then `npm run task -- next`.
-2. The task's `context` files and the `AGENTS.md` of the folder you change.
+2. The task's `context` files (the planner lists the folder `AGENTS.md` there).
 3. `guides/coding.md` if the task lists it or you are unsure how to write something.
 
 ## Writing docs

@@ -9,8 +9,9 @@ TypeScript. A deterministic flight model, a builder, a base career and rescue mi
 - **Coder** (small context): does exactly one task. If you are a coder:
   1. `npm run task -- next` (with `--role coder-small` if you are a small model).
   2. `npm run task -- start <id>`.
-  3. Read only the files in the task's `context`.
-  4. Change only the files in `touches` (and the task file).
+  3. Read only the files in the task's `context` (the planner lists the folder `AGENTS.md` there).
+  4. Change only the files in `touches` (and the task file). One exception: the temporary change under
+     "Definition of ready" in `docs/planning/README.md`.
   5. Run every `verify` command.
   6. If you changed code, also run `npm run check`.
   7. Tick the checkboxes, write the handoff note, `npm run task -- review <id>`.
@@ -39,7 +40,7 @@ The project owner decides direction and approves PRDs.
 1. **Layers point downward:** `app` uses `ui` and `render`; `ui` uses `game` and `sim`; `render` and `game`
    use `sim`; `sim` uses nothing outside `src/sim`. Never import upward.
 2. **The sim is deterministic.** Same seed and inputs give bit-identical flights. No `Math.random` or wall
-   clock in a round. Never regenerate `tests/golden.json` unless your task says so.
+   clock in a round. Never regenerate `tests/golden.json` unless your task says so (`docs/guides/testing.md`).
 3. **A refactor changes no behaviour.**
 4. **Files:** 300 lines at most as a rule, 400 is the hard limit (CSS 500); every code file starts with a
    header comment. `npm run check:files` enforces the hard limit and the header.

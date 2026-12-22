@@ -9,6 +9,9 @@ progress. Reads and writes may throw (private window), so each is wrapped in try
 
 ## Keys
 
+Types: `Career` in `src/game/economy.ts`, `BaseState` in `src/game/base.ts`, `Build` and `Settings` in
+`src/sim/types/`.
+
 `KEYS` and most functions are in `src/app/storage.ts`. Three builder keys are handled in `src/ui/builder/`.
 
 | Key | Value | Read | Written |

@@ -26,10 +26,20 @@ Rule: imports point down only.
 | `src/sim` | nothing outside `src/sim` | game, render, ui, app, three, DOM |
 | `src/game` | sim | render, ui, app, DOM, storage |
 | `src/render` | sim | game, ui, app |
-| `src/ui` | sim, game (today only the types in `src/game/sim-types.ts`) | render, app |
+| `src/ui` | sim, game (any file) | render, app |
 | `src/app` | everything | - |
 
-`npm run check:layers` enforces this; it is part of `npm run check` and CI.
+`npm run check:layers` (part of `npm run check` and CI) checks the literal imports in the layer folders
+(`import`, `export ... from`, `import()` with a plain string). It rejects:
+
+- relative imports that the table forbids or that leave the layer folders,
+- imports of the sim from another layer that bypass `src/sim/index.ts`,
+- any package (also `node:`) in `sim` and `game`,
+- specifiers that start with `/`,
+- JavaScript files (`.js`, `.mjs`, `.cjs`, `.jsx`) under `src`.
+
+It does not check DOM or storage use, computed `import()` arguments, or packages in `render`, `ui` and `app`.
+Today `src/ui` imports from `src/game` only the types in `sim-types.ts`.
 
 Outside the sim, import it only through `src/sim/index.ts`. Two files break this today and are the only
 allowed exceptions: `src/render/moon/terrain.ts` and `src/render/moon/uniforms.ts` import
@@ -55,6 +65,8 @@ allowed exceptions: `src/render/moon/terrain.ts` and `src/render/moon/uniforms.t
 - `X.ts` next to a folder `X/` is that folder's public entry (`src/ui/hud.ts` + `src/ui/hud/`,
   `src/render/ship.ts` + `src/render/ship/`). Code outside `X/` normally imports `X.ts`; type-only imports from
   inside exist (`src/app/lander-builder.ts` takes `BuilderContext` from `src/ui/builder/types.ts`).
+- The public entry is `X.ts`, even if a file inside `X/` calls itself the main entry point
+  (`src/ui/builder/create-builder.ts`).
 - Folders without an entry file (`src/sim/terrain`, `src/app/input`, `src/app/menu`, `src/render/moon`) are
   imported file by file. `src/sim/index.ts` is the sim's entry.
 - `sim-types.ts` in game, render, ui and app re-exports the sim types that layer uses. No runtime code.

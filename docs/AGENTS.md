@@ -25,6 +25,7 @@ Written for the project owner, planners and coders. A coder reads one or two pag
 - GDD: names of game systems and constants, no source paths. Mark each feature `[implementiert]`, `[prototyp]` or
   `[idee]`. Update "Zuletzt geändert".
 - Each page: purpose, when to read, related pages at the top. At most about 150 lines; split by topic after that.
+  The pages in `guides/` are exempt from this length limit.
 
 ## Update docs after a code change
 

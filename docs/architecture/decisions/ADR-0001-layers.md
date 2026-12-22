@@ -18,5 +18,5 @@ without reading the others. Before the restructuring, a few files of 670 to 1700
 - The sim and the game rules run in Node without a browser, so tests are fast.
 - A task usually stays inside one layer. A new feature often needs one task per layer, sim first.
 - `app` is the only place that knows everything. Some game rules still sit there (`../game.md`).
-- No tool enforces the rule. The check commands are in `../README.md`. Two files in `src/render/moon/` import a
-  sim file directly (`relief-features.ts`); do not add more.
+- `npm run check:layers` enforces the layer imports (part of `npm run check` and CI). Two files in
+  `src/render/moon/` import a sim file directly (`relief-features.ts`); they are its exceptions; do not add more.

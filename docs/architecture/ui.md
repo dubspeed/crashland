@@ -34,6 +34,9 @@ Inside each file the first match wins, so the position of an `if` is its priorit
 | `advisories.ts` | rough ground, spent shield, night, panels, chute | depends on the entry |
 | `hints.ts` | longer texts used by the two above | - |
 
+The g limit of the g-load warning: `S.gLimitOf(s)` (`src/sim/ship-parts.ts`) is read in `hud/crew-panel.ts`, whose
+`update` returns it; `hud/index.ts` passes it on as `minLimit` to `warnings.ts`.
+
 `hints` is true only if `settings.hints` is on **and** `settings.realistic` is off. New players start with
 `realistic: true`, so by default they see no hints. `tests/e2e` expects some messages by text and order.
 

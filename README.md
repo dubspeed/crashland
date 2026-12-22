@@ -41,7 +41,7 @@ npm run e2e        # fly the real game in Chromium (needs Playwright with Chromi
 | Enter, Space | Start button | start after a briefing or fly-over |
 | R / M, Esc | buttons, ⌂ (tap twice) | restart / menu |
 | H, F1 | help button | help (in the menu) |
-| F3 | three taps on the title, or `?debug` | debug overlay; then C shows the centre of mass |
+| F3 (in flight) | three taps on the title, or `?debug` | debug overlay; then C (in flight) shows the centre of mass |
 | | drag, wheel, double tap | turn the camera, zoom, reset its height |
 
 While the lander hangs under an open parachute, the tilt pad steers the canopy.

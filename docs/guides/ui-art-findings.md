@@ -2,6 +2,8 @@
 
 From code reading and Playwright screenshots (1280×800; 390×844 touch; headless Chromium, desktop-rendered).
 Landscape phone, tablet and a real device were not checked. S ≤ half a day, M more.
+Read when: you plan UI or art clean-up tasks.
+Related: [ui-style.md](ui-style.md), [art-style.md](art-style.md), `../architecture/known-issues.md`.
 
 ## Seen in screenshots
 - [S] Phone lever: the limit figure overlaps "SCHUB" when the limit is low (e.g. 6 %).

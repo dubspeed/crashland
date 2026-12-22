@@ -1,7 +1,10 @@
 # Crashland UI style guide
 
 For adding HUD elements, menus and dialogs that look like the rest of the game. Refer to things by name; file
-locations change. Look first: ![menu](img/menu-desktop.png) ![HUD desktop](img/hud-desktop.png)
+locations change.
+Read when: you add or change HUD elements, menus or dialogs.
+Related: [art-style.md](art-style.md), `../architecture/ui.md`, `src/styles/AGENTS.md`.
+Look first: ![menu](img/menu-desktop.png) ![HUD desktop](img/hud-desktop.png)
 ![HUD phone](img/hud-phone.png) ![builder](img/builder-desktop.png) ![result](img/result-phone.png)
 
 The theme comment in the stylesheet: *"Cockpit glass over a 3D scene: one deliberate dark-glass look on every planet."*
@@ -82,7 +85,9 @@ Do not add text below 9.5px (existing 8–9px cases are cleanup items).
 | `(min-width: 521px) and (min-height: 521px)` | desktop/tablet HUD |
 | `(pointer: coarse)` / `(hover: hover) and (pointer: fine)` | touch text / keyboard hints (`.touch-hint`, `.key-hint`) |
 
-Use these; do not invent new breakpoints.
+Other widths and heights in use: 400, 420, 559, 720 px, `min-width: 721px` and `max-height: 500px`. Before you
+change an element, check every `@media` block with its selector (`grep -n "@media" src/styles/*.css`).
+Do not invent new breakpoints.
 
 **Desktop flight:** flight data + crew top left (`#leftcol`, 245px) · altitude readout top centre · burn gauge top
 right · toggles + navball bottom left · throttle lever bottom right · home icon top centre.

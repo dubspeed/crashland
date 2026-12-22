@@ -1,6 +1,8 @@
 # Testing guide
 
 Tests run on Node's own test runner against the real sim, without a browser. Only `npm run e2e` needs one.
+Read when: you choose or write `verify` commands and tests.
+Related: `coding.md`, `tests/AGENTS.md`.
 
 ## What to run
 
@@ -12,8 +14,10 @@ Tests run on Node's own test runner against the real sim, without a browser. Onl
 | `src/sim`, `src/game`, `tests/` | `npm test` | 1 min |
 | sim physics, rescue data, builder parts | `npm run test:full` | 2.5 min |
 | `src/app`, `src/ui`, `src/render`, `src/styles` | `npm run e2e` and a screenshot | 2 min |
+| any code, before handing in | `npm run check` (all fast checks and `npm test`) | 1 min |
 
-CI (`.github/workflows/`) runs `typecheck`, `test:full` and `build` on every push and pull request.
+CI (`.github/workflows/test.yml`) runs the checks of `npm run check`, but with `test:full` instead of `npm test`,
+and `build`, on every push and pull request.
 
 ## What each file proves (`tests/`)
 

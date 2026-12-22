@@ -2,7 +2,7 @@
 
 # Module map: tools
 
-21 files.
+22 files.
 
 ## tools
 
@@ -29,6 +29,7 @@
 | `create.ts` | `new task` / `new prd`: fill a template with the next free id and a slug. |
 | `frontmatter.ts` | Parser and serializer for the restricted YAML frontmatter used by planning files. |
 | `header.ts` | Reads the header comment of a source file and turns its first paragraph into a one-sentence purpose. |
+| `imports.ts` | Finds the module specifiers of a TypeScript or JavaScript source: `from '…'`, `import '…'`, `import('…')`. |
 | `markdown.ts` | Small markdown helpers: comment stripping, `## ` section lookup, checkboxes, line counting. |
 | `render.ts` | Plain-text output: the `list` table and the `show` brief handed to a coder AI. |
 | `store.ts` | Loads and saves PRD and task files. |

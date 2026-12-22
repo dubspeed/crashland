@@ -1,6 +1,8 @@
 # Crashland art style guide
 
 For adding 3D parts, planet looks and effects. UI rules are in [ui-style.md](ui-style.md).
+Read when: you change models, materials, planet looks or effects.
+Related: `blender/AGENTS.md`, `src/render/AGENTS.md`.
 ![HUD](img/hud-desktop.png) ![builder](img/builder-desktop.png) ![re-entry](img/reentry-desktop.png)
 
 ## 1. The look

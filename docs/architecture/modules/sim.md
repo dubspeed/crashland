@@ -85,7 +85,7 @@
 
 | File | Purpose |
 | --- | --- |
-| `height.ts` | The ground height, terrainHeight(x, z), and the only place with module-level state of the sim: which terrain is set up right now (planet relief, site, pads) an… |
+| `height.ts` | The ground height, terrainHeight(x, z), and the only settable module-level state of the sim (relief.ts keeps a cache): which terrain is set up right now (plane… |
 | `noise.ts` | Pure height functions of the landing zone: hills, rough ground, the soft step. |
 | `pads.ts` | The landing pads of the approach levels (settings.layout 2): kinds, random placement from the seed, and which pad the lander is on. |
 | `relief-craters.ts` | The crater octaves of the planet relief (flight model side; GLSL twin: src/render/moon/glsl-craters.ts). |

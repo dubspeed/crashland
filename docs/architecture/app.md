@@ -6,9 +6,12 @@ Related: `modules/app.md`, `data-flow.md` (sequences), `persistence.md`, `game.m
 
 ## Startup (`main.ts`)
 
-Importing a file creates its objects. Its `setupX()` adds listeners and scene objects. The order is fixed:
+Importing a file creates its objects. Its `setupX()` adds listeners and scene objects. Exception: importing
+`lander-builder.ts` runs `createBuilder(...)`, which registers the builder's listeners (window keydown Escape,
+canvas pointer and wheel) before all others. Keep it so. The order is fixed:
 
-1. `import './scene.ts'` first: it loads the models with a top-level await; all other modules need them.
+1. `import './scene.ts'` first: it loads the models with a top-level await, so everything importing it (directly
+   or indirectly) runs after that.
 2. 3D objects: `setupMarkers`, `setupBaseView`.
 3. Menu and windows: `setupMenu` (fills `nav`, must run before anything uses it), `setupBuildButton`,
    `setupDifficulty`, `setupBriefingClicks`, `setupResearch`, `setupHelp`.
@@ -87,7 +90,4 @@ objects. Keep names and behaviour stable. URL: `?speed=1..50` (faster sim), `?de
 
 ## Recipes
 
-- **Key or button:** action in the sim -> `doAct('name')` from `keyboard.ts` and `tap(...)` in `controls.ts`; button in
-  `index.html`; help text in `index.html`.
-- **Difficulty setting:** field in `src/sim/types/settings.ts`, default in `src/sim/settings.ts`, use it in the sim, row in
-  `menu/difficulty.ts` plus its container in `index.html`, factor in `settingsBonus` and suffix in `bestKey` (`rating.ts`).
+Adding a flight switch or key, a difficulty setting, or saved data: `src/app/AGENTS.md`.

@@ -1,6 +1,8 @@
 # Coding guide
 
 How code in this repo is written. Layer rules and commands are in `../../AGENTS.md`; tests in `testing.md`.
+Read when: you write or split code, or the task lists this guide.
+Related: `testing.md`, `../architecture/README.md`.
 
 ## File anatomy
 
@@ -148,7 +150,7 @@ reentry.update(s, _hull.set(s.x, s.y + 2.8, s.z), dt, app.time);
 - rename game concepts, saved storage keys (`crashland.*`), recorded event names or `window.__crashland`
   members (`src/app/test-handle.ts`),
 - add dependencies or barrel files,
-- use `S.seededRandom`'s job with `Math.random` in anything that affects a flight,
+- use `Math.random` in anything that affects a flight (use `S.seededRandom`),
 - change the terrain in only one language: the relief exists in TypeScript (`src/sim/terrain/`) and in GLSL
   (`src/render/moon/`) and both must agree.
 

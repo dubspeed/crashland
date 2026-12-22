@@ -17,7 +17,8 @@ All functions are pure: data in, data out. No DOM, no storage, no clock. Tables 
 
 ## Data shapes
 
-- `Career` = `{ money, debt, sp, done }`: Cr, Cr, science points, ids of bought research nodes. One account for all bases.
+- `Career` = `{ money, debt, sp, done }`: Cr, Cr, science points, ids of bought research nodes. One account for all
+  bases. Declared in `economy.ts`; `src/app/types.ts` re-exports it.
 - `BaseState` = `{ modules, supplies?, cseed? }`, one per orbit planet. `cseed` changes the supply offers after each delivery.
 - `BaseModule` = `{ type, slot?, x, z, rot?, damaged? }`: `type` is a key of `CARGO` in the sim, x/z in m from the
   beacon, slot 0 = centre, 1-6 near ring (16 m), 7-12 far ring (30 m).
