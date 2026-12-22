@@ -2,7 +2,7 @@
 id: T-0002
 title: Remove the unused pilot options aimX and aimZ
 prd: PRD-0002
-status: ready
+status: review
 priority: 1
 size: S
 role: coder-small
@@ -36,9 +36,9 @@ Remove them, so nobody relies on an option that does nothing.
 
 ## Acceptance criteria
 
-- [ ] `grep -rnE "aimX|aimZ" tests --include=*.ts` prints nothing.
-- [ ] `npm run typecheck` passes.
-- [ ] `node --test tests/replay.test.ts` passes (the flights are unchanged).
+- [x] `grep -rnE "aimX|aimZ" tests --include=*.ts` prints nothing.
+- [x] `npm run typecheck` passes.
+- [x] `node --test tests/replay.test.ts` passes (the flights are unchanged).
 
 ## Out of scope
 
@@ -49,3 +49,6 @@ Remove them, so nobody relies on an option that does nothing.
 ## Notes/handoff
 
 <!-- Coder writes: what was done, what is left, surprises. -->
+Done: removed `aimX`/`aimZ` from the header comment and from `PilotOptions` in `tests/pilots.ts`; ran `npm run docs:map` (only `docs/architecture/modules/tests.md` line counts changed). Nothing else touched; `tests/golden.json` unchanged.
+Verify: grep for aimX/aimZ in tests: no output; `npm run typecheck`: pass; `node tools/module-map.ts --check`: pass; `node --test tests/replay.test.ts`: 2 pass, 0 fail.
+Surprises: none. Note the worktree needed `git reset --hard f007dbb` first (coordinator instruction); `node_modules` symlink is untracked and not committed.

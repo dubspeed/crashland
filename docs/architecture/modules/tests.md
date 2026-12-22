@@ -2,7 +2,7 @@
 
 # Module map: tests
 
-22 files, 1375 lines.
+22 files, 1373 lines.
 
 ## tests
 
@@ -18,7 +18,7 @@
 | `env.ts` | 3 | Test matrix switch, imported by the files that have a short and a complete run. |
 | `landings.test.ts` | 82 | Every level is landable by following the HUD: the autopilots in pilots.ts only use player controls. |
 | `pads.test.ts` | 53 | approach layout 2: side pads (rock field, rock pillar) on rough ground, sideways start Takes for granted: pilots.ts flies like a player. |
-| `pilots.ts` | 232 | Autopilots for the tests: they only use what a player has (thrust, limiter, tilt pad, chute, panels, attitude mode) and follow the HUD's advice. |
+| `pilots.ts` | 230 | Autopilots for the tests: they only use what a player has (thrust, limiter, tilt pad, chute, panels, attitude mode) and follow the HUD's advice. |
 | `preview-server.ts` | 60 | Serves dist/ with `vite preview` for e2e.ts, on a free port, and makes sure the server dies with the run. |
 | `replay-lib.ts` | 99 | Replay a recorded flight (the JSON from "Flug exportieren" in the result window, or exportFlight()). |
 | `replay.test.ts` | 38 | Replays and the golden snapshot: a recorded flight replays bit-identically, and the fixed reference flights below end exactly where they did when golden.json w… |

@@ -4,7 +4,7 @@
 //
 // makePilot(S, planet, options) returns (s, act) => input, called once per simulation step.
 // options: mode ('retro2' | 'hold', normal levels), offset (s relative to the brake cue, vacuum orbits),
-// dD (m relative to the deorbit point, thick-air orbits), chute (false = never), aimX/aimZ (target),
+// dD (m relative to the deorbit point, thick-air orbits), chute (false = never),
 // dropShield ('hint' | time in s: jettison the heat shield).
 //
 // The types below are erased before the source reaches the browser; typeof import(...) is a type only.
@@ -21,8 +21,6 @@ export interface PilotOptions {
   offset?: number;
   dD?: number;
   chute?: boolean;
-  aimX?: number;
-  aimZ?: number;
   dropShield?: 'hint' | number;
   /** side pads (approach layout 2): which one to land on */
   pad?: import('../src/sim/index.ts').PadKind;
