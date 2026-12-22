@@ -10,7 +10,7 @@ export interface GroundFrame { curveR: number; ground: THREE.Group | null }
 /** reads frame.curveR at call time */
 export function createCurve(frame: GroundFrame) {
   const UP = new THREE.Vector3(0, 1, 0);
-  // the flight model's frame: x = R·longitude, z = R·latitude around the pad (see curvature() in sim.js)
+  // the flight model's frame: x = R·longitude, z = R·latitude around the pad (see curvature() in src/sim)
   function curveDir(x: number, z: number, out: THREE.Vector3): THREE.Vector3 {
     if (!frame.curveR) return out.set(0, 1, 0);
     const l = x / frame.curveR, b = z / frame.curveR, cb = Math.cos(b);

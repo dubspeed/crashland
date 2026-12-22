@@ -79,7 +79,7 @@ export function cheapestCost(type: string, planet: Planet, fuelK?: number, fuelP
 }
 
 /** what a finished mission brings in: fee, aim bonus, unburnt fuel, recovered parts, base income.
- *  result: 'intact' | 'damaged' | 'far' | 'lost' (as in main.js) */
+ *  result: 'intact' | 'damaged' | 'far' | 'lost' (as in src/app) */
 export function payout(s: PayoutState, type: string, result: MissionResult, cost: { parts: number }, econ: BaseEconomy, feeMult = 1): Payout {
   const lines: [string, number][] = [];
   const add = (label: string, v: number) => { if (Math.round(v)) lines.push([label, Math.round(v)]); };

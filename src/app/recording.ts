@@ -1,5 +1,5 @@
 // Recording a flight for replays: every pilot action and input change with the step it applies to. A round is fully
-// determined by its seed, settings, build and this record (format and player: tests/replay-lib.mjs, which must
+// determined by its seed, settings, build and this record (format and player: tests/replay-lib.ts, which must
 // give exactly the same flight). Actions must go through doAct, never through S.act directly.
 import * as S from '../sim/index.ts';
 import { $ } from './dom.ts';

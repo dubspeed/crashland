@@ -7,11 +7,11 @@ export const MOON_HEIGHT_GLSL = /* glsl */ `// returns height; writes the colour
 float moonHeight(vec3 dir, float spacing, bool wantCol, out vec3 col) {
   vec2 xz = uR * vec2(atan(dir.x, dir.y), asin(clamp(dir.z, -1.0, 1.0))); // longitude / latitude (sim frame)
   float d = length(xz);
-  // landing zone relief (same as sim.js terrainHeight), fading out towards the edge
+  // landing zone relief (same as src/sim terrainHeight), fading out towards the edge
   float t = clamp((d - 70.0) / 60.0, 0.0, 1.0);
   float blend = t * t * (3.0 - 2.0 * t);
   float e = clamp((d - (uEdge - 250.0)) / 250.0, 0.0, 1.0);
-  // (same as sim.js zoneHeight / padTerms)
+  // (same as src/sim zoneHeight / padTerms)
   float zone = (zoneNoise(xz.x, xz.y) + 6.0) * blend + siteHeight(xz, d);
   if (uRough > 0.5) {
     zone += (sin(xz.x * 0.39 + xz.y * 0.11) * sin(xz.y * 0.35 - xz.x * 0.07 + 1.1) * 0.85 + sin(xz.x * 0.83 - xz.y * 0.61 + 0.4) * 0.35
@@ -21,7 +21,7 @@ float moonHeight(vec3 dir, float spacing, bool wantCol, out vec3 col) {
       if (uPads[i].z <= 0.0) continue;
       float dd = length(xz - uPads[i].xy), pr = uPads[i].z, k = 1.0 - smoothstep(pr + 3.0, pr + 18.0, dd);
       pf = min(pf, 1.0 - k);
-      ph += uPads[i].w * k + uPadS[i] * 32.0 *  // (sim.js SPIRE_H)
+      ph += uPads[i].w * k + uPadS[i] * 32.0 *  // (src/sim SPIRE_H)
          (1.0 - smoothstep(pr + 2.0, pr + 15.0, dd));
     }
     zone = zone * pf + ph;

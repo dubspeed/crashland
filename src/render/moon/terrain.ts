@@ -35,7 +35,7 @@ export function createMoonTerrain(THREE: typeof import('three'), R: number, edge
 
   const { update, count } = createTileSelector(THREE, R, uniforms, tiles);
   return { mesh: group, update, tiles: count, setSite: (i: number) => { uniforms.uSite.value = i; },
-    /** approach side pads (sim.js terrainPadList) and the rough ground between them */
+    /** approach side pads (src/sim terrainPadList) and the rough ground between them */
     setPads: (pads: readonly TerrainPad[], rough: boolean) => {
       uniforms.uRough.value = rough ? 1 : 0;
       for (let i = 0; i < 2; i++) { const p = pads[i]; uniforms.uPads.value[i].set(p?.x ?? 0, p?.z ?? 0, p?.r ?? 0, p?.h0 ?? 0); uniforms.uPadS.value[i] = p?.kind === 'spire' ? 1 : 0; }

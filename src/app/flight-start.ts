@@ -77,7 +77,7 @@ export function start(p: Planet, ms?: MissionRequest): void {
   const rescue = app.rescue = !ms && startMode === 'rescue' && p.orbit ? rescueFor(p) : null;
   usePlanet(p);
   debris.clear(); ship.reset();
-  // a round is fully determined by its seed and the recorded inputs (replays, see tests/replay.mjs)
+  // a round is fully determined by its seed and the recorded inputs (replays, see tests/replay.ts)
   const seed = (app.forceSeed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
   app.forceSeed = null;
   let plan: FlightPlan = { build: app.build, settings: app.settings };

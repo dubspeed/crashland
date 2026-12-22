@@ -1,4 +1,4 @@
-// window.__crashland: the handle automated tests drive the game with (tests/e2e.mjs). Nothing in the game uses it.
+// window.__crashland: the handle automated tests drive the game with (tests/e2e.ts). Nothing in the game uses it.
 // Keep its names and behaviour stable. Entry point: installTestHandle().
 import * as S from '../sim/index.ts';
 import { start } from './flight-start.ts';

@@ -2,7 +2,7 @@
 
 Run:  blender --background --python blender/build_assets.py
 (the builder variants are in build_variants.py, which reuses the helpers here)
-Every ship component is modelled around its own origin; src/sim.js places it
+Every ship component is modelled around its own origin; src/sim places it
 (positions in metres, Y up in the game = Z up in Blender).
 """
 import bpy, bmesh, math, os, random

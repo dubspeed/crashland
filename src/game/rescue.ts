@@ -1,6 +1,6 @@
 // Rescue missions: a lander that is not yours, an orbit you did not choose, and one of your bases to reach.
 // Nothing is really random: a scenario is one of a few predefined landers and orbits, picked by a seed,
-// and every combination offered is flown by the test pilot (tests/rescue.test.mjs). Pure data.
+// and every combination offered is flown by the test pilot (tests/rescue.test.ts). Pure data.
 // No DOM, no storage. Main entry points: LANDERS, ORBITS, combos, scenario, orbitFor, targetFor.
 import * as S from '../sim/index.ts';
 import type { Build, OrbitPlanet } from './sim-types.ts';

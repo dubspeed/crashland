@@ -98,7 +98,7 @@ export interface PilotInput {
 /** touch controls held right now: lever = thrust, px / py = tilt pad -1..1, fa = RCS lever forward / back -1..1 */
 export interface TouchState { lever: boolean; px: number; py: number; fa?: number }
 
-/** one recorded input change: [step, kind, ...values], format in tests/replay-lib.mjs */
+/** one recorded input change: [step, kind, ...values], format in tests/replay-lib.ts */
 export type RecordEvent = (number | string | undefined)[];
 /** a flight as recorded for replays */
 export interface FlightRecord {

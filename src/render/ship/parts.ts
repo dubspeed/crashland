@@ -23,7 +23,7 @@ const ALL_PARTS = [...COMPONENTS, SHIELD, PAYLOAD] as unknown as Component[];
 /** adds a holder for every possible part to `group` */
 export function createParts(group: THREE.Group, models: Models) {
   const parts: Parts = {};
-  // every part is a holder whose model is swapped for the chosen variant (src/sim.js PART_VARIANTS);
+  // every part is a holder whose model is swapped for the chosen variant (src/sim PART_VARIANTS);
   // each model gets its own material copies so heat and the builder can tint them
   const variants: Record<string, THREE.Object3D> = {};
   function modelFor(id: string, name: string): THREE.Object3D {

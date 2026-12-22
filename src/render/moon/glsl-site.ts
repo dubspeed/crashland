@@ -3,7 +3,7 @@
 
 /** MOON_GLSL fragment: landing site and zone noise */
 export const MOON_SITE_GLSL = /* glsl */ `float sstep(float a, float b, float x) { return smoothstep(a, b, x); }
-// landing site around the pad (same as sim.js siteHeight)
+// landing site around the pad (same as src/sim siteHeight)
 float siteHeight(vec2 xz, float d) {
   if (uSite > 0.5 && uSite < 1.5) return d < 330.0 ? 95.0 * sstep(140.0, 330.0, d) : 95.0 * exp(-pow((d - 330.0) / 180.0, 2.0));
   if (uSite > 1.5 && uSite < 2.5) return -65.0 * sstep(150.0, 185.0, d);

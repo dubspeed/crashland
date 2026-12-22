@@ -16,7 +16,7 @@ export interface InputHooks {
 /** attach the listeners (they stay; they do nothing while the builder is closed) */
 export function bindCanvasInput(session: Session, { pick, view, select, close }: InputHooks) {
   const { canvas, state } = session;
-  // tap = pick (a drag orbits the camera, handled in main.js); mouse hover highlights
+  // tap = pick (a drag orbits the camera, handled in src/app); mouse hover highlights
   let down: { x: number; y: number; t: number; id: number } | null = null;
   canvas.addEventListener('pointerdown', (e) => { if (state.active) down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; });
   canvas.addEventListener('pointerup', (e) => {

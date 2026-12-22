@@ -1,4 +1,4 @@
-"""Builder variants of the lander parts (src/sim.js PART_VARIANTS places them by their attachment points).
+"""Builder variants of the lander parts (src/sim PART_VARIANTS places them by their attachment points).
 
 Run:  blender --background --python blender/build_variants.py
 Same conventions as build_assets.py (whose helpers this reuses): each part around its own origin, Z up.
