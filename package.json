@@ -6,11 +6,16 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "assets": "blender --background --python blender/build_assets.py",
+    "typecheck": "tsc --noEmit",
     "test": "node --test --test-concurrency=4 \"tests/*.test.mjs\"",
+    "test:full": "FULL=1 node --test --test-concurrency=4 \"tests/*.test.mjs\"",
+    "test:tools": "node --test \"tools/*.test.ts\"",
     "e2e": "npm run build && node tests/e2e.mjs",
     "replay": "node tests/replay.mjs",
-    "test:full": "FULL=1 node --test --test-concurrency=4 \"tests/*.test.mjs\""
+    "task": "node tools/task.ts",
+    "check:files": "node tools/check-files.ts",
+    "check": "npm run typecheck && npm test",
+    "assets": "blender --background --python blender/build_assets.py"
   },
   "repository": {
     "type": "git",
@@ -27,8 +32,14 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.1.2",
     "vite": "^8.3.5"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  }
 }

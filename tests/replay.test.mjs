@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 import { makePilot } from './pilots.mjs';
 import { recordPilot, replay, summary } from './replay-lib.mjs';
 

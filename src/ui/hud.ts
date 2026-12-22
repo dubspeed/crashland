@@ -1,7 +1,8 @@
-import * as S from './sim.js';
-import { createCrew } from './crew.js';
-import { fmtAlt, fmtTime } from './orbitmap.js';
-import { ballFrame } from './navball.js';
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
+import * as S from '../sim/index.ts';
+import { createCrew } from '../ui/crew.ts';
+import { fmtAlt, fmtTime } from '../ui/orbitmap.ts';
+import { ballFrame } from '../ui/navball.ts';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n, d = 0) => n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });

@@ -1,7 +1,7 @@
 // Lander builder: every option does what it says, every build is flyable, replays include the build.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 import { makePilot } from './pilots.mjs';
 import { recordPilot, replay, summary } from './replay-lib.mjs';
 import { FULL } from './env.mjs';

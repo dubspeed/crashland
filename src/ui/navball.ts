@@ -1,9 +1,10 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Navball: an attitude ball drawn into the tilt pad. The centre is where the lander's nose (the thrust axis)
 // points; blue sky above the horizon, brown ground below, lines every 30°. Markers: flight direction
 // (prograde, yellow), against it (retrograde, yellow ✕) and the base (magenta). Screen up on the ball is the
 // direction away from the camera when upright; the ball turns with the lander's own axes (rotated by the camera's
 // heading), so it never flips, and the pad steers in the same frame: dragging toward a marker moves the nose to it.
-import * as S from './sim.js';
+import * as S from '../sim/index.ts';
 
 /** the ball's frame: N = nose (thrust axis), Br / Bu = screen right / up on the ball; Ja / Jb = how the nose
  *  moves for the two tilt commands (rcs tips the top to -x, rcsZ to +z), unit length and perpendicular to N */

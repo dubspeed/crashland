@@ -1,3 +1,4 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Re-entry effects: a glowing plasma sheath on the lander's leading side, a long plasma trail behind it,
 // an orange glow light on the hull. Driven by the heat flux and the airflow from the flight model.
 import * as THREE from 'three';

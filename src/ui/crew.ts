@@ -1,5 +1,6 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Crew portraits: low-poly faces in helmets, drawn on canvas, reacting live to g-load and events.
-import * as S from './sim.js';
+import * as S from '../sim/index.ts';
 
 const LOOK = {
   kira: { skin: '#b37b52', hair: '#1b1411', hairStyle: 'short', stripe: '#ffb547' },

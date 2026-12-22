@@ -1,7 +1,8 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 // Models are bundled as base64 data URLs (vite assetsInlineLimit) so the build is one JS file.
-const urls = import.meta.glob('./assets/*.glb', { query: '?url', import: 'default', eager: true });
+const urls = import.meta.glob('../assets/*.glb', { query: '?url', import: 'default', eager: true });
 const loader = new GLTFLoader();
 
 async function load(url) {

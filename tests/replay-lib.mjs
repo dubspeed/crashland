@@ -4,7 +4,7 @@
 //   [step, 'i', thrust, rcs, rcsZ]  inputs from that step on
 //   [step, 't', tx, ty, tz]          RCS translation (docking) from that step on
 //   [step, 'l', limit]          thrust limiter from that step on
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 
 export function planetById(id) {
   return [...S.PLANETS, ...S.ORBIT_PLANETS].find((p) => p.id === id);

@@ -1,7 +1,8 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Orbit map (orbit levels): a full-screen 2D view of the planet, the lander, its free (Kepler) orbit,
 // the predicted path with air and chute, apoapsis / periapsis and the pad. Plane = the approach plane
 // (arc x along the track, height y); the pad sits at the top of the planet.
-import * as S from './sim.js';
+import * as S from '../sim/index.ts';
 
 const fmtNum = (n, d = 0) => n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
 export function fmtAlt(m) {

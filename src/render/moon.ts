@@ -1,3 +1,4 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Orbit planets: procedural relief shared by the flight model (JS) and the renderer (GLSL), and the CDLOD
 // terrain mesh. Features (all outside the landing zone): rolling hills, three sizes of craters, mountain
 // ranges (ridged noise), long canyons / rilles / grabens, fissures, a shield volcano (Mars), a fresh rayed

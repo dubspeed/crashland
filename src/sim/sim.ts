@@ -1,4 +1,5 @@
-import { moonRelief } from './moon.js';
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
+import { moonRelief } from '../render/moon.ts';
 // Flight model in 3D: position x/y/z (y up), attitude as two tilts:
 //   a = roll about the z axis (positive tips the top towards -x), w = its rate
 //   b = pitch about the x axis (positive tips the top towards +z), wb = its rate

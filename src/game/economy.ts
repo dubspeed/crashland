@@ -1,7 +1,8 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Money for the base career (prototype): every part has a price, fuel costs per kg, a delivered cargo pays a
 // fee. Pure functions on top of the flight model, so the numbers can be tested and tuned without a browser.
 // Amounts in credits (Cr).
-import * as S from './sim.js';
+import * as S from '../sim/index.ts';
 
 // part prices per builder option (Cr); the cargo core replaces the capsule on cargo flights
 export const PRICES = {

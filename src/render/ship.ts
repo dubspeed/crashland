@@ -1,6 +1,7 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 import * as THREE from 'three';
-import { COMPONENTS, SHIELD, makeSpec, massProps, PIVOT_Y, RCS_TORQUE, density as S_density } from './sim.js';
-import { cargoModel } from './cargo.js';
+import { COMPONENTS, SHIELD, makeSpec, massProps, PIVOT_Y, RCS_TORQUE, density as S_density } from '../sim/index.ts';
+import { cargoModel } from '../render/cargo.ts';
 // placeholder for the cargo on base flights (its model depends on the cargo type)
 const PAYLOAD = { id: 'payload', name: 'Fracht', model: 'payload:beacon', pos: [0, 4.75, 0] };
 

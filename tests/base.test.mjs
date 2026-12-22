@@ -1,8 +1,8 @@
 // Base building B: tech tree, slots, unlocked parts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
-import * as B from '../src/base.js';
+import * as S from '../src/sim/index.ts';
+import * as B from '../src/game/base.ts';
 
 test('tech tree: the beacon first, then what its prerequisites allow', () => {
   const empty = B.missions({ modules: [] });

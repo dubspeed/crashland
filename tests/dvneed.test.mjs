@@ -2,7 +2,7 @@
 // tests/rescue and landings), a lander that is clearly too small does not
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 
 const dv = (P, b) => {
   const st = S.createState(P, { build: b, rnd: () => 0.5, windHeading: 0 }), m0 = S.massProps(st).m;

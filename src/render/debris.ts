@@ -1,6 +1,7 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
-import { terrainHeight } from './sim.js';
+import { terrainHeight } from '../sim/index.ts';
 
 export function createDebris(scene) {
   let world = null;

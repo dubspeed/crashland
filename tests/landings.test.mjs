@@ -1,7 +1,7 @@
 // Every level is landable by following the HUD: the autopilots in pilots.mjs only use player controls.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 import { makePilot } from './pilots.mjs';
 import { recordPilot } from './replay-lib.mjs';
 

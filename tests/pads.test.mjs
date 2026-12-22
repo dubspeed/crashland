@@ -1,7 +1,7 @@
 // approach layout 2: side pads (rock field, rock pillar) on rough ground, sideways start
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 import { makePilot } from './pilots.mjs';
 
 const fly = (id, pad, seed) => {

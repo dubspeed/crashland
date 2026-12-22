@@ -1,7 +1,7 @@
 // Flight-model basics: determinism, orbit computer, terrain, chute safety.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 
 test('a round is deterministic for the same seed and inputs', () => {
   const run = () => {

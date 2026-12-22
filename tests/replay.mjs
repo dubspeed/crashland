@@ -2,7 +2,7 @@
 // Replay an exported flight ("Flug exportieren" in the result window) and print what happened.
 //   npm run replay -- path/to/crashland-....json [--every 2]
 import { readFileSync } from 'node:fs';
-import * as S from '../src/sim.js';
+import * as S from '../src/sim/index.ts';
 import { replay, summary, planetById } from './replay-lib.mjs';
 
 const args = process.argv.slice(2);

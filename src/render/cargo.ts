@@ -1,8 +1,9 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Cargo and base modules (prototype): simple procedural models in the lander's low-poly look.
 // cargoModel(type) is centred on its own height (it rides on the frame where the capsule sits);
 // deployed = true gives the version that stands in the base (panels unfolded, beacon blinking).
 import * as THREE from 'three';
-import { CARGO } from './sim.js';
+import { CARGO } from '../sim/index.ts';
 
 const M = {};
 const mat = (key, color, o = {}) => (M[key] ??= new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.15, flatShading: true, ...o }));

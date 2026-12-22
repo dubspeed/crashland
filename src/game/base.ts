@@ -1,6 +1,7 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Base building, step B (prototype): a small tech tree instead of a fixed mission order, slots the player
 // picks (near or far ring), and builder parts unlocked by what the bases have built. Pure data and functions.
-import * as S from './sim.js';
+import * as S from '../sim/index.ts';
 
 /** what has to stand in the base before a module can be flown in */
 export const REQS = {

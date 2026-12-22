@@ -1,18 +1,19 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 import * as THREE from 'three';
-import * as S from './sim.js';
-import { loadModels } from './models.js';
-import { createWorld } from './world.js';
-import { createShip } from './ship.js';
-import { createDebris } from './debris.js';
-import { createHud, setLabel, ICONS, REAL_MODES } from './hud.js';
-import { createOrbitMap } from './orbitmap.js';
-import { createReentry } from './reentry.js';
-import { createBuilder } from './builder.js';
-import { cargoModel } from './cargo.js';
-import * as E from './economy.js';
-import * as B from './base.js';
-import * as RS from './rescue.js';
-import { createNavball, padToTilt, ballFrame } from './navball.js';
+import * as S from '../sim/index.ts';
+import { loadModels } from '../render/models.ts';
+import { createWorld } from '../render/world.ts';
+import { createShip } from '../render/ship.ts';
+import { createDebris } from '../render/debris.ts';
+import { createHud, setLabel, ICONS, REAL_MODES } from '../ui/hud.ts';
+import { createOrbitMap } from '../ui/orbitmap.ts';
+import { createReentry } from '../render/reentry.ts';
+import { createBuilder } from '../ui/builder.ts';
+import { cargoModel } from '../render/cargo.ts';
+import * as E from '../game/economy.ts';
+import * as B from '../game/base.ts';
+import * as RS from '../game/rescue.ts';
+import { createNavball, padToTilt, ballFrame } from '../ui/navball.ts';
 
 const $ = (id) => document.getElementById(id);
 

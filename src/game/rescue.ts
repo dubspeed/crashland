@@ -1,7 +1,8 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Rescue missions: a lander that is not yours, an orbit you did not choose, and one of your bases to reach.
 // Nothing is really random: a scenario is one of a few predefined landers and orbits, picked by a seed,
 // and every combination offered is flown by the test pilot (tests/rescue.test.mjs). Pure data.
-import * as S from './sim.js';
+import * as S from '../sim/index.ts';
 
 /** landers that need help. agency: someone else's (flown by remote control), else your own crew vehicle.
  *  d: how much harder it makes the flight; fuelK: fuel left; planets: where it can be (null = everywhere) */

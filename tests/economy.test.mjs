@@ -1,8 +1,8 @@
 // Base career money: prices, costs, payouts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
-import * as E from '../src/economy.js';
+import * as S from '../src/sim/index.ts';
+import * as E from '../src/game/economy.ts';
 import { makePilot } from './pilots.mjs';
 import { recordPilot } from './replay-lib.mjs';
 

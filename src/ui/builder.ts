@@ -1,3 +1,4 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 // Fullscreen 3D lander editor: the lander on a turntable, parts are picked in 3D (or from the slot bar
 // at the bottom), the camera flies to the chosen part and its variants appear as cards. Key figures are
 // bars against the standard build instead of a table.

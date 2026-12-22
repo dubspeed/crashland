@@ -1,9 +1,9 @@
 // Rescue missions: every lander / orbit combination a planet offers is landable by following the HUD.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as S from '../src/sim.js';
-import * as B from '../src/base.js';
-import * as R from '../src/rescue.js';
+import * as S from '../src/sim/index.ts';
+import * as B from '../src/game/base.ts';
+import * as R from '../src/game/rescue.ts';
 import { makePilot } from './pilots.mjs';
 import { recordPilot, replay, summary } from './replay-lib.mjs';
 import { FULL } from './rescue-lib.mjs';

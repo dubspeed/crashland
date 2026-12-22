@@ -1,6 +1,7 @@
+// @ts-nocheck -- TODO(types): not yet converted to typed TypeScript
 import * as THREE from 'three';
-import { terrainHeight, surfaceR, surfaceId, surfaceEdge, SUN, terrainPadList, terrainRoughOn } from './sim.js';
-import { createMoonTerrain } from './moon.js';
+import { terrainHeight, surfaceR, surfaceId, surfaceEdge, SUN, terrainPadList, terrainRoughOn } from '../sim/index.ts';
+import { createMoonTerrain } from '../render/moon.ts';
 
 function hash(x, z) {
   const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
