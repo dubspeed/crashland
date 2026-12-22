@@ -3,3 +3,4 @@ dist/
 *.blend1
 tests/e2e-out/
 __pycache__/
+.claude/worktrees/
