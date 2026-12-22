@@ -1,5 +1,5 @@
 // CDLOD terrain of a planet on a cube sphere, one instanced draw call, displaced on the GPU. THREE is
-// passed in, so this file loads in Node without three.js (the sim imports the relief through ../moon.ts).
+// passed in, so this file loads in Node without three.js.
 // No flight logic here. Entry point: createMoonTerrain -> { mesh, update, tiles, setSite, setPads }.
 
 import { moonFeatures } from '../../sim/terrain/relief-features.ts';
